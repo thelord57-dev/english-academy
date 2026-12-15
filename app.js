@@ -58,14 +58,25 @@ async function loadStudentProfiles(user) {
       const studentRef = doc(db, "parents", user.uid, "students", student.id);
       const snapshot = await getDoc(studentRef);
       const data = snapshot.data() || student;
+      const skillLabels = {grammar:"القواعد",vocabulary:"المفردات",reading:"القراءة",listening:"الاستماع"};
+      const skillScores = data.placementSkillScores || {};
+      const skillSummary = data.placementTestStatus === "completed"
+        ? `<div class="parent-result-details">
+            <div class="parent-result-overall"><span>النتيجة التشخيصية</span><strong>${Number.isFinite(data.placementScore) ? data.placementScore + "%" : "—"}</strong></div>
+            <p>المؤشر المبدئي: <strong>${data.placementProvisionalLevel || "قيد المراجعة"}</strong> <span>— غير معتمد</span></p>
+            <div class="parent-skill-grid">${Object.entries(skillLabels).map(([key,label]) => `<div><span>${label}</span><strong>${Number.isFinite(skillScores[key]) ? skillScores[key] + "%" : "—"}</strong></div>`).join("")}</div>
+            <small>المستوى النهائي: ${data.cefrLevel || "بانتظار مراجعة ولي الأمر"}</small>
+          </div>`
+        : "";
       cards.push(`
         <article class="student-card-item">
           <div class="student-card-top">
             <div class="student-avatar">${student.name.slice(0,1)}</div>
             <div><h5>${student.name}</h5><div class="student-grade">${data.grade || student.grade}</div></div>
           </div>
-          <div class="student-status"><strong>الحالة التعليمية:</strong> ${data.placementTestStatus === "completed" ? "أكمل اختبار تحديد المستوى" : "بانتظار اختبار تحديد المستوى"}<br><strong>المستوى:</strong> ${data.cefrLevel || "لم يُحدد بعد"}</div>
-          <a class="start-test-link" href="placement.html?student=${student.id}">بدء اختبار تحديد المستوى ←</a>
+          <div class="student-status"><strong>الحالة التعليمية:</strong> ${data.placementTestStatus === "completed" ? "أكمل اختبار تحديد المستوى" : "بانتظار اختبار تحديد المستوى"}<br><strong>المستوى المعتمد:</strong> ${data.cefrLevel || "لم يُحدد بعد"}</div>
+          ${skillSummary}
+          ${data.placementTestStatus !== "completed" ? `<a class="start-test-link" href="student.html">الانتقال إلى بوابة الطالب ←</a>` : ""}
           ${data.placementTestStatus === "completed" ? `<button class="reset-test-button" type="button" data-reset-student="${student.id}">مسح نتيجة الاختبار التجريبي</button>` : ""}
         </article>`);
     }
