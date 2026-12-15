@@ -159,7 +159,8 @@ async function finishTest(){
         questionId:a.questionId,
         skill:a.skill,
         level:a.level,
-        answer:a.answer
+        answer:a.answer,
+        correct:a.correct
       })),
       overallScore:percentage,
       skillScores:scores,
