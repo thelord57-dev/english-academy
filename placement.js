@@ -35,7 +35,7 @@ const questions = [
   {skill:"reading",level:"A2",prompt:"Read the short text, then answer the question.",passage:"Last Saturday, Sami planned to play basketball. However, it rained heavily, so he stayed at home and watched a documentary about space.",options:["He played basketball indoors.","He visited a friend.","He watched a programme about space.","He went to the cinema."],correct:2,question:"What did Sami do when the weather changed?"},
   {skill:"reading",level:"B1",prompt:"Read the short text, then answer the question.",passage:"Many students believe that studying for longer always leads to better results. However, research on learning suggests that short, focused sessions with regular breaks can improve attention and help learners remember information.",options:["Long study sessions are always best.","Breaks can support attention and memory.","Students should avoid difficult subjects.","Memory is unrelated to attention."],correct:1,question:"What is the main idea of the passage?"},
   {skill:"listening",level:"A1",prompt:"Listen to the conversation and answer the question.",audio:"https://www.oxfordonlineenglish.com/wp-content/uploads/2021/09/Ordering-at-a-Coffee-Shop-full.mp3",question:"What drink does the customer order?",options:["A cup of tea","A latte","A glass of juice","A bottle of water"],correct:1},
-  {skill:"listening",level:"A2",prompt:"Listen to the conversation and answer the question.",audio:"https://www.oxfordonlineenglish.com/wp-content/uploads/2021/03/Buying-a-bus-ticket-full.mp3",question:"Which skill is being assessed in this section?",options:["Understanding spoken information","Reading a timetable silently","Writing a formal email","Describing a photograph"],correct:0}
+  {skill:"listening",level:"A2",prompt:"Listen to the conversation and answer the question.",audio:"https://www.oxfordonlineenglish.com/wp-content/uploads/2021/03/Whats-Your-Name-full.mp3",question:"What is the man’s name?",options:["Ben","Barry","Brian","Bob"],correct:0}
 ];
 
 const skillNames = {grammar:"القواعد",vocabulary:"المفردات",reading:"القراءة",listening:"الاستماع"};
@@ -107,9 +107,8 @@ el("next-question").addEventListener("click",async()=>{
 });
 
 function levelFromScore(score){
-  if(score>=90)return "B2";
-  if(score>=75)return "B1";
-  if(score>=55)return "A2";
+  if(score>=70)return "B1";
+  if(score>=45)return "A2";
   return "A1";
 }
 async function finishTest(){
