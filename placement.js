@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { getFirestore, doc, getDoc, collection, addDoc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { getFirestore, doc, getDoc, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAxakEPLGZ5o2wKFah41ApmATwg-KjZ22o",
@@ -14,12 +14,8 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-const studentId = new URLSearchParams(location.search).get("student");
-const allowedStudents = {
-  mohammed: { name: "محمد", grade: "ثالث متوسط" },
-  amer: { name: "عامر", grade: "أول متوسط" }
-};
-const student = allowedStudents[studentId];
+let studentId = null;
+let student = null;
 const el = id => document.getElementById(id);
 const intro = el("test-intro"), panel = el("question-panel"), result = el("result-panel");
 let currentUser = null, index = 0, selected = null, answers = [], audioPlays = 0, startedAt = null;
@@ -40,23 +36,36 @@ const questions = [
 
 const skillNames = {grammar:"القواعد",vocabulary:"المفردات",reading:"القراءة",listening:"الاستماع"};
 function showLoadError(message){el("load-error").hidden=false;el("load-error").textContent=message;}
-if (!student) {
-  showLoadError("رابط الطالب غير صحيح. ارجع إلى لوحة ولي الأمر واختر ملف الطالب.");
-} else {
-  el("student-welcome").textContent = "الاختبار مخصص للطالب " + student.name + " — " + student.grade + ". خذ وقتك وأجب دون مساعدة.";
-}
+el("begin-test").disabled = true;
+showLoadError("جارٍ التحقق من حساب الطالب...");
 onAuthStateChanged(auth, async user => {
-  if (!user) { showLoadError("يجب تسجيل دخول ولي الأمر أولًا. ارجع إلى الصفحة الرئيسية وسجّل الدخول."); el("begin-test").disabled=true; return; }
-  currentUser=user;
-  if (!student) { el("begin-test").disabled=true; return; }
+  el("begin-test").disabled = true;
+  if (!user) {
+    showLoadError("سجّل الدخول من بوابة الطالب أولًا، ثم افتح الاختبار من مسارك التعليمي.");
+    return;
+  }
   try {
-    const snap=await getDoc(doc(db,"parents",user.uid,"students",studentId));
-    if (!snap.exists()) { showLoadError("لم نعثر على ملف الطالب في قاعدة البيانات."); el("begin-test").disabled=true; }
-  } catch(error) { showLoadError("تعذر التحقق من ملف الطالب. تحقق من اتصال الإنترنت وصلاحيات قاعدة البيانات."); el("begin-test").disabled=true; }
+    const accountSnap = await getDoc(doc(db, "studentAccounts", user.uid));
+    if (!accountSnap.exists()) throw new Error("student-account-missing");
+    const account = accountSnap.data();
+    if (!account.parentUid || !account.studentId) throw new Error("student-account-invalid");
+    studentId = account.studentId;
+    const profileSnap = await getDoc(doc(db, "parents", account.parentUid, "students", studentId));
+    if (!profileSnap.exists()) throw new Error("student-profile-missing");
+    const profile = profileSnap.data();
+    student = { name: profile.name || "الطالب", grade: profile.grade || "—", parentUid: account.parentUid };
+    currentUser = user;
+    el("student-welcome").textContent = "الاختبار مخصص للطالب " + student.name + " — " + student.grade + ". أجب بنفسك دون مساعدة.";
+    el("load-error").hidden = true;
+    el("begin-test").disabled = false;
+  } catch (error) {
+    console.error("Student assessment access failed:", error);
+    showLoadError("تعذر التحقق من ملف الطالب. تأكد من تسجيل الدخول وربط الحساب وصلاحيات Firestore.");
+  }
 });
 
 el("begin-test").addEventListener("click",()=>{
-  if(!currentUser || !student) return;
+  if(!currentUser || !student || !studentId) return;
   startedAt=Date.now(); intro.hidden=true; panel.hidden=false; renderQuestion();
 });
 
@@ -116,11 +125,11 @@ function levelFromScore(score){
 }
 async function finishTest(){
   panel.hidden=true; result.hidden=false;
-  el("result-summary").textContent="أحسنت يا "+student.name+"، أكملت النسخة التجريبية من اختبار تحديد المستوى.";
+  el("result-summary").textContent="أحسنت يا "+student.name+"، أكملت الاختبار التشخيصي.";
   const correct=answers.filter(a=>a.correct).length;
   const percentage=Math.round(correct/answers.length*100);
   const provisional=levelFromScore(percentage);
-  el("result-level").innerHTML='<span>المستوى التشخيصي الأولي</span><strong>'+provisional+'</strong><small>'+percentage+'% من الإجابات صحيحة</small>';
+  el("result-level").innerHTML='<span>مؤشر أداء مبدئي غير معتمد</span><strong>'+provisional+'</strong><small>'+percentage+'% — لا يُعتمد مستوى CEFR تلقائيًا</small>';
   const skills=["grammar","vocabulary","reading","listening"];
   const scores={};
   el("skill-results").innerHTML=skills.map(skill=>{
@@ -131,27 +140,22 @@ async function finishTest(){
   }).join("");
   try{
     const studentRef=doc(db,"parents",currentUser.uid,"students",studentId);
-    const attemptRef=await addDoc(collection(studentRef,"placementAttempts"),{
-      assessmentVersion:"pilot-1",
-      answers:answers.map(a=>({...a})),
-      skillScores:scores,
-      totalScore:percentage,
-      provisionalLevel:provisional,
+    await addDoc(collection(studentRef,"placementAttempts"),{
+      assessmentVersion:"diagnostic-v2",
+      answers:answers.map(a=>({
+        questionId:a.questionId,
+        skill:a.skill,
+        level:a.level,
+        answer:a.answer
+      })),
       startedAt:new Date(startedAt),
       completedAt:serverTimestamp(),
       durationSeconds:Math.round((Date.now()-startedAt)/1000),
-      status:"pilot_result"
+      status:"submitted_for_review"
     });
-    await updateDoc(studentRef,{
-      placementTestStatus:"completed",
-      cefrLevel:provisional,
-      placementResultId:attemptRef.id,
-      placementScore:percentage,
-      placementUpdatedAt:serverTimestamp()
-    });
-    el("result-summary").textContent+=" تم حفظ النتيجة في ملفه.";
+    el("result-summary").textContent+=" تم حفظ إجاباتك، وستُراجع النتيجة قبل اعتماد المستوى في ملفك.";
   }catch(error){
     console.error(error);
-    el("result-summary").textContent+=" تعذر حفظ النتيجة في قاعدة البيانات؛ احتفظ بصورة لهذه الصفحة وأبلغ ولي الأمر.";
+    el("result-summary").textContent+=" تعذر حفظ الإجابات في قاعدة البيانات؛ أبلغ ولي الأمر."
   }
 }
