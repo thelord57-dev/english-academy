@@ -87,3 +87,5 @@ main{max-width:1180px;margin:auto;padding:0 30px}.hero{min-height:475px;display:
 .result-note{font-size:11px!important;background:#fff8e9;border-radius:9px;padding:12px;color:#80652f!important}
 .result-back{margin-top:8px}
 @media(max-width:560px){.test-main{margin:22px auto 55px}.test-rules{gap:4px;padding:12px}.test-rules span{font-size:9px}.question-top{align-items:flex-start;flex-direction:column}.skill-results{grid-template-columns:1fr}.result-level{flex-wrap:wrap}.result-level small{margin:0}}
+
+.audio-source{display:inline-block;margin-top:8px;color:#176b87;font-size:10px;text-decoration:underline}
