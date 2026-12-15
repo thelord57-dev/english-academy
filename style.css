@@ -94,3 +94,15 @@ main{max-width:1180px;margin:auto;padding:0 30px}.hero{min-height:475px;display:
 .reset-test-button{display:block;width:100%;margin-top:9px;padding:9px 12px;border:1px solid #ead9d3;border-radius:9px;background:#fff8f5;color:#9b5544;font:700 11px Cairo,sans-serif;cursor:pointer}
 .reset-test-button:hover{background:#fff0eb}
 .reset-test-button:disabled{opacity:.6;cursor:wait}
+
+
+/* Parent assessment overview */
+.parent-result-details{margin-top:12px;padding:13px;border:1px solid #dcebed;border-radius:11px;background:#f7fbfb}
+.parent-result-overall{display:flex;align-items:center;justify-content:space-between;color:#426171;font-size:11px}
+.parent-result-overall strong{font:800 23px Inter,sans-serif;color:#176b87}
+.parent-result-details>p{margin:5px 0 10px;font-size:11px;color:#486675}
+.parent-result-details>p span{color:#9a7431}
+.parent-skill-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.parent-skill-grid div{display:flex;justify-content:space-between;gap:8px;padding:7px 9px;border-radius:8px;background:#fff;font-size:10px;color:#617987}
+.parent-skill-grid strong{color:#183f55;font:700 11px Inter,sans-serif}
+.parent-result-details>small{display:block;margin-top:10px;color:#6b7f89;font-size:10px}
