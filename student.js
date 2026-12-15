@@ -50,9 +50,9 @@ async function loadStudentSpace(user) {
     document.getElementById("student-greeting").textContent = "مرحبًا يا " + (profile.name || "طالبنا المبدع");
     document.getElementById("student-grade").textContent = profile.grade || "—";
     document.getElementById("student-level").textContent = profile.cefrLevel || "لم يحدد بعد";
-    document.getElementById("student-status").textContent = profile.placementTestStatus === "completed" ? "أكمل تحديد المستوى" : "بانتظار تحديد المستوى";
+    document.getElementById("student-status").textContent = profile.placementTestStatus === "completed" ? "الاختبار مكتمل — بانتظار المراجعة" : "بانتظار تحديد المستوى";
     document.getElementById("student-next-step").textContent = profile.placementTestStatus === "completed"
-      ? "سيُبنى مسارك التعليمي على نتيجة تحديد المستوى."
+      ? "أحسنت! اكتمل الاختبار التشخيصي. ستُراجع النتيجة قبل اعتماد مستواك وبناء مسارك التعليمي."
       : "خطوتك التالية هي إكمال اختبار تحديد المستوى.";
     loginCard.hidden = true;
     homeCard.hidden = false;
