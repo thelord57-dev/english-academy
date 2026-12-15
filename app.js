@@ -93,11 +93,13 @@ async function loadStudentProfiles(user) {
         });
       }
     }
-    const cards = [];\n    const studentRecords = [];
+    const cards = [];
+    const studentRecords = [];
     for (const student of initialStudents) {
       const studentRef = doc(db, "parents", user.uid, "students", student.id);
       const snapshot = await getDoc(studentRef);
       const data = snapshot.data() || student;
+      studentRecords.push({ student, data });
       const skillLabels = {grammar:"القواعد",vocabulary:"المفردات",reading:"القراءة",listening:"الاستماع"};
       const skillScores = data.placementSkillScores || {};
       const skillSummary = data.placementTestStatus === "completed"
@@ -116,11 +118,11 @@ async function loadStudentProfiles(user) {
           </div>
           <div class="student-status"><strong>الحالة التعليمية:</strong> ${data.placementTestStatus === "completed" ? "أكمل اختبار تحديد المستوى" : "بانتظار اختبار تحديد المستوى"}<br><strong>المستوى المعتمد:</strong> ${data.cefrLevel || "لم يُحدد بعد"}</div>
           ${skillSummary}
-          ${data.placementTestStatus !== "completed" ? `<a class="start-test-link" href="student.html">الانتقال إلى بوابة الطالب ←</a>` : ""}
           ${data.placementTestStatus === "completed" ? `<button class="reset-test-button" type="button" data-reset-student="${student.id}">مسح نتيجة الاختبار التجريبي</button>` : ""}
         </article>`);
     }
-    studentsList.innerHTML = cards.join("");\n    renderParentAnalytics(studentRecords);
+    studentsList.innerHTML = cards.join("");
+    renderParentAnalytics(studentRecords);
     studentsList.querySelectorAll("[data-reset-student]").forEach(button => {
       button.addEventListener("click", async () => {
         const studentId = button.dataset.resetStudent;
