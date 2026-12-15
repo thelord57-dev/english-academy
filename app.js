@@ -124,8 +124,7 @@ document.querySelectorAll("[data-panel]").forEach((card) => {
     notice.hidden = true;
 
     if (portal === "student") {
-      parentPanel.hidden = true;
-      showNotice("بوابة الطالب قيد التجهيز. سنفعّل دخول الطلاب بعد تجهيز حسابات الأبناء واختبارات تحديد المستوى.");
+      window.location.href = "student.html";
       return;
     }
 
