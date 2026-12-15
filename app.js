@@ -21,11 +21,57 @@ const parentForm = document.getElementById("parent-login-form");
 const parentMessage = document.getElementById("parent-message");
 const parentDashboard = document.getElementById("parent-dashboard");
 const loginButton = document.getElementById("parent-login-button");
+const studentsList = document.getElementById("students-list");
+
+const initialStudents = [
+  { id: "mohammed", name: "محمد", grade: "ثالث متوسط", gradeCode: "G9" },
+  { id: "amer", name: "عامر", grade: "أول متوسط", gradeCode: "G7" }
+];
 
 function showNotice(message) {
   notice.hidden = false;
   notice.textContent = message;
   notice.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+async function loadStudentProfiles(user) {
+  studentsList.innerHTML = '<p class="student-loading">جارٍ تجهيز ملفات الأبناء...</p>';
+  try {
+    const parentRef = doc(db, "parents", user.uid);
+    for (const student of initialStudents) {
+      const studentRef = doc(db, "parents", user.uid, "students", student.id);
+      const snapshot = await getDoc(studentRef);
+      if (!snapshot.exists()) {
+        await setDoc(studentRef, {
+          name: student.name,
+          grade: student.grade,
+          gradeCode: student.gradeCode,
+          cefrLevel: null,
+          placementTestStatus: "not_started",
+          learningStatus: "ready_for_placement",
+          createdAt: serverTimestamp()
+        });
+      }
+    }
+    const cards = [];
+    for (const student of initialStudents) {
+      const studentRef = doc(db, "parents", user.uid, "students", student.id);
+      const snapshot = await getDoc(studentRef);
+      const data = snapshot.data() || student;
+      cards.push(`
+        <article class="student-card-item">
+          <div class="student-card-top">
+            <div class="student-avatar">${student.name.slice(0,1)}</div>
+            <div><h5>${student.name}</h5><div class="student-grade">${data.grade || student.grade}</div></div>
+          </div>
+          <div class="student-status"><strong>الحالة التعليمية:</strong> بانتظار اختبار تحديد المستوى<br><strong>المستوى:</strong> لم يُحدد بعد</div>
+        </article>`);
+    }
+    studentsList.innerHTML = cards.join("");
+  } catch (error) {
+    console.error("تعذر تحميل ملفات الأبناء:", error);
+    studentsList.innerHTML = '<p class="student-loading">تعذر تحميل الملفات. تحقق من اتصال قاعدة البيانات وصلاحياتها.</p>';
+  }
 }
 
 function showParentMessage(message, isError = false) {
