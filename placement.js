@@ -34,6 +34,19 @@ const questions = [
   {skill:"listening",level:"A2",prompt:"Listen to the conversation and answer the question.",audio:"https://www.oxfordonlineenglish.com/wp-content/uploads/2021/03/Whats-Your-Name-full.mp3",source:"https://www.oxfordonlineenglish.com/whats-your-name",question:"What is the man’s name?",options:["Ben","Barry","Brian","Bob"],correct:0}
 ];
 
+
+questions.push(
+  {skill:"grammar",level:"A2",prompt:"My brother usually ______ his homework after dinner.",options:["do","does","doing","is do"],correct:1},
+  {skill:"grammar",level:"B1",prompt:"By the time we arrived, the film ______.",options:["already starts","has already started","had already started","was already start"],correct:2},
+  {skill:"grammar",level:"B1",prompt:"The science project ______ by the students last week.",options:["completed","was completed","has completing","is complete"],correct:1},
+  {skill:"vocabulary",level:"A2",prompt:"The instructions were clear, so everyone knew exactly what to do. What does “clear” mean here?",options:["Easy to understand","Very difficult","Not important","Too long"],correct:0},
+  {skill:"vocabulary",level:"B1",prompt:"Noura is reliable; she always keeps her promises. What does “reliable” mean?",options:["Easy to forget","Can be trusted","Often late","Unusually quiet"],correct:1},
+  {skill:"vocabulary",level:"B1",prompt:"The teacher asked us to summarize the article. What should we do?",options:["Copy every sentence","Translate every word","Give the main points briefly","Write a different story"],correct:2},
+  {skill:"reading",level:"A2",prompt:"Read the short text, then answer the question.",passage:"Lina wanted to join the school art club. The meetings were on Tuesdays, but she had a piano lesson at that time. She spoke to the club leader, who told her that she could attend the Thursday group instead.",options:["She stopped taking piano lessons.","She joined the Thursday group.","The art club was cancelled.","She changed her school."],correct:1,question:"How did Lina solve the problem?"},
+  {skill:"reading",level:"B1",prompt:"Read the short text, then answer the question.",passage:"When the school introduced a recycling programme, participation was low at first. The students then designed colourful signs and placed separate bins around the building. Within a month, more students began sorting their rubbish correctly.",options:["The programme succeeded because students made it easier to participate.","The school removed all the rubbish bins.","Students refused to use the new bins.","The programme lasted only one day."],correct:0,question:"What helped increase participation in the programme?"},
+  {skill:"reading",level:"B1",prompt:"Read the short text, then answer the question.",passage:"Online learning gives students flexibility, but it also requires careful time management. Learners who set a regular study schedule are more likely to complete tasks on time than those who study only when they feel motivated.",options:["Motivation is the only factor in successful learning.","Online learning should replace every classroom.","A regular schedule can help students manage online learning.","Students learn best without deadlines."],correct:2,question:"What does the writer suggest about online learning?"}
+);
+
 const skillNames = {grammar:"القواعد",vocabulary:"المفردات",reading:"القراءة",listening:"الاستماع"};
 function showLoadError(message){el("load-error").hidden=false;el("load-error").textContent=message;}
 el("begin-test").disabled = true;
