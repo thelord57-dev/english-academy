@@ -34,8 +34,8 @@ const questions = [
   {skill:"reading",level:"A1",prompt:"Read the short text, then answer the question.",passage:"Maya gets up at seven o’clock. She has breakfast with her family and walks to school. Her first lesson starts at eight.",options:["At seven o’clock","At eight o’clock","At nine o’clock","At six o’clock"],correct:0,question:"What time does Maya get up?"},
   {skill:"reading",level:"A2",prompt:"Read the short text, then answer the question.",passage:"Last Saturday, Sami planned to play basketball. However, it rained heavily, so he stayed at home and watched a documentary about space.",options:["He played basketball indoors.","He visited a friend.","He watched a programme about space.","He went to the cinema."],correct:2,question:"What did Sami do when the weather changed?"},
   {skill:"reading",level:"B1",prompt:"Read the short text, then answer the question.",passage:"Many students believe that studying for longer always leads to better results. However, research on learning suggests that short, focused sessions with regular breaks can improve attention and help learners remember information.",options:["Long study sessions are always best.","Breaks can support attention and memory.","Students should avoid difficult subjects.","Memory is unrelated to attention."],correct:1,question:"What is the main idea of the passage?"},
-  {skill:"listening",level:"A1",prompt:"Listen to the conversation and answer the question.",audio:"https://www.oxfordonlineenglish.com/wp-content/uploads/2021/09/Ordering-at-a-Coffee-Shop-full.mp3",question:"What drink does the customer order?",options:["A cup of tea","A latte","A glass of juice","A bottle of water"],correct:1},
-  {skill:"listening",level:"A2",prompt:"Listen to the conversation and answer the question.",audio:"https://www.oxfordonlineenglish.com/wp-content/uploads/2021/03/Whats-Your-Name-full.mp3",question:"What is the man’s name?",options:["Ben","Barry","Brian","Bob"],correct:0}
+  {skill:"listening",level:"A1",prompt:"Listen to the conversation and answer the question.",audio:"https://www.oxfordonlineenglish.com/wp-content/uploads/2021/09/Ordering-at-a-Coffee-Shop-full.mp3",source:"https://www.oxfordonlineenglish.com/ordering-at-a-coffee-shop-listening-lesson-a1",question:"What drink does the customer order?",options:["A cup of tea","A latte","A glass of juice","A bottle of water"],correct:1},
+  {skill:"listening",level:"A2",prompt:"Listen to the conversation and answer the question.",audio:"https://www.oxfordonlineenglish.com/wp-content/uploads/2021/03/Whats-Your-Name-full.mp3",source:"https://www.oxfordonlineenglish.com/whats-your-name",question:"What is the man’s name?",options:["Ben","Barry","Brian","Bob"],correct:0}
 ];
 
 const skillNames = {grammar:"القواعد",vocabulary:"المفردات",reading:"القراءة",listening:"الاستماع"};
@@ -88,6 +88,9 @@ function renderQuestion(){
   el("next-question").disabled=true;
   el("listening-audio").pause(); el("listening-audio").currentTime=0;
   el("listening-audio").src=q.audio||"";
+  const sourceLink=el("audio-source");
+  sourceLink.hidden=!q.source;
+  if(q.source){sourceLink.href=q.source;sourceLink.textContent="المصدر الصوتي: Oxford Online English";}
   el("audio-status").textContent="يمكنك الاستماع مرتين قبل الإجابة.";
   el("plays-left").textContent="مرتان كحد أقصى";
 }
