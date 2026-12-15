@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAxakEPLGZ5o2wKFah41ApmATwg-KjZ22o",
@@ -66,13 +66,50 @@ async function loadStudentProfiles(user) {
           </div>
           <div class="student-status"><strong>الحالة التعليمية:</strong> ${data.placementTestStatus === "completed" ? "أكمل اختبار تحديد المستوى" : "بانتظار اختبار تحديد المستوى"}<br><strong>المستوى:</strong> ${data.cefrLevel || "لم يُحدد بعد"}</div>
           <a class="start-test-link" href="placement.html?student=${student.id}">بدء اختبار تحديد المستوى ←</a>
+          ${data.placementTestStatus === "completed" ? `<button class="reset-test-button" type="button" data-reset-student="${student.id}">مسح نتيجة الاختبار التجريبي</button>` : ""}
         </article>`);
     }
     studentsList.innerHTML = cards.join("");
+    studentsList.querySelectorAll("[data-reset-student]").forEach(button => {
+      button.addEventListener("click", async () => {
+        const studentId = button.dataset.resetStudent;
+        const profile = initialStudents.find(item => item.id === studentId);
+        if (!profile || !confirm("سيتم حذف نتيجة الاختبار التجريبي المحفوظة وإعادة حالة الطالب إلى بانتظار الاختبار. هل تريد المتابعة؟")) return;
+        button.disabled = true;
+        button.textContent = "جارٍ مسح النتيجة...";
+        try {
+          const studentRef = doc(db, "parents", user.uid, "students", studentId);
+          const studentSnapshot = await getDoc(studentRef);
+          const studentData = studentSnapshot.data() || {};
+          if (studentData.placementResultId) {
+            await deleteDoc(doc(studentRef, "placementAttempts", studentData.placementResultId));
+          }
+          await updateStudentPlacementReset(studentRef);
+          await loadStudentProfiles(user);
+        } catch (error) {
+          console.error("تعذر مسح نتيجة الاختبار:", error);
+          button.disabled = false;
+          button.textContent = "تعذر المسح — حاول مجددًا";
+          alert("لم نتمكن من مسح النتيجة. تحقق من صلاحيات Firestore واتصال الإنترنت.");
+        }
+      });
+    });
   } catch (error) {
     console.error("تعذر تحميل ملفات الأبناء:", error);
     studentsList.innerHTML = '<p class="student-loading">تعذر تحميل الملفات. تحقق من اتصال قاعدة البيانات وصلاحياتها.</p>';
   }
+}
+
+async function updateStudentPlacementReset(studentRef) {
+  const { updateDoc } = await import("https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js");
+  await updateDoc(studentRef, {
+    placementTestStatus: "not_started",
+    cefrLevel: null,
+    placementResultId: deleteField(),
+    placementScore: deleteField(),
+    placementUpdatedAt: deleteField(),
+    learningStatus: "ready_for_placement"
+  });
 }
 
 function showParentMessage(message, isError = false) {
