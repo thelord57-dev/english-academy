@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a43">
+  <title>اختبار تحديد المستوى | English Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="test-page">
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">E<span>A</span></span><span class="brand-name"><strong>English Academy</strong><small>PLACEMENT ASSESSMENT</small></span></a>
+    <a class="back-parent" href="index.html">العودة إلى لوحة ولي الأمر</a>
+  </header>
+  <main class="test-main">
+    <section class="test-intro" id="test-intro">
+      <span class="eyebrow">ENGLISH PLACEMENT ASSESSMENT</span>
+      <h1>اختبار تحديد المستوى</h1>
+      <p id="student-welcome">اختبار تشخيصي يقيس مهاراتك في اللغة الإنجليزية.</p>
+      <div class="test-rules">
+        <div><b>4</b><span>مهارات لغوية</span></div>
+        <div><b>12</b><span>سؤالًا تشخيصيًا</span></div>
+        <div><b>25–35</b><span>دقيقة تقريبًا</span></div>
+      </div>
+      <ul>
+        <li>أجب بنفسك دون مساعدة أو ترجمة.</li>
+        <li>في قسم الاستماع، استمع إلى التسجيل دون إظهار النص.</li>
+        <li>لا تظهر الإجابات الصحيحة أثناء الاختبار.</li>
+        <li>هذه نسخة تجريبية أولية، والنتيجة تقدير داخلي وليست شهادة رسمية.</li>
+      </ul>
+      <button class="primary-test-btn" id="begin-test" type="button">ابدأ الاختبار</button>
+      <p class="test-error" id="load-error" hidden></p>
+    </section>
+
+    <section class="question-panel" id="question-panel" hidden>
+      <div class="question-top">
+        <div><span class="eyebrow" id="skill-label">GRAMMAR</span><h2 id="skill-title">القواعد</h2></div>
+        <span class="question-count" id="question-count">السؤال 1 من 12</span>
+      </div>
+      <div class="progress-track"><span id="progress-fill"></span></div>
+      <div class="question-level" id="question-level">المستوى التمهيدي</div>
+      <h3 class="question-prompt" id="question-prompt"></h3>
+      <div id="reading-passage" class="reading-passage" hidden></div>
+      <div id="audio-wrap" class="audio-wrap" hidden>
+        <div class="audio-heading"><span>🎧</span><div><strong>استمع إلى المحادثة</strong><small>لن يظهر النص المكتوب أثناء الاختبار.</small></div></div>
+        <audio id="listening-audio" preload="none"></audio>
+        <button id="play-audio" class="audio-play" type="button">▶ تشغيل التسجيل <span id="plays-left">مرتان كحد أقصى</span></button>
+        <p id="audio-status" class="audio-status">يمكنك الاستماع مرتين قبل الإجابة.</p>
+      </div>
+      <div id="answer-options" class="answer-options"></div>
+      <button id="next-question" class="primary-test-btn" type="button" disabled>تأكيد الإجابة والمتابعة</button>
+    </section>
+
+    <section class="result-panel" id="result-panel" hidden>
+      <span class="eyebrow">ASSESSMENT COMPLETED</span>
+      <h1>اكتمل الاختبار</h1>
+      <p id="result-summary"></p>
+      <div class="result-level" id="result-level"></div>
+      <div class="skill-results" id="skill-results"></div>
+      <p class="result-note">هذه نتيجة تشخيصية أولية مبنية على عينة قصيرة من الأسئلة. سنزيد عدد المهام ونعايرها قبل اعتماد المستوى نهائيًا.</p>
+      <a class="primary-test-btn result-back" href="index.html">العودة إلى لوحة ولي الأمر</a>
+    </section>
+  </main>
+  <script type="module" src="placement.js"></script>
+</body>
+</html>
