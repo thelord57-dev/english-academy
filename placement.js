@@ -139,7 +139,7 @@ async function finishTest(){
     return '<div class="skill-result"><span>'+skillNames[skill]+'</span><strong>'+score+'%</strong><div><i style="width:'+score+'%"></i></div></div>';
   }).join("");
   try{
-    const studentRef=doc(db,"parents",currentUser.uid,"students",studentId);
+    const studentRef=doc(db,"parents",student.parentUid,"students",studentId);
     await addDoc(collection(studentRef,"placementAttempts"),{
       assessmentVersion:"diagnostic-v2",
       answers:answers.map(a=>({
