@@ -98,6 +98,16 @@ document.getElementById("student-logout").addEventListener("click", async () => 
   message.hidden = true;
 });
 
-onAuthStateChanged(auth, (user) => {
-  if (user) loadStudentSpace(user);
+let currentLoadedUid = null;
+
+onAuthStateChanged(auth, async (user) => {
+  if (user) {
+    if (currentLoadedUid === user.uid) return;
+    currentLoadedUid = user.uid;
+    await loadStudentSpace(user);
+  } else {
+    currentLoadedUid = null;
+    homeCard.hidden = true;
+    loginCard.hidden = false;
+  }
 });
