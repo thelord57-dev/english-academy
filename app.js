@@ -34,6 +34,46 @@ function showNotice(message) {
   notice.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
+function renderParentAnalytics(records) {
+  const completed = records.filter(item => item.data.placementTestStatus === "completed");
+  const pendingReview = completed.filter(item => !item.data.cefrLevel);
+  const scores = completed.map(item => item.data.placementScore).filter(value => Number.isFinite(value));
+  const average = scores.length ? Math.round(scores.reduce((sum, value) => sum + value, 0) / scores.length) : null;
+  const skillLabels = { grammar: "القواعد", vocabulary: "المفردات", reading: "القراءة", listening: "الاستماع" };
+  const skillAverages = Object.entries(skillLabels).map(([key, label]) => {
+    const values = completed.map(item => item.data.placementSkillScores?.[key]).filter(value => Number.isFinite(value));
+    return { label, score: values.length ? Math.round(values.reduce((sum, value) => sum + value, 0) / values.length) : null, count: values.length };
+  });
+  const completion = records.length ? Math.round(completed.length / records.length * 100) : 0;
+  const analytics = document.getElementById("parent-analytics");
+  if (!analytics) return;
+  analytics.innerHTML = `
+    <section class="parent-analytics-panel" aria-labelledby="analytics-title">
+      <div class="analytics-heading">
+        <div><span class="eyebrow">LEARNING OVERVIEW</span><h4 id="analytics-title">المؤشرات والتحليلات التعليمية</h4></div>
+        <span class="analytics-updated">ملخص الملفات الحالية</span>
+      </div>
+      <div class="analytics-metrics">
+        <div class="analytics-metric"><span>إجمالي الأبناء</span><strong>${records.length}</strong><small>ملفات تعليمية</small></div>
+        <div class="analytics-metric"><span>أكملوا التشخيص</span><strong>${completed.length} / ${records.length}</strong><small>نسبة الإنجاز ${completion}%</small></div>
+        <div class="analytics-metric"><span>بانتظار المراجعة</span><strong>${pendingReview.length}</strong><small>لم يعتمد المستوى النهائي</small></div>
+        <div class="analytics-metric"><span>متوسط النتيجة المسجلة</span><strong>${average === null ? "—" : average + "%"}</strong><small>${scores.length ? "من النتائج المحفوظة" : "لا توجد درجات محفوظة كافية"}</small></div>
+      </div>
+      <div class="analytics-skills">
+        <div class="analytics-subheading"><strong>متوسط أداء المهارات</strong><span>يُحسب من الدرجات المسجلة فقط</span></div>
+        <div class="analytics-skill-list">
+          ${skillAverages.map(skill => `
+            <div class="analytics-skill">
+              <div><span>${skill.label}</span><strong>${skill.score === null ? "—" : skill.score + "%"}</strong></div>
+              <div class="analytics-track"><i style="width:${skill.score === null ? 0 : skill.score}%"></i></div>
+              <small>${skill.count ? "عدد النتائج المحتسبة: " + skill.count : "لا توجد بيانات محفوظة لهذه المهارة"}</small>
+            </div>`).join("")}
+        </div>
+      </div>
+      <p class="analytics-note">المؤشرات وصفية لمتابعة التقدم، ولا تمثل اعتمادًا نهائيًا لمستوى CEFR. لا تُحتسب البيانات غير المسجلة على أنها صفر.</p>
+    </section>`;
+}
+
 async function loadStudentProfiles(user) {
   studentsList.innerHTML = '<p class="student-loading">جارٍ تجهيز ملفات الأبناء...</p>';
   try {
@@ -53,7 +93,7 @@ async function loadStudentProfiles(user) {
         });
       }
     }
-    const cards = [];
+    const cards = [];\n    const studentRecords = [];
     for (const student of initialStudents) {
       const studentRef = doc(db, "parents", user.uid, "students", student.id);
       const snapshot = await getDoc(studentRef);
@@ -80,7 +120,7 @@ async function loadStudentProfiles(user) {
           ${data.placementTestStatus === "completed" ? `<button class="reset-test-button" type="button" data-reset-student="${student.id}">مسح نتيجة الاختبار التجريبي</button>` : ""}
         </article>`);
     }
-    studentsList.innerHTML = cards.join("");
+    studentsList.innerHTML = cards.join("");\n    renderParentAnalytics(studentRecords);
     studentsList.querySelectorAll("[data-reset-student]").forEach(button => {
       button.addEventListener("click", async () => {
         const studentId = button.dataset.resetStudent;
