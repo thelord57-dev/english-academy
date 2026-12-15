@@ -64,7 +64,8 @@ async function loadStudentProfiles(user) {
             <div class="student-avatar">${student.name.slice(0,1)}</div>
             <div><h5>${student.name}</h5><div class="student-grade">${data.grade || student.grade}</div></div>
           </div>
-          <div class="student-status"><strong>الحالة التعليمية:</strong> بانتظار اختبار تحديد المستوى<br><strong>المستوى:</strong> لم يُحدد بعد</div>
+          <div class="student-status"><strong>الحالة التعليمية:</strong> ${data.placementTestStatus === "completed" ? "أكمل اختبار تحديد المستوى" : "بانتظار اختبار تحديد المستوى"}<br><strong>المستوى:</strong> ${data.cefrLevel || "لم يُحدد بعد"}</div>
+          <a class="start-test-link" href="placement.html?student=${student.id}">بدء اختبار تحديد المستوى ←</a>
         </article>`);
     }
     studentsList.innerHTML = cards.join("");
