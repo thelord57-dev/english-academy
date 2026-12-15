@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { getFirestore, doc, getDoc, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { getFirestore, doc, getDoc, collection, addDoc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAxakEPLGZ5o2wKFah41ApmATwg-KjZ22o",
@@ -153,7 +153,7 @@ async function finishTest(){
   }).join("");
   try{
     const studentRef=doc(db,"parents",student.parentUid,"students",studentId);
-    await addDoc(collection(studentRef,"placementAttempts"),{
+    const attemptRef = await addDoc(collection(studentRef,"placementAttempts"),{
       assessmentVersion:"diagnostic-v2",
       answers:answers.map(a=>({
         questionId:a.questionId,
@@ -161,10 +161,22 @@ async function finishTest(){
         level:a.level,
         answer:a.answer
       })),
+      overallScore:percentage,
+      skillScores:scores,
+      provisionalLevel:provisional,
       startedAt:new Date(startedAt),
       completedAt:serverTimestamp(),
       durationSeconds:Math.round((Date.now()-startedAt)/1000),
       status:"submitted_for_review"
+    });
+    await updateDoc(studentRef,{
+      placementTestStatus:"completed",
+      learningStatus:"awaiting_level_review",
+      placementResultId:attemptRef.id,
+      placementScore:percentage,
+      placementSkillScores:scores,
+      placementProvisionalLevel:provisional,
+      placementUpdatedAt:serverTimestamp()
     });
     el("result-summary").textContent+=" تم حفظ إجاباتك، وستُراجع النتيجة قبل اعتماد المستوى في ملفك.";
   }catch(error){
