@@ -127,6 +127,7 @@ parentForm.addEventListener("submit", async (event) => {
     parentForm.hidden = true;
     parentDashboard.hidden = false;
     showParentMessage("تم تسجيل الدخول وربط مساحة ولي الأمر بنجاح.");
+    await loadStudentProfiles(user);
   } catch (error) {
     let message = "تعذر تسجيل الدخول. تحقق من البريد الإلكتروني وكلمة المرور ثم حاول مجددًا.";
     if (error.code === "auth/too-many-requests") {
@@ -161,6 +162,7 @@ onAuthStateChanged(auth, async (user) => {
       parentDashboard.hidden = false;
       parentPanel.hidden = false;
       showParentMessage("أنت مسجل الدخول بالفعل.");
+      await loadStudentProfiles(user);
     }
   } catch (error) {
     console.error("تعذر تحميل مساحة ولي الأمر:", error);
