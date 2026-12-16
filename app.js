@@ -22,6 +22,23 @@ const parentMessage = document.getElementById("parent-message");
 const parentDashboard = document.getElementById("parent-dashboard");
 const loginButton = document.getElementById("parent-login-button");
 const studentsList = document.getElementById("students-list");
+const familyTab = document.getElementById("family-tab");
+const communityTab = document.getElementById("community-tab");
+const familySection = document.getElementById("family-section");
+const communitySection = document.getElementById("community-section");
+
+function activateDashboardTab(tab) {
+  const showFamily = tab === "family";
+  familySection.hidden = !showFamily;
+  communitySection.hidden = showFamily;
+  familyTab.classList.toggle("active", showFamily);
+  communityTab.classList.toggle("active", !showFamily);
+  familyTab.setAttribute("aria-selected", String(showFamily));
+  communityTab.setAttribute("aria-selected", String(!showFamily));
+}
+familyTab.addEventListener("click", () => activateDashboardTab("family"));
+communityTab.addEventListener("click", () => activateDashboardTab("community"));
+
 
 const initialStudents = [
   { id: "mohammed", name: "محمد", grade: "ثالث متوسط", gradeCode: "G9" },
