@@ -120,6 +120,23 @@
               <div id="linked-learners"><p class="student-loading">جارٍ تحميل الملفات...</p></div>
             </section>
             <section id="invitation-accept-panel" hidden>
+              <div id="invitation-auth-required" hidden>
+                <h4>الدخول لقبول الدعوة</h4>
+                <p>يمكنك تسجيل الدخول بحسابك أو إنشاء حساب جديد. لا يتم إرسال بريد أو رسالة تلقائية.</p>
+                <form id="invitation-auth-form" class="login-form">
+                  <label for="invitation-auth-mode">الإجراء</label>
+                  <select id="invitation-auth-mode" name="mode">
+                    <option value="login">لدي حساب — تسجيل الدخول</option>
+                    <option value="register">إنشاء حساب ولي أمر جديد</option>
+                  </select>
+                  <label for="invitation-auth-email">البريد الإلكتروني</label>
+                  <input id="invitation-auth-email" name="email" type="email" autocomplete="email" required>
+                  <label for="invitation-auth-password">كلمة المرور</label>
+                  <input id="invitation-auth-password" name="password" type="password" minlength="6" autocomplete="current-password" required>
+                  <button class="login-submit" id="invitation-auth-button" type="submit">متابعة</button>
+                </form>
+                <div id="invitation-auth-status" class="portal-message" role="status" aria-live="polite" hidden></div>
+              </div>
               <h4>دعوة للانضمام إلى English Academy</h4>
               <p id="invitation-summary">تحقق من بيانات المتعلم قبل إرسال طلب الربط.</p>
               <button class="login-submit" id="accept-invitation-button" type="button">أوافق على ربط حسابي بهذا المتعلم</button>
@@ -135,6 +152,6 @@
 
   <footer><span>English Academy</span><span>Learn Today. Lead Tomorrow.</span></footer>
   <script type="module" src="app.js?v=owner-dashboard-4"></script>
-  <script type="module" src="academy-admin.js?v=1"></script>
+  <script type="module" src="academy-admin.js?v=invite-auth-batch-2"></script>
 </body>
 </html>
