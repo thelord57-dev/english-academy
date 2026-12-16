@@ -195,7 +195,7 @@ async function loadStudentProfiles(user) {
             await deleteDoc(doc(studentRef, "placementAttempts", studentData.placementResultId));
           }
           await updateStudentPlacementReset(studentRef);
-          await configureParentDashboard(user);
+          await loadStudentProfiles(user);
         } catch (error) {
           console.error("تعذر مسح نتيجة الاختبار:", error);
           button.disabled = false;
@@ -292,7 +292,7 @@ parentForm.addEventListener("submit", async (event) => {
     parentForm.hidden = true;
     parentDashboard.hidden = false;
     showParentMessage("تم تسجيل الدخول وربط مساحة ولي الأمر بنجاح.");
-    await loadStudentProfiles(user);
+    await configureParentDashboard(user);
   } catch (error) {
     let message = "تعذر تسجيل الدخول. تحقق من البريد الإلكتروني وكلمة المرور ثم حاول مجددًا.";
     if (error.code === "auth/too-many-requests") {
