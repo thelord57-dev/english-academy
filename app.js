@@ -38,6 +38,43 @@ function activateDashboardTab(tab) {
 }
 familyTab.addEventListener("click", () => activateDashboardTab("family"));
 communityTab.addEventListener("click", () => activateDashboardTab("community"));
+communityTab.addEventListener("click", loadTechnicalTestProfile);
+
+async function loadTechnicalTestProfile() {
+  const container = document.getElementById("technical-test-profile");
+  const user = auth.currentUser;
+  if (!container || !user) return;
+  container.innerHTML = '<p class="student-loading">جارٍ تحميل الحساب التجريبي...</p>';
+  try {
+    const ref = doc(db, "parents", user.uid, "students", "techtest");
+    const snapshot = await getDoc(ref);
+    if (!snapshot.exists()) {
+      container.innerHTML = '<p class="student-loading">لا يوجد ملف للحساب التقني مرتبط بولي الأمر الحالي.</p>';
+      return;
+    }
+    const data = snapshot.data() || {};
+    const score = Number.isFinite(data.placementScore) ? data.placementScore + "%" : "لم تُسجل نتيجة";
+    const level = data.placementProvisionalLevel || "غير محدد";
+    const status = data.placementTestStatus === "completed" ? "أكمل الاختبار التشخيصي" : "حساب تجريبي";
+    container.innerHTML = `
+      <article class="technical-test-card">
+        <div class="technical-test-heading">
+          <div class="student-avatar">ت</div>
+          <div><span class="technical-test-label">حساب تجريبي</span><h4>${data.name || "اختبار تقني"}</h4><small>techtest</small></div>
+        </div>
+        <div class="technical-test-details">
+          <span>الحالة: <strong>${status}</strong></span>
+          <span>آخر نتيجة محفوظة: <strong>${score}</strong></span>
+          <span>المؤشر المبدئي: <strong>${level}</strong> — غير معتمد</span>
+        </div>
+        <p class="technical-test-note">مخصص لاختبار وظائف الأكاديمية، ولا يدخل ضمن إحصائيات الأبناء أو المتعلمين الحقيقيين.</p>
+      </article>`;
+  } catch (error) {
+    console.error("تعذر تحميل ملف الحساب التقني:", error);
+    container.innerHTML = '<p class="student-loading">تعذر قراءة ملف الحساب التقني. لم يتم تغيير أي بيانات.</p>';
+  }
+}
+
 
 
 const initialStudents = [
