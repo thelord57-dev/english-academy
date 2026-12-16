@@ -156,13 +156,21 @@ async function loadStudentProfiles(user) {
       const studentRef = doc(db, "parents", user.uid, "students", student.id);
       const snapshot = await getDoc(studentRef);
       const data = snapshot.data() || student;
-      const progressSnapshot = await getDocs(
-        collection(db, "parents", user.uid, "students", student.id, "learningProgress")
-      );
-      const completedLessons = progressSnapshot.docs.filter(item =>
-        item.data().status === "completed"
-      ).length;
-      const progressPercent = Math.round(completedLessons / 28 * 100);
+      let completedLessons = null;
+      try {
+        const progressSnapshot = await getDocs(
+          collection(db, "parents", user.uid, "students", student.id, "learningProgress")
+        );
+        completedLessons = progressSnapshot.docs.filter(item =>
+          item.data().status === "completed"
+        ).length;
+      } catch (progressError) {
+        // لا نعطّل لوحة ولي الأمر إذا لم تُنشر صلاحيات التقدم الجديدة بعد.
+        console.warn("Daily progress is not readable yet:", progressError);
+      }
+      const progressPercent = completedLessons === null
+        ? null
+        : Math.round(completedLessons / 28 * 100);
       studentRecords.push({ student, data, completedLessons });
       const skillLabels = {grammar:"القواعد",vocabulary:"المفردات",reading:"القراءة",listening:"الاستماع"};
       const skillScores = data.placementSkillScores || {};
@@ -182,8 +190,8 @@ async function loadStudentProfiles(user) {
           </div>
           <div class="student-status"><strong>الحالة التعليمية:</strong> ${data.placementTestStatus === "completed" ? "أكمل اختبار تحديد المستوى" : "بانتظار اختبار تحديد المستوى"}<br><strong>المستوى المعتمد:</strong> ${data.cefrLevel || "لم يُحدد بعد"}</div>
           <div class="parent-learning-progress">
-            <div><strong>إنجاز المنهج اليومي</strong><span>${completedLessons} / 28 يومًا · ${progressPercent}%</span></div>
-            <div class="analytics-track"><i style="width:${progressPercent}%"></i></div>
+            <div><strong>إنجاز المنهج اليومي</strong><span>${completedLessons === null ? "بانتظار تفعيل المزامنة" : completedLessons + " / 28 يومًا · " + progressPercent + "%"}</span></div>
+            <div class="analytics-track"><i style="width:${progressPercent === null ? 0 : progressPercent}%"></i></div>
           </div>
           ${skillSummary}
         </article>`);
