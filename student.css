@@ -1,2 +1,31 @@
 .student-portal-page{background:linear-gradient(145deg,#f4f8fa,#edf4f5)}.student-portal-main{max-width:720px;margin:55px auto 90px;padding:0 22px}.student-login-card,.student-home-card{background:#fff;border:1px solid #e1eaee;border-radius:20px;padding:clamp(24px,5vw,42px);box-shadow:0 18px 45px #173c5510}.student-login-card h1,.student-home-card h1{margin:0 0 8px;color:var(--navy);font-size:clamp(24px,4vw,32px)}.student-login-card>p,.student-home-card>p{color:var(--muted);font-size:13px;line-height:1.9}.student-login-card .login-form{margin-top:22px}.student-login-message{margin-top:15px;padding:12px 14px;border-radius:10px;background:#edf6f5;color:#315d6c;font-size:12px;line-height:1.9}.student-login-message.error{background:#fff0ee;color:#a33e32}.student-home-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0}.student-home-stats div{display:flex;flex-direction:column;gap:5px;padding:15px 12px;border-radius:12px;background:#f3f7f8}.student-home-stats span{font-size:11px;color:var(--muted)}.student-home-stats strong{font-size:14px;color:var(--navy)}.student-home-note{padding:14px;border-right:3px solid var(--teal);background:#f1f8f7;border-radius:8px}.student-home-card .logout-button{margin-top:12px}@media(max-width:560px){.student-portal-main{margin:28px auto 55px}.student-home-stats{grid-template-columns:1fr}.student-home-stats div{flex-direction:row;justify-content:space-between;align-items:center}}
 .student-start-assessment{margin:8px 0 10px;display:inline-flex}
+
+.student-learning-plan{margin:28px 0 22px;padding:22px;border:1px solid #dce8ed;border-radius:18px;background:#fbfdfd;text-align:right}
+.student-learning-plan[hidden]{display:none!important}
+.learning-plan-heading h2{margin:5px 0;color:var(--navy);font-size:22px}
+.learning-plan-heading p,.learning-progress-note{color:var(--muted);font-size:12px;line-height:1.8}
+.learning-progress-wrap{margin:18px 0}
+.learning-progress-label{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--navy);margin-bottom:7px}
+.learning-progress{width:100%;height:10px;accent-color:#16836e}
+.learning-selectors{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.learning-selectors label{display:grid;gap:6px;color:var(--muted);font-size:12px}
+.learning-selectors select{width:100%;min-width:0;padding:10px;border:1px solid #d9e4e9;border-radius:10px;background:#fff;color:var(--navy);font:inherit;font-size:13px}
+.learning-lesson{padding:18px;border:1px solid #e2ebef;border-radius:14px;background:#fff}
+.learning-lesson-meta{display:flex;justify-content:space-between;gap:8px;color:#557183;font-size:11px}
+.learning-lesson h3{margin:12px 0 5px;color:var(--navy);font-size:20px}
+.learning-goal{margin:0 0 16px;color:#527184;font-size:12px}
+.learning-block{padding:13px 0;border-top:1px solid #edf1f3}
+.learning-block h4{margin:0 0 7px;color:#1e5267;font-size:13px}
+.learning-block p{margin:0;color:#344e5e;font-size:13px;line-height:1.9;white-space:pre-wrap}
+.learning-english{direction:ltr;text-align:left;font-family:Inter,Arial,sans-serif;font-size:14px!important;line-height:1.9}
+.learning-block-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.learning-listen,.learning-secondary,.learning-complete{border:0;border-radius:9px;padding:10px 13px;font:inherit;font-size:12px;cursor:pointer}
+.learning-listen{background:#e8f3f6;color:#18556b}
+.learning-actions{display:flex;gap:8px;justify-content:space-between;margin-top:14px}
+.learning-secondary{background:#edf2f5;color:#385365}
+.learning-complete{background:#176b5c;color:#fff;font-weight:700}
+.learning-actions button:disabled{opacity:.45;cursor:not-allowed}
+.learning-check{margin-top:10px!important;padding:10px;background:#f5f8fa;border-radius:8px}
+.learning-progress-note{margin:12px 2px 0}
+@media(max-width:560px){.student-learning-plan{padding:15px}.learning-selectors{grid-template-columns:1fr}.learning-actions{flex-wrap:wrap}.learning-actions button{flex:1 1 28%;padding:9px 7px}.learning-lesson{padding:13px}}
