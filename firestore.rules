@@ -242,10 +242,17 @@ service cloud.firestore {
         && request.resource.data.status == 'pending'
         && request.resource.data.createdAt == request.time
         && request.resource.data.invitationId is string
+        && request.resource.data.learnerId is string
+        && request.resource.data.learnerName is string
+        // Acceptance document ID must equal the one-time invitation token.
+        && request.path == /databases/$(database)/documents/invitationAcceptances/$(request.resource.data.invitationId)
         && exists(/databases/$(database)/documents/invitations/$(request.resource.data.invitationId))
         && get(/databases/$(database)/documents/invitations/$(request.resource.data.invitationId)).data.status == 'pending'
         && get(/databases/$(database)/documents/invitations/$(request.resource.data.invitationId)).data.expiresAt > request.time
-        && get(/databases/$(database)/documents/invitations/$(request.resource.data.invitationId)).data.learnerId == request.resource.data.learnerId;
+        && get(/databases/$(database)/documents/invitations/$(request.resource.data.invitationId)).data.learnerId == request.resource.data.learnerId
+        && get(/databases/$(database)/documents/invitations/$(request.resource.data.invitationId)).data.learnerName == request.resource.data.learnerName
+        && exists(/databases/$(database)/documents/learners/$(request.resource.data.learnerId))
+        && !exists(/databases/$(database)/documents/parentLearnerLinks/$(request.auth.uid)/learners/$(request.resource.data.learnerId));
       allow get, list: if isAdmin()
         || (signedIn() && resource.data.parentUid == request.auth.uid);
       allow update, delete: if isAdmin();
