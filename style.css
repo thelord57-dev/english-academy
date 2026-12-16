@@ -147,3 +147,15 @@ main{max-width:1180px;margin:auto;padding:0 30px}.hero{min-height:475px;display:
 .community-intro p,.community-empty p{margin:0;color:var(--muted);font-size:12px;line-height:1.9}
 .community-empty{margin-top:18px;padding:16px;border:1px dashed #cbdde3;border-radius:11px;background:#f6fafb}
 .community-empty strong{display:block;margin-bottom:5px;color:#31566a;font-size:13px}
+
+
+/* Technical test account in community tab */
+.technical-test-profile{margin-bottom:14px}
+.technical-test-card{padding:16px;border:1px solid #eadfca;border-radius:13px;background:#fffdf8}
+.technical-test-heading{display:flex;align-items:center;gap:11px}
+.technical-test-heading h4{margin:2px 0;color:var(--navy);font-size:15px}
+.technical-test-heading small,.technical-test-label{font-size:10px;color:#92733b}
+.technical-test-label{font-weight:800}
+.technical-test-details{display:grid;gap:7px;margin-top:13px;padding:11px;border-radius:9px;background:#fff8e9;color:#6e6248;font-size:11px}
+.technical-test-details strong{color:#4b5660}
+.technical-test-note{margin:10px 0 0!important;font-size:10px!important;color:#8b7954!important;line-height:1.8}
