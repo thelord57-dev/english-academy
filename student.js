@@ -1,4 +1,3 @@
-
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
 import {
@@ -30,6 +29,7 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 
+const loadingScreen = document.getElementById("student-auth-loading");
 const loginCard = document.getElementById("student-login-card");
 const homeCard = document.getElementById("student-home-card");
 const form = document.getElementById("student-login-form");
@@ -247,20 +247,29 @@ document.getElementById("student-logout")
   });
 
 
-// استعادة جلسة الطالب عند فتح الصفحة أو العودة إليها
+// استعادة جلسة الطالب وإظهار الشاشة المناسبة بعد التحقق
 
 onAuthStateChanged(auth, async (user) => {
+
+  loadingScreen.hidden = false;
+  loginCard.hidden = true;
+  homeCard.hidden = true;
 
   if (user) {
 
     await loadStudentSpace(user);
 
+    if (homeCard.hidden) {
+      loginCard.hidden = false;
+    }
+
   } else {
 
     currentLoadedUid = null;
-    homeCard.hidden = true;
     loginCard.hidden = false;
 
   }
+
+  loadingScreen.hidden = true;
 
 });
