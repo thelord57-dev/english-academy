@@ -193,6 +193,9 @@ if(inviteAuthForm) inviteAuthForm.addEventListener("submit",async event=>{
     } else {
       await signInWithEmailAndPassword(auth,email,password);
     }
+    const outerPanel=$("parent-panel"), dashboard=$("parent-dashboard");
+    if(outerPanel) outerPanel.hidden=false;
+    if(dashboard) dashboard.hidden=false;
     message("invitation-auth-status","تم تسجيل الدخول. جارٍ التحقق من الدعوة.");
   } catch(error) {
     const text=error.code==="auth/email-already-in-use" ? "هذا البريد مسجل مسبقًا؛ اختر تسجيل الدخول."
