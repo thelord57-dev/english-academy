@@ -160,6 +160,9 @@ async function loadInvitation(user) {
   const outerPanel=$("parent-panel"), dashboard=$("parent-dashboard");
   if(outerPanel) outerPanel.hidden=false;
   if(dashboard) dashboard.hidden=false;
+  const communitySection=$("community-section"), familySection=$("family-section");
+  if(communitySection) communitySection.hidden=false;
+  if(familySection) familySection.hidden=true;
   try {
     const snap=await getDoc(doc(db,"invitations",inviteToken));
     if(!snap.exists()) throw new Error("الدعوة غير موجودة");
