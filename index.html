@@ -94,7 +94,37 @@
           <section id="community-section" class="dashboard-section community-section" role="tabpanel" aria-labelledby="community-tab" hidden>
             <div id="technical-test-profile" class="technical-test-profile" aria-live="polite"></div>
             <div class="community-intro"><span class="community-icon">✦</span><div><h4>المتعلمون الآخرون</h4><p>مساحة لإدارة المتعلمين الذين تشرف عليهم في الأكاديمية، مع إمكانية ربط ولي أمر كل متعلم ومشاركة بياناته بعد موافقته.</p></div></div>
-            <div class="community-empty"><strong>هذه المساحة قيد التجهيز</strong><p>سنضيف إنشاء ملفات المتعلمين، ودعوة أولياء أمورهم، وتحديد صلاحيات الاطلاع قبل تفعيلها.</p></div>
+            <section id="academy-admin-panel" class="community-empty" hidden>
+              <h4>إدارة الأكاديمية</h4>
+              <p>إنشاء ملف متعلم وإصدار دعوة خاصة لولي أمره. ستنسخ الرسالة وترسلها بنفسك عبر واتساب.</p>
+              <form id="new-learner-form" class="login-form">
+                <label for="learner-name">اسم المتعلم</label>
+                <input id="learner-name" name="learnerName" required maxlength="100" placeholder="الاسم الكامل">
+                <label for="learner-grade">الصف الدراسي</label>
+                <input id="learner-grade" name="grade" required maxlength="60" placeholder="مثال: ثاني متوسط">
+                <label for="guardian-name">اسم ولي الأمر</label>
+                <input id="guardian-name" name="guardianName" required maxlength="100" placeholder="اسم ولي الأمر">
+                <label for="guardian-phone">رقم جوال ولي الأمر</label>
+                <input id="guardian-phone" name="guardianPhone" type="tel" maxlength="25" placeholder="للتواصل اليدوي فقط">
+                <button class="login-submit" id="create-learner-button" type="submit">إنشاء الملف وتجهيز الدعوة</button>
+              </form>
+              <div id="admin-status" class="portal-message" role="status" aria-live="polite" hidden></div>
+              <div id="invitation-result" hidden></div>
+              <h4>طلبات ربط أولياء الأمور</h4>
+              <div id="invitation-acceptances"><p class="student-loading">ستظهر الطلبات هنا.</p></div>
+              <h4>المتعلمون المسجلون</h4>
+              <div id="academy-learners"><p class="student-loading">جارٍ تحميل القائمة...</p></div>
+            </section>
+            <section id="parent-community-panel" hidden>
+              <h4>المتعلمون المرتبطون بحسابك</h4>
+              <div id="linked-learners"><p class="student-loading">جارٍ تحميل الملفات...</p></div>
+            </section>
+            <section id="invitation-accept-panel" hidden>
+              <h4>دعوة للانضمام إلى English Academy</h4>
+              <p id="invitation-summary">تحقق من بيانات المتعلم قبل إرسال طلب الربط.</p>
+              <button class="login-submit" id="accept-invitation-button" type="button">أوافق على ربط حسابي بهذا المتعلم</button>
+              <div id="invitation-accept-status" class="portal-message" role="status" aria-live="polite" hidden></div>
+            </section>
           </section>
           <button class="logout-button" id="parent-logout" type="button">تسجيل الخروج</button>
         </div>
@@ -104,6 +134,7 @@
   </main>
 
   <footer><span>English Academy</span><span>Learn Today. Lead Tomorrow.</span></footer>
-  <script type="module" src="app.js?v=dashboard-tabs-2"></script>
+  <script type="module" src="app.js?v=dashboard-tabs-3"></script>
+  <script type="module" src="academy-admin.js?v=1"></script>
 </body>
 </html>
