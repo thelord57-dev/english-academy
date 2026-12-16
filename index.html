@@ -82,9 +82,19 @@
         <div class="portal-message" id="parent-message" role="status" aria-live="polite" hidden></div>
         <div class="parent-dashboard" id="parent-dashboard" hidden>
           <h3>مرحبًا بك في لوحة ولي الأمر</h3>
-          <p>تم التحقق من الحساب وربطه بمساحته الخاصة بنجاح.</p>
-          <div id="parent-analytics"></div>
-          <div class="students-heading"><h4>ملفات الأبناء</h4><span>مساران تعليميان مستقلان</span></div><div class="students-grid" id="students-list"><p class="student-loading">جارٍ تحميل ملفات الأبناء...</p></div>
+          <p>مساحة متابعة تعليمية خاصة وآمنة.</p>
+          <div class="dashboard-tabs" role="tablist" aria-label="أقسام لوحة التحكم">
+            <button class="dashboard-tab active" id="family-tab" type="button" role="tab" aria-selected="true" aria-controls="family-section">أبنائي</button>
+            <button class="dashboard-tab" id="community-tab" type="button" role="tab" aria-selected="false" aria-controls="community-section">المتعلمون الآخرون</button>
+          </div>
+          <section id="family-section" class="dashboard-section" role="tabpanel" aria-labelledby="family-tab">
+            <div id="parent-analytics"></div>
+            <div class="students-heading"><h4>ملفات الأبناء</h4><span>مسارات تعليمية مستقلة</span></div><div class="students-grid" id="students-list"><p class="student-loading">جارٍ تحميل ملفات الأبناء...</p></div>
+          </section>
+          <section id="community-section" class="dashboard-section community-section" role="tabpanel" aria-labelledby="community-tab" hidden>
+            <div class="community-intro"><span class="community-icon">✦</span><div><h4>المتعلمون الآخرون</h4><p>مساحة لإدارة المتعلمين الذين تشرف عليهم في الأكاديمية، مع إمكانية ربط ولي أمر كل متعلم ومشاركة بياناته بعد موافقته.</p></div></div>
+            <div class="community-empty"><strong>هذه المساحة قيد التجهيز</strong><p>سنضيف إنشاء ملفات المتعلمين، ودعوة أولياء أمورهم، وتحديد صلاحيات الاطلاع قبل تفعيلها.</p></div>
+          </section>
           <button class="logout-button" id="parent-logout" type="button">تسجيل الخروج</button>
         </div>
       </section>
