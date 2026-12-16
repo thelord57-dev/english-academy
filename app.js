@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { getFirestore, doc, getDoc, getDocs, collection, setDoc, deleteDoc, deleteField, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAxakEPLGZ5o2wKFah41ApmATwg-KjZ22o",
@@ -156,7 +156,14 @@ async function loadStudentProfiles(user) {
       const studentRef = doc(db, "parents", user.uid, "students", student.id);
       const snapshot = await getDoc(studentRef);
       const data = snapshot.data() || student;
-      studentRecords.push({ student, data });
+      const progressSnapshot = await getDocs(
+        collection(db, "parents", user.uid, "students", student.id, "learningProgress")
+      );
+      const completedLessons = progressSnapshot.docs.filter(item =>
+        item.data().status === "completed"
+      ).length;
+      const progressPercent = Math.round(completedLessons / 28 * 100);
+      studentRecords.push({ student, data, completedLessons });
       const skillLabels = {grammar:"القواعد",vocabulary:"المفردات",reading:"القراءة",listening:"الاستماع"};
       const skillScores = data.placementSkillScores || {};
       const skillSummary = data.placementTestStatus === "completed"
@@ -174,6 +181,10 @@ async function loadStudentProfiles(user) {
             <div><h5>${student.name}</h5><div class="student-grade">${data.grade || student.grade}</div></div>
           </div>
           <div class="student-status"><strong>الحالة التعليمية:</strong> ${data.placementTestStatus === "completed" ? "أكمل اختبار تحديد المستوى" : "بانتظار اختبار تحديد المستوى"}<br><strong>المستوى المعتمد:</strong> ${data.cefrLevel || "لم يُحدد بعد"}</div>
+          <div class="parent-learning-progress">
+            <div><strong>إنجاز المنهج اليومي</strong><span>${completedLessons} / 28 يومًا · ${progressPercent}%</span></div>
+            <div class="analytics-track"><i style="width:${progressPercent}%"></i></div>
+          </div>
           ${skillSummary}
         </article>`);
     }
