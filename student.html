@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -5,45 +6,136 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102a43">
   <title>بوابة الطالب | English Academy</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="student.css">
 </head>
+
 <body class="student-portal-page">
+
   <header class="topbar">
-    <a class="brand" href="index.html"><span class="brand-mark">E<span>A</span></span><span class="brand-name"><strong>English Academy</strong><small>STUDENT PORTAL</small></span></a>
+    <a class="brand" href="index.html">
+      <span class="brand-mark">E<span>A</span></span>
+      <span class="brand-name">
+        <strong>English Academy</strong>
+        <small>STUDENT PORTAL</small>
+      </span>
+    </a>
+
     <a class="back-parent" href="index.html">الرئيسية</a>
   </header>
+
   <main class="student-portal-main">
+
     <section class="student-login-card" id="student-login-card">
+
       <span class="eyebrow">WELCOME BACK</span>
+
       <h1>مرحبًا بك في رحلتك التعليمية</h1>
+
       <p>سجّل الدخول باسم المستخدم وكلمة المرور الخاصة بك.</p>
-      <form id="student-login-form" class="login-form">
+
+      <form id="student-login-form" class="login-form" autocomplete="off">
+
         <label for="student-username">اسم المستخدم</label>
-        <input id="student-username" name="username" type="text" autocomplete="username" required minlength="3" maxlength="32" pattern="[A-Za-z0-9._-]+" placeholder="مثال: mohammed">
+
+        <input
+          id="student-username"
+          name="username"
+          type="text"
+          autocomplete="off"
+          autocapitalize="none"
+          spellcheck="false"
+          required
+          minlength="3"
+          maxlength="32"
+          pattern="[A-Za-z0-9._-]+"
+          placeholder="مثال: mohammed"
+        >
+
         <label for="student-password">كلمة المرور</label>
-        <input id="student-password" name="password" type="password" autocomplete="current-password" required placeholder="أدخل كلمة المرور">
-        <button class="login-submit" id="student-login-button" type="submit">دخول إلى الأكاديمية</button>
+
+        <input
+          id="student-password"
+          name="password"
+          type="password"
+          autocomplete="new-password"
+          required
+          placeholder="أدخل كلمة المرور"
+        >
+
+        <button
+          class="login-submit"
+          id="student-login-button"
+          type="submit"
+        >
+          دخول إلى الأكاديمية
+        </button>
+
       </form>
-      <div class="student-login-message" id="student-login-message" role="status" aria-live="polite" hidden></div>
+
+      <div
+        class="student-login-message"
+        id="student-login-message"
+        role="status"
+        aria-live="polite"
+        hidden
+      ></div>
+
     </section>
+
     <section class="student-home-card" id="student-home-card" hidden>
+
       <span class="eyebrow">YOUR LEARNING SPACE</span>
+
       <h1 id="student-greeting">مرحبًا!</h1>
+
       <p>هذا مسارك التعليمي الخاص.</p>
+
       <div class="student-home-stats">
-        <div><span>الصف</span><strong id="student-grade">—</strong></div>
-        <div><span>المستوى الحالي</span><strong id="student-level">لم يحدد بعد</strong></div>
-        <div><span>الحالة</span><strong id="student-status">بانتظار تحديد المستوى</strong></div>
+
+        <div>
+          <span>الصف</span>
+          <strong id="student-grade">—</strong>
+        </div>
+
+        <div>
+          <span>المستوى الحالي</span>
+          <strong id="student-level">لم يحدد بعد</strong>
+        </div>
+
+        <div>
+          <span>الحالة</span>
+          <strong id="student-status">بانتظار تحديد المستوى</strong>
+        </div>
+
       </div>
-      <p class="student-home-note" id="student-next-step">سيظهر مسارك التعليمي هنا بعد إكمال تحديد المستوى.</p>
-      <a class="primary-test-btn student-start-assessment" id="student-start-assessment" href="placement.html">ابدأ اختبار تحديد المستوى</a>
-      <button class="logout-button" id="student-logout" type="button">تسجيل الخروج</button>
+
+      <p class="student-home-note" id="student-next-step">
+        سيظهر مسارك التعليمي هنا بعد إكمال تحديد المستوى.
+      </p>
+
+      <a
+        class="primary-test-btn student-start-assessment"
+        id="student-start-assessment"
+        href="placement.html"
+      >
+        ابدأ اختبار تحديد المستوى
+      </a>
+
+      <button class="logout-button" id="student-logout" type="button">
+        تسجيل الخروج
+      </button>
+
     </section>
+
   </main>
+
   <script type="module" src="student.js"></script>
+
 </body>
 </html>
