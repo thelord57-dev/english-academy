@@ -26,6 +26,7 @@ const familyTab = document.getElementById("family-tab");
 const communityTab = document.getElementById("community-tab");
 const familySection = document.getElementById("family-section");
 const communitySection = document.getElementById("community-section");
+const OWNER_PARENT_UID = "9QhtNcRsynQnHWTzi6hMbBLFp8f2";
 
 function activateDashboardTab(tab) {
   const showFamily = tab === "family";
@@ -38,7 +39,9 @@ function activateDashboardTab(tab) {
 }
 familyTab.addEventListener("click", () => activateDashboardTab("family"));
 communityTab.addEventListener("click", () => activateDashboardTab("community"));
-communityTab.addEventListener("click", loadTechnicalTestProfile);
+communityTab.addEventListener("click", () => {
+  if (auth.currentUser?.uid === OWNER_PARENT_UID) loadTechnicalTestProfile();
+});
 
 async function loadTechnicalTestProfile() {
   const container = document.getElementById("technical-test-profile");
@@ -192,7 +195,7 @@ async function loadStudentProfiles(user) {
             await deleteDoc(doc(studentRef, "placementAttempts", studentData.placementResultId));
           }
           await updateStudentPlacementReset(studentRef);
-          await loadStudentProfiles(user);
+          await configureParentDashboard(user);
         } catch (error) {
           console.error("تعذر مسح نتيجة الاختبار:", error);
           button.disabled = false;
@@ -217,6 +220,24 @@ async function updateStudentPlacementReset(studentRef) {
     placementUpdatedAt: deleteField(),
     learningStatus: "ready_for_placement"
   });
+}
+
+async function configureParentDashboard(user) {
+  const isOwner = user.uid === OWNER_PARENT_UID;
+  familyTab.hidden = !isOwner;
+  familySection.hidden = !isOwner;
+  communityTab.hidden = false;
+  const technicalProfile = document.getElementById("technical-test-profile");
+  if (technicalProfile) technicalProfile.hidden = !isOwner;
+
+  if (isOwner) {
+    activateDashboardTab("family");
+    await loadStudentProfiles(user);
+  } else {
+    activateDashboardTab("community");
+    const heading = document.querySelector("#community-section .community-intro p");
+    if (heading) heading.textContent = "هنا تظهر ملفات المتعلمين الذين ربط المشرف حسابك بهم بعد موافقتك.";
+  }
 }
 
 function showParentMessage(message, isError = false) {
@@ -306,7 +327,7 @@ onAuthStateChanged(auth, async (user) => {
       parentDashboard.hidden = false;
       parentPanel.hidden = false;
       showParentMessage("أنت مسجل الدخول بالفعل.");
-      await loadStudentProfiles(user);
+      await configureParentDashboard(user);
     }
   } catch (error) {
     console.error("تعذر تحميل مساحة ولي الأمر:", error);
