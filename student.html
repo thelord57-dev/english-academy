@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -13,6 +12,58 @@
 
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="student.css">
+
+  <style>
+    #student-login-card[hidden],
+    #student-home-card[hidden],
+    #student-auth-loading[hidden] {
+      display: none !important;
+    }
+
+    #student-auth-loading {
+      width: min(100% - 32px, 520px);
+      margin: 48px auto;
+      padding: 42px 24px;
+      text-align: center;
+      background: #ffffff;
+      border: 1px solid #e5edf4;
+      border-radius: 22px;
+      box-shadow: 0 14px 40px rgba(16, 42, 67, 0.08);
+      color: #102a43;
+      font-family: "Cairo", sans-serif;
+    }
+
+    #student-auth-loading .loading-spinner {
+      width: 38px;
+      height: 38px;
+      margin: 0 auto 18px;
+      border: 4px solid #dce7f0;
+      border-top-color: #2474a6;
+      border-radius: 50%;
+      animation: student-spin 0.8s linear infinite;
+    }
+
+    #student-auth-loading h1 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    #student-auth-loading p {
+      margin: 0;
+      color: #62788c;
+      font-size: 14px;
+    }
+
+    @keyframes student-spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #student-auth-loading .loading-spinner {
+        animation: none;
+      }
+    }
+  </style>
 </head>
 
 <body class="student-portal-page">
@@ -31,7 +82,13 @@
 
   <main class="student-portal-main">
 
-    <section class="student-login-card" id="student-login-card">
+    <section id="student-auth-loading" role="status" aria-live="polite">
+      <div class="loading-spinner" aria-hidden="true"></div>
+      <h1>نجهّز مسارك التعليمي</h1>
+      <p>جارٍ التحقق من جلستك وتحميل بياناتك...</p>
+    </section>
+
+    <section class="student-login-card" id="student-login-card" hidden>
 
       <span class="eyebrow">WELCOME BACK</span>
 
