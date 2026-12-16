@@ -157,6 +157,9 @@ async function loadParentLinks(user) {
 async function loadInvitation(user) {
   if(!inviteToken || !user || !invitePanel) return;
   invitePanel.hidden=false; adminPanel && (adminPanel.hidden=true); parentPanel && (parentPanel.hidden=true);
+  const outerPanel=$("parent-panel"), dashboard=$("parent-dashboard");
+  if(outerPanel) outerPanel.hidden=false;
+  if(dashboard) dashboard.hidden=false;
   try {
     const snap=await getDoc(doc(db,"invitations",inviteToken));
     if(!snap.exists()) throw new Error("الدعوة غير موجودة");
