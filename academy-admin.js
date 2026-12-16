@@ -214,6 +214,11 @@ onAuthStateChanged(auth,async user=>{
   if(!user) {
     if(inviteToken && invitePanel) {
       invitePanel.hidden=false; adminPanel && (adminPanel.hidden=true); parentPanel && (parentPanel.hidden=true);
+      const outerPanel=$("parent-panel"), dashboard=$("parent-dashboard"), communitySection=$("community-section"), familySection=$("family-section");
+      if(outerPanel) outerPanel.hidden=false;
+      if(dashboard) dashboard.hidden=false;
+      if(communitySection) communitySection.hidden=false;
+      if(familySection) familySection.hidden=true;
       const authPanel=$("invitation-auth-required"); if(authPanel) authPanel.hidden=false;
       const summary=$("invitation-summary"); if(summary) summary.textContent="سجّل الدخول أو أنشئ حساب ولي أمر أولًا، ثم راجع بيانات الدعوة.";
     }
