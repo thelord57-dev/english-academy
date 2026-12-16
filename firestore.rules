@@ -201,6 +201,56 @@ service cloud.firestore {
       allow create, update, delete: if isAdmin();
     }
 
+    // دعوات ولي الأمر: الرابط يحمل رمزًا عشوائيًا عالي العشوائية، ولا يمكن تعداد الدعوات.
+    match /invitations/{token} {
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasAll([
+          'learnerId', 'learnerName', 'grade', 'guardianName',
+          'guardianPhone', 'status', 'createdBy', 'createdAt', 'expiresAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'learnerId', 'learnerName', 'grade', 'guardianName',
+          'guardianPhone', 'status', 'createdBy', 'createdAt', 'expiresAt'
+        ])
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.expiresAt is timestamp
+        && request.resource.data.expiresAt > request.time
+        && request.resource.data.learnerId is string
+        && exists(/databases/$(database)/documents/learners/$(request.resource.data.learnerId));
+      allow get: if isAdmin()
+        || (signedIn()
+          && resource.data.status == 'pending'
+          && resource.data.expiresAt > request.time);
+      allow list: if isAdmin();
+      allow update, delete: if isAdmin();
+    }
+
+    // موافقة ولي الأمر تسجل كطلب مستقل، ولا تنشئ الربط مباشرة.
+    match /invitationAcceptances/{requestId} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasAll([
+          'invitationId', 'learnerId', 'learnerName',
+          'parentUid', 'parentEmail', 'status', 'createdAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'invitationId', 'learnerId', 'learnerName',
+          'parentUid', 'parentEmail', 'status', 'createdAt'
+        ])
+        && request.resource.data.parentUid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.invitationId is string
+        && exists(/databases/$(database)/documents/invitations/$(request.resource.data.invitationId))
+        && get(/databases/$(database)/documents/invitations/$(request.resource.data.invitationId)).data.status == 'pending'
+        && get(/databases/$(database)/documents/invitations/$(request.resource.data.invitationId)).data.expiresAt > request.time
+        && get(/databases/$(database)/documents/invitations/$(request.resource.data.invitationId)).data.learnerId == request.resource.data.learnerId;
+      allow get, list: if isAdmin()
+        || (signedIn() && resource.data.parentUid == request.auth.uid);
+      allow update, delete: if isAdmin();
+    }
+
     // منع الوصول إلى أي مسار آخر غير مصرح به.
     match /{document=**} {
       allow read, write: if false;
