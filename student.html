@@ -176,6 +176,39 @@
         سيظهر مسارك التعليمي هنا بعد إكمال تحديد المستوى.
       </p>
 
+      <section class="student-learning-plan" id="student-learning-plan" hidden aria-labelledby="learning-plan-title">
+        <div class="learning-plan-heading">
+          <span class="eyebrow">YOUR DAILY PROGRAM</span>
+          <h2 id="learning-plan-title">مسارك اليومي</h2>
+          <p id="learning-plan-target"></p>
+        </div>
+        <div class="learning-progress-wrap">
+          <div class="learning-progress-label"><strong>إنجازك</strong><span id="learning-progress-text">0 من 28</span></div>
+          <progress id="learning-progress" max="28" value="0"></progress>
+        </div>
+        <div class="learning-selectors">
+          <label>الأسبوع<select id="learning-week-select"></select></label>
+          <label>اليوم<select id="learning-day-select"></select></label>
+        </div>
+        <article class="learning-lesson">
+          <div class="learning-lesson-meta"><span id="learning-week-label"></span><span id="learning-day-label"></span></div>
+          <h3 id="learning-lesson-title"></h3>
+          <p class="learning-goal" id="learning-lesson-goal"></p>
+          <div class="learning-block"><h4>1. المفردات — 5 دقائق</h4><p id="learning-vocabulary"></p></div>
+          <div class="learning-block"><h4>2. القاعدة — 7 دقائق</h4><p id="learning-grammar"></p></div>
+          <div class="learning-block"><h4>3. القراءة — 6 دقائق</h4><p class="learning-english" id="learning-reading" dir="ltr"></p></div>
+          <div class="learning-block"><div class="learning-block-heading"><h4>4. الاستماع — 5 دقائق</h4><button type="button" class="learning-listen" id="learning-listen-button">استمع للنص</button></div><p class="learning-english" id="learning-listening" dir="ltr"></p></div>
+          <div class="learning-block"><h4>5. التحدث — 4 دقائق</h4><p id="learning-speaking"></p></div>
+          <div class="learning-block"><h4>6. التطبيق والتقويم — 3 دقائق</h4><p id="learning-task"></p><p class="learning-check"><strong>تحقق من فهمك:</strong> <span id="learning-check"></span></p></div>
+        </article>
+        <div class="learning-actions">
+          <button type="button" class="learning-secondary" id="learning-previous">اليوم السابق</button>
+          <button type="button" class="learning-complete" id="learning-complete">تسجيل إنجاز اليوم</button>
+          <button type="button" class="learning-secondary" id="learning-next">اليوم التالي</button>
+        </div>
+        <p class="learning-progress-note">يُحفظ مؤشر الإنجاز حاليًا على جهاز الطالب نفسه. مزامنته مع لوحة ولي الأمر ستكون في مرحلة ربط التقدم بقاعدة البيانات.</p>
+      </section>
+
       <a
         class="primary-test-btn student-start-assessment"
         id="student-start-assessment"
