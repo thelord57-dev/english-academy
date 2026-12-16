@@ -210,6 +210,8 @@ async function finishTest(){
   }
   const note=el("result-note");
   if(note) note.textContent="المستوى مؤشر داخلي مبدئي يستند إلى أداء متدرج في المهارات الأربع. لا يمثل شهادة CEFR رسمية، ويظل بانتظار مراجعة ولي الأمر.";
+  let savedAttemptId=null;
+  let saveStage="create_attempt";
   try{
     const studentRef=doc(db,"parents",student.parentUid,"students",studentId);
     const attemptRef=await addDoc(collection(studentRef,"placementAttempts"),{
@@ -223,6 +225,8 @@ async function finishTest(){
       durationSeconds:Math.round((Date.now()-startedAt)/1000),
       status:"submitted_for_review"
     });
+    savedAttemptId=attemptRef.id;
+    saveStage="update_student_profile";
     await updateDoc(studentRef,{
       placementTestStatus:"completed",
       learningStatus:"awaiting_level_review",
@@ -232,10 +236,16 @@ async function finishTest(){
       placementProvisionalLevel:provisional,
       placementUpdatedAt:serverTimestamp()
     });
-    el("result-summary").textContent+=" تم حفظ إجاباتك بنجاح، وستُراجع النتيجة قبل اعتماد المستوى في ملفك.";
+    el("result-summary").textContent+=" تم حفظ المحاولة بنجاح في ملفك، وستُراجع النتيجة قبل اعتماد المستوى.";
   }catch(error){
-    console.error("Saving placement attempt failed:",error);
-    el("result-summary").textContent+=" تعذر حفظ النتيجة. لا تغلق الصفحة قبل إبلاغ ولي الأمر.";
+    console.error("Saving placement attempt failed:",{stage:saveStage,attemptId:savedAttemptId,code:error?.code,message:error?.message,error});
+    const code=error?.code||"unknown";
+    const detail=error?.message||String(error);
+    if(savedAttemptId){
+      el("result-summary").textContent+=" حُفظت محاولة الاختبار، لكن تعذر تحديث ملخص ملف الطالب. رقم المحاولة: "+savedAttemptId+" — رمز الخطأ: "+code+".";
+    }else{
+      el("result-summary").textContent+=" لم تُحفظ المحاولة في قاعدة البيانات. مرحلة الحفظ: "+saveStage+" — رمز الخطأ: "+code+" — "+detail;
+    }
   }
 }
 
