@@ -137,6 +137,45 @@ service cloud.firestore {
 
           allow update, delete: if isParent(parentId);
         }
+
+        // إنجازات المنهج اليومي: الطالب يكتب سجله، وولي الأمر يقرأه.
+        match /learningProgress/{lessonId} {
+          function validLearningProgress() {
+            return request.resource.data.keys().hasAll([
+              'studentId', 'lessonId', 'lessonTitle', 'planLevel',
+              'weekNumber', 'dayNumber', 'status', 'completedAt'
+            ])
+            && request.resource.data.keys().hasOnly([
+              'studentId', 'lessonId', 'lessonTitle', 'planLevel',
+              'weekNumber', 'dayNumber', 'status', 'completedAt',
+              'migratedFromLocal'
+            ])
+            && request.resource.data.studentId == studentId
+            && request.resource.data.lessonId == lessonId
+            && request.resource.data.lessonTitle is string
+            && request.resource.data.lessonTitle.size() > 0
+            && request.resource.data.lessonTitle.size() <= 160
+            && request.resource.data.planLevel in ['A1', 'A2', 'B1', 'B2']
+            && request.resource.data.weekNumber is int
+            && request.resource.data.weekNumber >= 1
+            && request.resource.data.weekNumber <= 4
+            && request.resource.data.dayNumber is int
+            && request.resource.data.dayNumber >= 1
+            && request.resource.data.dayNumber <= 28
+            && request.resource.data.status == 'completed'
+            && request.resource.data.completedAt == request.time
+            && (
+              !('migratedFromLocal' in request.resource.data)
+              || request.resource.data.migratedFromLocal == true
+            );
+          }
+
+          allow read: if isParent(parentId)
+            || studentBelongsTo(parentId, studentId);
+          allow create, update: if studentBelongsTo(parentId, studentId)
+            && validLearningProgress();
+          allow delete: if isParent(parentId);
+        }
       }
     }
 
