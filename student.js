@@ -1,5 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { learningPlans } from "./curriculum.js";
+import { learningPlans } from "./curriculum.js?v=daily-plan-1";
 
 import {
   getAuth,
@@ -131,8 +131,8 @@ function renderLearningPlan(studentId, uid) {
     progressText.textContent = completed + " من 28 يومًا مكتملًا على هذا الجهاز";
     previous.disabled = currentIndex === 0;
     next.disabled = currentIndex === lessons.length - 1;
-    completeButton.textContent = currentIndex < completed ? "أُنجز هذا اليوم ✓" : "تسجيل إنجاز اليوم";
-    completeButton.disabled = currentIndex < completed;
+    completeButton.textContent = currentIndex < completed ? "أُنجز هذا اليوم ✓" : currentIndex > completed ? "أكمل الأيام السابقة أولًا" : "تسجيل إنجاز اليوم";
+    completeButton.disabled = currentIndex !== completed || completed >= 28;
   }
 
   weekSelect.addEventListener("change", () => {
