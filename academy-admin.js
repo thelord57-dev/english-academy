@@ -1,7 +1,7 @@
 import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import {
-  getFirestore, doc, collection, getDoc, getDocs, setDoc, updateDoc,
+  getFirestore, doc, collection, getDoc, getDocs, setDoc, updateDoc, writeBatch,
   serverTimestamp, Timestamp
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
@@ -61,17 +61,19 @@ async function createLearner(event) {
     const learnerRef=doc(collection(db,"learners"));
     const token=randomToken();
     const expiresAt=Timestamp.fromDate(new Date(Date.now()+7*24*60*60*1000));
-    await setDoc(learnerRef,{
+    const batch=writeBatch(db);
+    batch.set(learnerRef,{
       name:data.learnerName, grade:data.grade, guardianName:data.guardianName,
       guardianPhone:data.guardianPhone, status:"active",
       createdBy:auth.currentUser.uid, createdAt:serverTimestamp()
     });
-    await setDoc(doc(db,"invitations",token),{
+    batch.set(doc(db,"invitations",token),{
       learnerId:learnerRef.id, learnerName:data.learnerName, grade:data.grade,
       guardianName:data.guardianName, guardianPhone:data.guardianPhone,
       status:"pending", createdBy:auth.currentUser.uid,
       createdAt:serverTimestamp(), expiresAt
     });
+    await batch.commit();
     const url=new URL("index.html",location.href); url.searchParams.set("invite",token);
     const text=invitationMessage(data,url.href);
     $("invitation-result").innerHTML=`
@@ -121,12 +123,14 @@ async function approveAcceptance(id,button) {
     const ref=doc(db,"invitationAcceptances",id), snap=await getDoc(ref);
     if(!snap.exists() || snap.data().status!=="pending") throw new Error("طلب غير متاح");
     const d=snap.data();
-    await setDoc(doc(db,"parentLearnerLinks",d.parentUid,"learners",d.learnerId),{
+    const batch=writeBatch(db);
+    batch.set(doc(db,"parentLearnerLinks",d.parentUid,"learners",d.learnerId),{
       learnerId:d.learnerId, status:"active", approvedBy:auth.currentUser.uid,
       approvedAt:serverTimestamp()
     });
-    await updateDoc(ref,{status:"approved",approvedAt:serverTimestamp(),approvedBy:auth.currentUser.uid});
-    if(d.invitationId) await updateDoc(doc(db,"invitations",d.invitationId),{status:"accepted",acceptedBy:d.parentUid,acceptedAt:serverTimestamp()});
+    batch.update(ref,{status:"approved",approvedAt:serverTimestamp(),approvedBy:auth.currentUser.uid});
+    if(d.invitationId) batch.update(doc(db,"invitations",d.invitationId),{status:"accepted",acceptedBy:d.parentUid,acceptedAt:serverTimestamp()});
+    await batch.commit();
     message("admin-status","تم اعتماد الربط بنجاح.");
     await loadAdminData();
   } catch(error) {
@@ -162,7 +166,7 @@ async function loadInvitation(user) {
     $("accept-invitation-button").onclick=async()=>{
       const b=$("accept-invitation-button"); b.disabled=true; b.textContent="جارٍ إرسال الموافقة...";
       try{
-        const requestRef=doc(collection(db,"invitationAcceptances"));
+        const requestRef=doc(db,"invitationAcceptances",inviteToken);
         await setDoc(requestRef,{
           invitationId:inviteToken, learnerId:d.learnerId, learnerName:d.learnerName,
           parentUid:user.uid, parentEmail:user.email||"", status:"pending", createdAt:serverTimestamp()
@@ -174,8 +178,39 @@ async function loadInvitation(user) {
   }catch(error){console.error(error);$("invitation-summary").textContent=error.message||"تعذر التحقق من الدعوة."; $("accept-invitation-button").hidden=true;}
 }
 
+const inviteAuthForm=$("invitation-auth-form");
+if(inviteAuthForm) inviteAuthForm.addEventListener("submit",async event=>{
+  event.preventDefault();
+  const email=inviteAuthForm.email.value.trim(), password=inviteAuthForm.password.value;
+  const mode=$("invitation-auth-mode").value;
+  const button=$("invitation-auth-button"); button.disabled=true;
+  try {
+    if(mode==="register") {
+      const credential=await createUserWithEmailAndPassword(auth,email,password);
+      await setDoc(doc(db,"parents",credential.user.uid),{
+        email:credential.user.email||email, role:"parent", createdAt:serverTimestamp()
+      });
+    } else {
+      await signInWithEmailAndPassword(auth,email,password);
+    }
+    message("invitation-auth-status","تم تسجيل الدخول. جارٍ التحقق من الدعوة.");
+  } catch(error) {
+    const text=error.code==="auth/email-already-in-use" ? "هذا البريد مسجل مسبقًا؛ اختر تسجيل الدخول."
+      : error.code==="auth/weak-password" ? "كلمة المرور يجب أن تكون 6 أحرف على الأقل."
+      : "تعذر إتمام العملية. تحقق من البريد وكلمة المرور.";
+    message("invitation-auth-status",text,true);
+  } finally { button.disabled=false; }
+});
 onAuthStateChanged(auth,async user=>{
-  if(!user) return;
+  if(!user) {
+    if(inviteToken && invitePanel) {
+      invitePanel.hidden=false; adminPanel && (adminPanel.hidden=true); parentPanel && (parentPanel.hidden=true);
+      const authPanel=$("invitation-auth-required"); if(authPanel) authPanel.hidden=false;
+      const summary=$("invitation-summary"); if(summary) summary.textContent="سجّل الدخول أو أنشئ حساب ولي أمر أولًا، ثم راجع بيانات الدعوة.";
+    }
+    return;
+  }
+  const authPanel=$("invitation-auth-required"); if(authPanel) authPanel.hidden=true;
   const isAdmin=user.uid===ADMIN_UID;
   if(adminPanel) adminPanel.hidden=!isAdmin;
   if(parentPanel) parentPanel.hidden=isAdmin;
