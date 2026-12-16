@@ -1,0 +1,209 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // المشرف العام: حساب مالك الأكاديمية المعتمد.
+    function isAdmin() {
+      return signedIn()
+        && request.auth.uid == '9QhtNcRsynQnHWTzi6hMbBLFp8f2';
+    }
+
+    function isParent(parentId) {
+      return signedIn() && request.auth.uid == parentId;
+    }
+
+    function studentAccountExists() {
+      return signedIn()
+        && exists(
+          /databases/$(database)/documents/studentAccounts/$(request.auth.uid)
+        );
+    }
+
+    function studentBelongsTo(parentId, studentId) {
+      return studentAccountExists()
+        && get(
+          /databases/$(database)/documents/studentAccounts/$(request.auth.uid)
+        ).data.parentUid == parentId
+        && get(
+          /databases/$(database)/documents/studentAccounts/$(request.auth.uid)
+        ).data.studentId == studentId;
+    }
+
+    function validStudentAttempt(parentId, studentId) {
+      return studentBelongsTo(parentId, studentId)
+        && request.resource.data.keys().hasAll([
+          'assessmentVersion',
+          'answers',
+          'overallScore',
+          'skillScores',
+          'provisionalLevel',
+          'startedAt',
+          'completedAt',
+          'durationSeconds',
+          'status'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'assessmentVersion',
+          'answers',
+          'overallScore',
+          'skillScores',
+          'provisionalLevel',
+          'startedAt',
+          'completedAt',
+          'durationSeconds',
+          'status'
+        ])
+        && request.resource.data.assessmentVersion == 'diagnostic-v3-50'
+        && request.resource.data.answers is list
+        && request.resource.data.answers.size() == 50
+        && request.resource.data.overallScore is number
+        && request.resource.data.overallScore >= 0
+        && request.resource.data.overallScore <= 100
+        && request.resource.data.skillScores is map
+        && request.resource.data.provisionalLevel in ['A1', 'A2', 'B1', 'B2']
+        && request.resource.data.startedAt is timestamp
+        && request.resource.data.completedAt is timestamp
+        && request.resource.data.durationSeconds is int
+        && request.resource.data.durationSeconds >= 0
+        && request.resource.data.durationSeconds <= 14400
+        && request.resource.data.status == 'submitted_for_review';
+    }
+
+    function validStudentResultUpdate() {
+      return request.resource.data.diff(resource.data)
+        .affectedKeys().hasOnly([
+          'placementTestStatus',
+          'learningStatus',
+          'placementResultId',
+          'placementScore',
+          'placementSkillScores',
+          'placementProvisionalLevel',
+          'placementUpdatedAt'
+        ])
+        && request.resource.data.placementTestStatus == 'completed'
+        && request.resource.data.learningStatus == 'awaiting_level_review'
+        && request.resource.data.placementResultId is string
+        && request.resource.data.placementScore is number
+        && request.resource.data.placementScore >= 0
+        && request.resource.data.placementScore <= 100
+        && request.resource.data.placementSkillScores is map
+        && request.resource.data.placementProvisionalLevel in ['A1', 'A2', 'B1', 'B2']
+        && request.resource.data.placementUpdatedAt is timestamp;
+    }
+
+    // يتحقق من وجود ربط فعّال أنشأه المشرف.
+    function isLinkedParent(learnerId) {
+      return signedIn()
+        && exists(
+          /databases/$(database)/documents/parentLearnerLinks/$(request.auth.uid)/learners/$(learnerId)
+        )
+        && get(
+          /databases/$(database)/documents/parentLearnerLinks/$(request.auth.uid)/learners/$(learnerId)
+        ).data.status == 'active';
+    }
+
+    match /studentAccounts/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // المسارات الحالية للأبناء محفوظة دون تغيير.
+    match /parents/{parentId} {
+      allow read, write: if isParent(parentId);
+
+      match /students/{studentId} {
+        allow read: if isParent(parentId)
+          || studentBelongsTo(parentId, studentId);
+
+        allow create, delete: if isParent(parentId);
+
+        allow update: if isParent(parentId)
+          || (
+            studentBelongsTo(parentId, studentId)
+            && validStudentResultUpdate()
+          );
+
+        match /placementAttempts/{attemptId} {
+          allow read: if isParent(parentId)
+            || studentBelongsTo(parentId, studentId);
+
+          allow create: if isParent(parentId)
+            || validStudentAttempt(parentId, studentId);
+
+          allow update, delete: if isParent(parentId);
+        }
+      }
+    }
+
+    // طلبات إضافة متعلمين جدد.
+    match /learnerRequests/{requestId} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasAll([
+          'parentUid',
+          'learnerName',
+          'grade',
+          'status',
+          'createdAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'parentUid',
+          'learnerName',
+          'grade',
+          'status',
+          'createdAt'
+        ])
+        && request.resource.data.parentUid == request.auth.uid
+        && request.resource.data.learnerName is string
+        && request.resource.data.learnerName.size() > 0
+        && request.resource.data.learnerName.size() <= 100
+        && request.resource.data.grade is string
+        && request.resource.data.grade.size() > 0
+        && request.resource.data.grade.size() <= 60
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time;
+
+      allow get, list: if isAdmin()
+        || (signedIn() && resource.data.parentUid == request.auth.uid);
+
+      allow update, delete: if isAdmin();
+    }
+
+    // ملفات المتعلمين المركزيين: إنشاؤها وإدارتها للمشرف فقط.
+    match /learners/{learnerId} {
+      allow get: if isAdmin() || isLinkedParent(learnerId);
+      allow list: if isAdmin();
+      allow create, update, delete: if isAdmin();
+
+      match /placementAttempts/{attemptId} {
+        allow read: if isAdmin() || isLinkedParent(learnerId);
+        allow write: if isAdmin();
+      }
+
+      match /progress/{recordId} {
+        allow read: if isAdmin() || isLinkedParent(learnerId);
+        allow write: if isAdmin();
+      }
+
+      match /learningPlans/{planId} {
+        allow read: if isAdmin() || isLinkedParent(learnerId);
+        allow write: if isAdmin();
+      }
+    }
+
+    // روابط أولياء الأمور لا ينشئها أو يغيرها إلا المشرف.
+    match /parentLearnerLinks/{parentUid}/learners/{learnerId} {
+      allow get, list: if isAdmin() || isParent(parentUid);
+      allow create, update, delete: if isAdmin();
+    }
+
+    // منع الوصول إلى أي مسار آخر غير مصرح به.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
