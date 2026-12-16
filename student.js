@@ -1,4 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { learningPlans } from "./curriculum.js";
 
 import {
   getAuth,
@@ -56,6 +57,119 @@ function setLoading(isLoading) {
 }
 
 
+function renderLearningPlan(studentId, uid) {
+  const host = document.getElementById("student-learning-plan");
+  const plan = learningPlans[studentId];
+  if (!host || !plan) {
+    if (host) host.hidden = true;
+    return;
+  }
+
+  const lessons = plan.weeks.flatMap((week, weekIndex) =>
+    week.days.map((lesson, dayIndex) => ({ ...lesson, weekIndex, dayIndex }))
+  );
+  const storageKey = "ea-learning-progress-" + uid;
+  let completed = 0;
+  try {
+    completed = Number(localStorage.getItem(storageKey) || 0);
+  } catch (_) {}
+
+  let currentIndex = Math.min(completed, lessons.length - 1);
+  const title = document.getElementById("learning-plan-title");
+  const target = document.getElementById("learning-plan-target");
+  const weekLabel = document.getElementById("learning-week-label");
+  const dayLabel = document.getElementById("learning-day-label");
+  const lessonTitle = document.getElementById("learning-lesson-title");
+  const lessonGoal = document.getElementById("learning-lesson-goal");
+  const vocabulary = document.getElementById("learning-vocabulary");
+  const grammar = document.getElementById("learning-grammar");
+  const reading = document.getElementById("learning-reading");
+  const listening = document.getElementById("learning-listening");
+  const speaking = document.getElementById("learning-speaking");
+  const task = document.getElementById("learning-task");
+  const check = document.getElementById("learning-check");
+  const progress = document.getElementById("learning-progress");
+  const progressText = document.getElementById("learning-progress-text");
+  const previous = document.getElementById("learning-previous");
+  const next = document.getElementById("learning-next");
+  const completeButton = document.getElementById("learning-complete");
+  const weekSelect = document.getElementById("learning-week-select");
+  const daySelect = document.getElementById("learning-day-select");
+  const listenButton = document.getElementById("learning-listen-button");
+
+  title.textContent = "مسارك اليومي — " + plan.level;
+  target.textContent = plan.target;
+  weekSelect.innerHTML = plan.weeks.map((week, i) =>
+    '<option value="' + i + '">الأسبوع ' + (i + 1) + ': ' + week.title.split(": ").slice(1).join(": ") + '</option>'
+  ).join("");
+
+  function updateDayOptions() {
+    const w = Number(weekSelect.value);
+    daySelect.innerHTML = plan.weeks[w].days.map((lesson, i) =>
+      '<option value="' + i + '">اليوم ' + (w * 7 + i + 1) + ' — ' + lesson.title + '</option>'
+    ).join("");
+  }
+
+  function render() {
+    const lesson = lessons[currentIndex];
+    const week = plan.weeks[lesson.weekIndex];
+    weekSelect.value = String(lesson.weekIndex);
+    updateDayOptions();
+    daySelect.value = String(lesson.dayIndex);
+    weekLabel.textContent = week.title;
+    dayLabel.textContent = "اليوم " + (currentIndex + 1) + " من 28";
+    lessonTitle.textContent = lesson.title;
+    lessonGoal.textContent = week.focus;
+    vocabulary.textContent = lesson.words;
+    grammar.textContent = lesson.grammar;
+    reading.textContent = lesson.reading;
+    listening.textContent = lesson.listening;
+    speaking.textContent = lesson.speak;
+    task.textContent = lesson.task;
+    check.textContent = lesson.check;
+    progress.value = Math.min(completed, 28);
+    progressText.textContent = completed + " من 28 يومًا مكتملًا على هذا الجهاز";
+    previous.disabled = currentIndex === 0;
+    next.disabled = currentIndex === lessons.length - 1;
+    completeButton.textContent = currentIndex < completed ? "أُنجز هذا اليوم ✓" : "تسجيل إنجاز اليوم";
+    completeButton.disabled = currentIndex < completed;
+  }
+
+  weekSelect.addEventListener("change", () => {
+    currentIndex = Number(weekSelect.value) * 7;
+    updateDayOptions();
+    render();
+  });
+  daySelect.addEventListener("change", () => {
+    currentIndex = Number(weekSelect.value) * 7 + Number(daySelect.value);
+    render();
+  });
+  previous.addEventListener("click", () => { currentIndex = Math.max(0, currentIndex - 1); render(); });
+  next.addEventListener("click", () => { currentIndex = Math.min(27, currentIndex + 1); render(); });
+  completeButton.addEventListener("click", () => {
+    if (currentIndex === completed && completed < 28) {
+      completed += 1;
+      try { localStorage.setItem(storageKey, String(completed)); } catch (_) {}
+      render();
+    }
+  });
+  listenButton.addEventListener("click", () => {
+    if (!("speechSynthesis" in window)) {
+      alert("ميزة القراءة الصوتية غير متاحة في هذا المتصفح.");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(listening.textContent);
+    utterance.lang = "en-US";
+    utterance.rate = 0.88;
+    window.speechSynthesis.speak(utterance);
+  });
+
+  render();
+  host.hidden = false;
+}
+
+
 async function loadStudentSpace(user) {
 
   if (currentLoadedUid === user.uid) return;
@@ -106,6 +220,7 @@ async function loadStudentSpace(user) {
     }
 
     const profile = profileSnap.data();
+    renderLearningPlan(account.studentId, user.uid);
 
     document.getElementById("student-greeting").textContent =
       "مرحبًا يا " + (profile.name || "طالبنا المبدع");
