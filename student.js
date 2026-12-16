@@ -11,7 +11,11 @@ import {
 import {
   getFirestore,
   doc,
-  getDoc
+  getDoc,
+  collection,
+  getDocs,
+  setDoc,
+  serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 
@@ -57,7 +61,7 @@ function setLoading(isLoading) {
 }
 
 
-function renderLearningPlan(studentId, uid) {
+async function renderLearningPlan(studentId, uid, parentUid) {
   const host = document.getElementById("student-learning-plan");
   const plan = learningPlans[studentId];
   if (!host || !plan) {
@@ -68,11 +72,46 @@ function renderLearningPlan(studentId, uid) {
   const lessons = plan.weeks.flatMap((week, weekIndex) =>
     week.days.map((lesson, dayIndex) => ({ ...lesson, weekIndex, dayIndex }))
   );
-  const storageKey = "ea-learning-progress-" + uid;
+  const progressCollection = collection(
+    db, "parents", parentUid, "students", studentId, "learningProgress"
+  );
+  const legacyStorageKey = "ea-learning-progress-" + uid;
   let completed = 0;
   try {
-    completed = Number(localStorage.getItem(storageKey) || 0);
-  } catch (_) {}
+    const savedProgress = await getDocs(progressCollection);
+    completed = savedProgress.docs.filter(item =>
+      item.data().status === "completed"
+    ).length;
+
+    // ترحيل الإنجاز المحلي السابق مرة واحدة حتى لا يفقد الطالب ما سجله قبل المزامنة.
+    if (savedProgress.empty) {
+      let legacyCompleted = 0;
+      try {
+        legacyCompleted = Math.max(0, Math.min(28,
+          Number(localStorage.getItem(legacyStorageKey) || 0)
+        ));
+      } catch (_) {}
+      for (let i = 0; i < legacyCompleted; i++) {
+        const legacyLesson = lessons[i];
+        await setDoc(doc(progressCollection, "day-" + String(i + 1).padStart(2, "0")), {
+          studentId,
+          lessonId: "day-" + String(i + 1).padStart(2, "0"),
+          lessonTitle: legacyLesson.title,
+          planLevel: plan.level,
+          weekNumber: legacyLesson.weekIndex + 1,
+          dayNumber: i + 1,
+          status: "completed",
+          completedAt: serverTimestamp(),
+          migratedFromLocal: true
+        });
+      }
+      completed = legacyCompleted;
+    }
+  } catch (error) {
+    console.error("Learning progress could not be loaded:", error);
+    showMessage("تعذر تحميل تقدمك المحفوظ. تحقق من صلاحيات قاعدة البيانات.", true);
+    return;
+  }
 
   let currentIndex = Math.min(completed, lessons.length - 1);
   const title = document.getElementById("learning-plan-title");
@@ -128,7 +167,7 @@ function renderLearningPlan(studentId, uid) {
     task.textContent = lesson.task;
     check.textContent = lesson.check;
     progress.value = Math.min(completed, 28);
-    progressText.textContent = completed + " من 28 يومًا مكتملًا على هذا الجهاز";
+    progressText.textContent = completed + " من 28 يومًا مكتملًا — محفوظ في حسابك";
     previous.disabled = currentIndex === 0;
     next.disabled = currentIndex === lessons.length - 1;
     completeButton.textContent = currentIndex < completed ? "أُنجز هذا اليوم ✓" : currentIndex > completed ? "أكمل الأيام السابقة أولًا" : "تسجيل إنجاز اليوم";
@@ -146,11 +185,30 @@ function renderLearningPlan(studentId, uid) {
   });
   previous.addEventListener("click", () => { currentIndex = Math.max(0, currentIndex - 1); render(); });
   next.addEventListener("click", () => { currentIndex = Math.min(27, currentIndex + 1); render(); });
-  completeButton.addEventListener("click", () => {
-    if (currentIndex === completed && completed < 28) {
+  completeButton.addEventListener("click", async () => {
+    if (currentIndex !== completed || completed >= 28) return;
+    completeButton.disabled = true;
+    completeButton.textContent = "جارٍ حفظ الإنجاز...";
+    const lesson = lessons[currentIndex];
+    const lessonId = "day-" + String(currentIndex + 1).padStart(2, "0");
+    try {
+      await setDoc(doc(progressCollection, lessonId), {
+        studentId,
+        lessonId,
+        lessonTitle: lesson.title,
+        planLevel: plan.level,
+        weekNumber: lesson.weekIndex + 1,
+        dayNumber: currentIndex + 1,
+        status: "completed",
+        completedAt: serverTimestamp()
+      });
       completed += 1;
-      try { localStorage.setItem(storageKey, String(completed)); } catch (_) {}
       render();
+    } catch (error) {
+      console.error("Could not save lesson progress:", error);
+      completeButton.disabled = false;
+      completeButton.textContent = "تعذر الحفظ — أعد المحاولة";
+      showMessage("لم يُحفظ إنجاز الدرس. تحقق من اتصال الإنترنت وصلاحيات Firestore.", true);
     }
   });
   listenButton.addEventListener("click", () => {
@@ -220,7 +278,7 @@ async function loadStudentSpace(user) {
     }
 
     const profile = profileSnap.data();
-    renderLearningPlan(account.studentId, user.uid);
+    await renderLearningPlan(account.studentId, user.uid, account.parentUid);
 
     document.getElementById("student-greeting").textContent =
       "مرحبًا يا " + (profile.name || "طالبنا المبدع");
