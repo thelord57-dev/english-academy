@@ -216,13 +216,27 @@ async function renderLearningPlan(studentId, uid, parentUid) {
         "yet":["I have not finished my project yet.","لم أنهِ مشروعي حتى الآن."]
       };
       const example = examples[item.word.toLowerCase()] || [`I can use the word ${item.word} in a sentence.`, `أستطيع استخدام كلمة ${item.word} في جملة.`];
+      const emojiByWord = {
+        father:"👨", dad:"👨", mother:"👩", mom:"👩", parent:"🧑‍🧑‍🧒", family:"👨‍👩‍👧‍👦",
+        brother:"👦", sister:"👧", baby:"👶", man:"👨", woman:"👩", child:"🧒",
+        car:"🚗", drive:"🚙", bus:"🚌", train:"🚆", plane:"✈️", bicycle:"🚲",
+        book:"📚", pencil:"✏️", pen:"🖊️", bag:"🎒", ruler:"📏", school:"🏫",
+        teacher:"👩‍🏫", student:"🧑‍🎓", classroom:"🏫", desk:"🪑", chair:"🪑",
+        house:"🏠", home:"🏡", room:"🚪", door:"🚪", window:"🪟", water:"💧",
+        food:"🍎", apple:"🍎", banana:"🍌", orange:"🍊", milk:"🥛", bread:"🍞",
+        cat:"🐈", dog:"🐕", bird:"🐦", fish:"🐟", tree:"🌳", flower:"🌸",
+        sun:"☀️", moon:"🌙", star:"⭐", football:"⚽", ball:"🏀", phone:"📱",
+        computer:"💻", clock:"🕒", watch:"⌚", happy:"😊", sad:"😢", big:"🐘",
+        small:"🐜", run:"🏃", read:"📖", write:"✍️", eat:"🍽️", sleep:"😴"
+      };
+      const vocabEmoji = emojiByWord[item.word.toLowerCase()] || "🔤";
       vocabItem = item;
       vocabExample = example;
       const choices = [item.meaning, ...words.filter((w,i)=>i!==vocabIndex).slice(0,2).map(w=>w.meaning)];
       const shuffledChoices = choices.sort((a,b)=>a.localeCompare(b));
       body = `<div class="vocab-learning-card">
         <div class="vocab-count">المفردة ${vocabIndex+1} من ${Math.max(words.length,1)}</div>
-        <div class="vocab-picture"><img src="https://loremflickr.com/720/420/${encodeURIComponent(item.word)},object,education" alt="صورة توضح ${escapeHtml(item.word)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="vocab-picture-fallback" style="display:none">${item.word.toLowerCase()==="book"?"📚":item.word.toLowerCase()==="pencil"?"✏️":item.word.toLowerCase()==="bag"?"🎒":item.word.toLowerCase()==="ruler"?"📏":"💡"}</span></div>
+        <div class="vocab-picture"><img src="https://loremflickr.com/720/420/${encodeURIComponent(item.word)},object,education" alt="صورة توضح ${escapeHtml(item.word)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="vocab-picture-fallback" role="img" aria-label="رمز توضيحي للكلمة" style="display:none">${vocabEmoji}</span></div>
         <h2 class="vocab-word" dir="ltr">${escapeHtml(item.word)}</h2>
         <p class="vocab-meaning">${escapeHtml(item.meaning)}</p>
         <div class="vocab-audio-actions">
