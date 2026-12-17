@@ -117,3 +117,25 @@
 .vocab-try-again{color:#a45b2a!important;font-weight:700}
 #station-word-next:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:560px){.learning-station-host.station-fullscreen{padding:13px;gap:10px}.vocab-learning-card{padding:14px;border-radius:16px}.vocab-picture{height:170px}.vocab-choice-list{grid-template-columns:1fr}.station-fullscreen-top{font-size:9px}}
+
+
+/* Interactive grammar station */
+.grammar-learning-card{width:min(100%,820px);margin:0 auto;display:grid;gap:14px}
+.grammar-discovery,.grammar-rule,.grammar-practice{background:#fff;border:1px solid #dce8ed;border-radius:18px;padding:clamp(16px,3vw,24px);box-shadow:0 8px 24px rgba(16,42,67,.05)}
+.grammar-kicker{display:inline-block;color:#287b75;font-size:12px;font-weight:800;letter-spacing:.3px;margin-bottom:8px}
+.grammar-discovery h3,.grammar-practice h3{margin:0 0 12px;font-size:18px;color:#17364b}
+.grammar-example{background:#f1f7f8;border-radius:12px;padding:10px 14px;margin:8px 0}
+.grammar-example p{margin:0;font-size:17px;font-weight:700;color:#18384b;text-align:left}
+.grammar-question-hint{color:#607887;font-size:13px;margin:10px 0 0}
+.grammar-rule{background:#eaf5f3;border-color:#cde5df}
+.grammar-rule p{margin:0;font-size:16px;line-height:1.9;color:#183c3a}
+.grammar-options{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.grammar-option{border:1px solid #b9ccd5;background:#fff;border-radius:12px;padding:11px 22px;font:700 16px Cairo,sans-serif;cursor:pointer;color:#17364b}
+.grammar-option:hover{border-color:#287b75;background:#f1f8f6}
+.grammar-option.correct{background:#e4f5e9;border-color:#58a875;color:#176238}
+.grammar-option.incorrect{border-color:#d6a0a0;background:#fff5f5}
+#grammar-feedback{font-weight:700;margin:12px 0 0}
+.grammar-correct{color:#247746}.grammar-try-again{color:#a05a32}
+.grammar-audio{text-align:center}
+.grammar-audio button{max-width:100%}
+@media(max-width:560px){.grammar-options{display:grid;grid-template-columns:1fr}.grammar-option{width:100%}}
