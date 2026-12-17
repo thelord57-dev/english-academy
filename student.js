@@ -153,6 +153,16 @@ async function renderLearningPlan(studentId, uid, parentUid) {
     }).filter(Boolean);
   }
 
+  // Use a deterministic, lightweight illustration asset instead of random image search.
+  // Twemoji provides consistent, legible visual cues; the emoji remains as a fallback.
+  function emojiImageUrl(emoji) {
+    const code = Array.from(emoji)
+      .map(char => char.codePointAt(0).toString(16))
+      .filter(point => point !== "fe0f")
+      .join("-");
+    return "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/" + code + ".svg";
+  }
+
   function buildStations(lesson) {
     const sentences = String(lesson.reading || "").match(/[^.!?]+[.!?]?/g) || [lesson.reading || ""];
     return [
@@ -268,7 +278,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
       const shuffledChoices = choices.sort((a,b)=>a.localeCompare(b));
       body = `<div class="vocab-learning-card">
         <div class="vocab-count">المفردة ${vocabIndex+1} من ${Math.max(words.length,1)}</div>
-        <div class="vocab-picture"><img src="https://loremflickr.com/720/420/${encodeURIComponent(item.word)},object,education" alt="صورة توضح ${escapeHtml(item.word)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="vocab-picture-fallback" role="img" aria-label="رمز توضيحي للكلمة" style="display:none">${vocabEmoji}</span></div>
+        <div class="vocab-picture vocab-picture-illustration"><img src="${emojiImageUrl(vocabEmoji)}" alt="رسم توضيحي: ${escapeHtml(item.word)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="vocab-picture-fallback" role="img" aria-label="رمز توضيحي للكلمة" style="display:none">${vocabEmoji}</span></div>
         <h2 class="vocab-word" dir="ltr">${escapeHtml(item.word)}</h2>
         <p class="vocab-meaning">${escapeHtml(item.meaning)}</p>
         <div class="vocab-audio-actions">
@@ -322,7 +332,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
       const sentence = sentences[readingIndex] || sentences[0] || "";
       body = `<div class="station-content"><span>الجملة ${readingIndex+1} من ${sentences.length}</span><p class="learning-english station-reading" dir="ltr">${escapeHtml(sentence)}</p><button type="button" id="station-reading-next" class="learning-secondary">${readingIndex >= sentences.length-1 ? "أنهيت القراءة" : "الجملة التالية"}</button></div>`;
     } else if (station.kind === "listening") {
-      body = `<div class="station-content"><p>استمع إلى المقطع أولًا دون قراءة النص، ثم استمع مرة أخرى للتحقق من فهمك.</p><p class="learning-english" dir="ltr">${escapeHtml(lesson.listening)}</p><div class="vocab-audio-actions"><button type="button" id="station-listen" class="learning-listen">🔊 استمع بالسرعة الطبيعية</button><button type="button" id="station-listen-slow" class="learning-secondary">🐢 استمع ببطء</button></div></div>`;
+      body = `<div class="station-content listening-station"><div class="listening-instructions"><strong>🎧 تحدّي الاستماع</strong><p>استمع أولًا دون النظر إلى النص. حاول التقاط الفكرة العامة وكلمتين تعرفهما، ثم أعد الاستماع للتحقق.</p></div><div class="vocab-audio-actions"><button type="button" id="station-listen" class="learning-listen">🔊 استمع بالسرعة الطبيعية</button><button type="button" id="station-listen-slow" class="learning-secondary">🐢 استمع ببطء</button></div><details class="listening-transcript"><summary>أظهر النص بعد الاستماع</summary><p class="learning-english" dir="ltr">${escapeHtml(lesson.listening)}</p></details></div>`;
     } else if (station.kind === "speaking") {
       body = `<div class="station-content"><p>${escapeHtml(lesson.speak)}</p><p class="station-tip">تحدث بصوت مسموع. لا يشترط أن تكون إجابتك مثالية؛ المهم أن تحاول.</p><label class="station-done"><input type="checkbox" id="station-speaking-done"> أنهيت نشاط التحدث</label></div>`;
     } else if (station.kind === "writing") {
