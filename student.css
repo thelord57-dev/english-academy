@@ -152,3 +152,21 @@
 .listening-transcript summary{padding:13px 16px;color:#176b5c;font-weight:700;cursor:pointer}
 .listening-transcript[open]{padding-bottom:14px}
 .listening-transcript p{margin:8px 16px 0;padding:14px;border-radius:10px;background:#f4f7fa;line-height:1.9}
+
+
+/* Student production work and parent review */
+.production-station{max-width:760px;margin:0 auto}
+.production-station>label{display:block;margin:14px 0 7px;color:#24485a;font-weight:700;text-align:right}
+.production-prompt{margin:16px 0;padding:14px 16px;border-radius:14px;background:#f0f6f8;color:#31576a;line-height:1.8}
+.production-station textarea{display:block;width:100%;box-sizing:border-box;min-height:110px;padding:14px;border:1px solid #cbdbe2;border-radius:13px;background:#fff;color:#183f55;font:500 15px/1.8 Cairo,sans-serif;resize:vertical}
+.production-station button{margin-top:12px}
+#station-writing-feedback,#station-speaking-feedback{min-height:24px;margin:9px 0;font-weight:700}
+.production-success{color:#16805f}
+.production-error{color:#a45b2a}
+.parent-student-work{margin-top:18px;padding:16px;border:1px solid #dce7ec;border-radius:15px;background:#f8fbfc}
+.parent-student-work h6{margin:0 0 10px;color:#173d52;font-size:15px}
+.parent-work-item{margin:8px 0;border:1px solid #e0e9ed;border-radius:11px;background:#fff}
+.parent-work-item summary{padding:11px 13px;color:#24556a;font-weight:700;cursor:pointer}
+.parent-work-item p{margin:8px 13px;line-height:1.8;overflow-wrap:anywhere}
+.parent-work-response{padding:12px;border-radius:9px;background:#f5f8fa;white-space:pre-wrap}
+.parent-work-empty{margin:12px 0;color:#728591;font-size:13px}
