@@ -245,7 +245,6 @@ async function renderLearningPlan(studentId, uid, parentUid) {
       const score=activeQuestions.filter((q,i)=>answers[i]===q.answer).length;
       const percent=Math.round(score/activeQuestions.length*100);
       result.textContent=`نتيجتك: ${score} من ${activeQuestions.length} — ${percent}%.`;
-      if(percent<80){result.textContent+=" تحتاج إلى مراجعة المفردات ثم إعادة المحاولة.";return;}
       const lessonId="day-"+String(currentIndex+1).padStart(2,"0");
       const attemptId="attempt-"+Date.now();
       try{
@@ -254,8 +253,12 @@ async function renderLearningPlan(studentId, uid, parentUid) {
           score,questionCount:activeQuestions.length,percentage:percent,
           answers,correctAnswers:activeQuestions.map(q=>q.answer),
           questions:activeQuestions.map(q=>q.prompt),
-          passed:true,createdAt:serverTimestamp()
+          passed:percent>=80,createdAt:serverTimestamp()
         });
+        if(percent<80){
+          result.textContent+=" لم تصل بعد إلى 80%. حُفظت إجاباتك لتراجعها، ثم أعد المحاولة.";
+          return;
+        }
         const previousSummary = assessmentSummaries[lessonId] || {};
         const summary = {
           studentId,lessonId,lessonTitle:lesson.title,planLevel:plan.level,
