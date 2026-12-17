@@ -334,9 +334,9 @@ async function renderLearningPlan(studentId, uid, parentUid) {
     } else if (station.kind === "listening") {
       body = `<div class="station-content listening-station"><div class="listening-instructions"><strong>🎧 تحدّي الاستماع</strong><p>استمع أولًا دون النظر إلى النص. حاول التقاط الفكرة العامة وكلمتين تعرفهما، ثم أعد الاستماع للتحقق.</p></div><div class="vocab-audio-actions"><button type="button" id="station-listen" class="learning-listen">🔊 استمع بالسرعة الطبيعية</button><button type="button" id="station-listen-slow" class="learning-secondary">🐢 استمع ببطء</button></div><details class="listening-transcript"><summary>أظهر النص بعد الاستماع</summary><p class="learning-english" dir="ltr">${escapeHtml(lesson.listening)}</p></details></div>`;
     } else if (station.kind === "speaking") {
-      body = `<div class="station-content"><p>${escapeHtml(lesson.speak)}</p><p class="station-tip">تحدث بصوت مسموع. لا يشترط أن تكون إجابتك مثالية؛ المهم أن تحاول.</p><label class="station-done"><input type="checkbox" id="station-speaking-done"> أنهيت نشاط التحدث</label></div>`;
+      body = `<div class="station-content production-station"><p>${escapeHtml(lesson.speak)}</p><div class="production-prompt">🎙️ تحدث بصوت مسموع لمدة 30–60 ثانية. بعد التحدث، دوّن الكلمات أو الجمل التي استخدمتها لتراجعها لاحقًا.</div><label for="station-speaking-notes">ملاحظاتي بعد التحدث</label><textarea id="station-speaking-notes" rows="3" maxlength="5000" placeholder="اكتب ملخصًا قصيرًا لما قلته..."></textarea><button type="button" id="station-save-speaking" class="learning-complete">حفظ ملاحظات التحدث</button><p id="station-speaking-feedback" aria-live="polite"></p><p class="station-tip">هذا حفظ للتأمل الذاتي وليس تسجيلًا صوتيًا أو تقييمًا آليًا للنطق.</p></div>`;
     } else if (station.kind === "writing") {
-      body = `<div class="station-content"><p>${escapeHtml(lesson.task)}</p><textarea id="station-writing-answer" rows="4" placeholder="اكتب إجابتك هنا..."></textarea><p class="station-tip">احتفظ بإجابتك؛ ستراجعها وتطورها في المحاولات القادمة.</p></div>`;
+      body = `<div class="station-content production-station"><p>${escapeHtml(lesson.task)}</p><label for="station-writing-answer">مساحة الكتابة</label><textarea id="station-writing-answer" rows="6" maxlength="5000" placeholder="اكتب إجابتك هنا..."></textarea><button type="button" id="station-save-writing" class="learning-complete">حفظ كتابتي لولي الأمر</button><p id="station-writing-feedback" aria-live="polite"></p><p class="station-tip">يمكنك تعديل إجابتك وحفظ نسخة أحدث. ستظهر آخر نسخة محفوظة في لوحة ولي الأمر.</p></div>`;
     } else {
       const dayOneQuestions = plan.level === "A1" ? [
         {prompt:"What does “favourite” mean?",options:["مفضّل","مدينة","عمر"],answer:"مفضّل"},
@@ -440,6 +440,44 @@ async function renderLearningPlan(studentId, uid, parentUid) {
     if(listen) listen.addEventListener("click",()=>playListening(0.88));
     const listenSlow=document.getElementById("station-listen-slow");
     if(listenSlow) listenSlow.addEventListener("click",()=>playListening(0.62));
+    async function saveProductionWork(type) {
+      const isWriting = type === "writing";
+      const field = document.getElementById(isWriting ? "station-writing-answer" : "station-speaking-notes");
+      const feedback = document.getElementById(isWriting ? "station-writing-feedback" : "station-speaking-feedback");
+      const response = (field?.value || "").trim();
+      if (!response) {
+        feedback.textContent = isWriting ? "اكتب إجابتك أولًا ثم احفظها." : "دوّن ملخصًا لما قلته أولًا ثم احفظه.";
+        feedback.className = "production-error";
+        return;
+      }
+      const lessonId = "day-" + String(currentIndex + 1).padStart(2, "0");
+      const workId = lessonId + "-" + type;
+      const workRef = doc(planVersionRef, "work", workId);
+      const prompt = isWriting ? lesson.task : lesson.speak;
+      const saveButton = document.getElementById(isWriting ? "station-save-writing" : "station-save-speaking");
+      saveButton.disabled = true;
+      saveButton.textContent = "جارٍ الحفظ...";
+      try {
+        await setDoc(workRef, {
+          studentId, lessonId, lessonTitle: lesson.title, planLevel: plan.level,
+          type, prompt, response, submittedAt: serverTimestamp()
+        });
+        feedback.textContent = "تم حفظ عملك بنجاح، وسيظهر لولي الأمر في لوحة المتابعة. 🌟";
+        feedback.className = "production-success";
+      } catch (error) {
+        console.error("Student work save failed:", error);
+        feedback.textContent = "تعذر الحفظ. تحقق من اتصالك وصلاحيات قاعدة البيانات، ثم أعد المحاولة.";
+        feedback.className = "production-error";
+      } finally {
+        saveButton.disabled = false;
+        saveButton.textContent = isWriting ? "حفظ كتابتي لولي الأمر" : "حفظ ملاحظات التحدث";
+      }
+    }
+    const saveWriting = document.getElementById("station-save-writing");
+    if (saveWriting) saveWriting.addEventListener("click", () => saveProductionWork("writing"));
+    const saveSpeaking = document.getElementById("station-save-speaking");
+    if (saveSpeaking) saveSpeaking.addEventListener("click", () => saveProductionWork("speaking"));
+
     const back=document.getElementById("station-back");
     if(back) back.addEventListener("click",()=>{stationIndex=Math.max(0,stationIndex-1);renderStation(lesson);});
     const nextStation=document.getElementById("station-next");
