@@ -166,6 +166,59 @@ async function renderLearningPlan(studentId, uid, parentUid) {
     ];
   }
 
+  function buildDailyQuestions(lesson, words) {
+    const vocab = words.length ? words : [{word:"practice",meaning:"تدريب"}];
+    const makeChoice = (correct, distractors) => [correct, ...distractors.filter(item=>item && item!==correct)].slice(0,3);
+    const readingSentences = String(lesson.reading || "").match(/[^.!?]+[.!?]?/g) || [];
+    const listeningSentences = String(lesson.listening || "").match(/[^.!?]+[.!?]?/g) || [];
+    const readingFact = (readingSentences[0] || lesson.reading || "The text introduces the lesson.").trim();
+    const listeningFact = (listeningSentences[0] || lesson.listening || "The speaker talks about the lesson.").trim();
+    const grammarRule = String(lesson.grammar || "Use the lesson examples to build a correct sentence.");
+    const otherRule1 = "Use the same verb form with every subject and every time expression.";
+    const otherRule2 = "Word order does not matter in an English sentence.";
+    const questions = [];
+    for (let i=0;i<Math.min(2,vocab.length);i++) {
+      const item=vocab[i];
+      const alternatives=vocab.filter((w,index)=>index!==i).map(w=>w.meaning);
+      questions.push({
+        prompt:"ما معنى كلمة "+item.word+"؟",
+        options:makeChoice(item.meaning,alternatives.length?alternatives:["غير معروف","جملة"]),
+        answer:item.meaning
+      });
+    }
+    questions.push({
+      prompt:"أي وصف يعبّر عن قاعدة هذا الدرس؟",
+      options:makeChoice(grammarRule,[otherRule1,otherRule2]),
+      answer:grammarRule
+    });
+    questions.push({
+      prompt:"أي عبارة تذكّرك بتطبيق القاعدة في هذا الدرس؟",
+      options:makeChoice(grammarRule,[otherRule2,otherRule1]),
+      answer:grammarRule
+    });
+    questions.push({
+      prompt:"أي جملة وردت في نص القراءة؟",
+      options:makeChoice(readingFact,[listeningFact,"The students are playing in the garden."]),
+      answer:readingFact
+    });
+    questions.push({
+      prompt:"ما الجملة التي وردت في نص القراءة؟",
+      options:makeChoice(readingSentences[readingSentences.length-1] || readingFact,[listeningFact,"Learning English is always impossible."]),
+      answer:(readingSentences[readingSentences.length-1] || readingFact).trim()
+    });
+    questions.push({
+      prompt:"أي جملة سمعتها في مقطع الاستماع؟",
+      options:makeChoice(listeningFact,[readingFact,"The speaker never practises English."]),
+      answer:listeningFact
+    });
+    questions.push({
+      prompt:"اختر العبارة التي وردت في الاستماع.",
+      options:makeChoice(listeningSentences[listeningSentences.length-1] || listeningFact,[readingFact,"Tomorrow, everyone will stop learning."]),
+      answer:(listeningSentences[listeningSentences.length-1] || listeningFact).trim()
+    });
+    return questions.slice(0,8);
+  }
+
   function renderStation(lesson) {
     if (!stationHost) return;
     const stations = buildStations(lesson);
@@ -261,7 +314,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
       const sentence = sentences[readingIndex] || sentences[0] || "";
       body = `<div class="station-content"><span>الجملة ${readingIndex+1} من ${sentences.length}</span><p class="learning-english station-reading" dir="ltr">${escapeHtml(sentence)}</p><button type="button" id="station-reading-next" class="learning-secondary">${readingIndex >= sentences.length-1 ? "أنهيت القراءة" : "الجملة التالية"}</button></div>`;
     } else if (station.kind === "listening") {
-      body = `<div class="station-content"><p>استمع إلى المقطع أكثر من مرة، ثم حاول ترديد الجمل.</p><p class="learning-english" dir="ltr">${escapeHtml(lesson.listening)}</p><button type="button" id="station-listen" class="learning-listen">استمع الآن</button></div>`;
+      body = `<div class="station-content"><p>استمع إلى المقطع أولًا دون قراءة النص، ثم استمع مرة أخرى للتحقق من فهمك.</p><p class="learning-english" dir="ltr">${escapeHtml(lesson.listening)}</p><div class="vocab-audio-actions"><button type="button" id="station-listen" class="learning-listen">🔊 استمع بالسرعة الطبيعية</button><button type="button" id="station-listen-slow" class="learning-secondary">🐢 استمع ببطء</button></div></div>`;
     } else if (station.kind === "speaking") {
       body = `<div class="station-content"><p>${escapeHtml(lesson.speak)}</p><p class="station-tip">تحدث بصوت مسموع. لا يشترط أن تكون إجابتك مثالية؛ المهم أن تحاول.</p><label class="station-done"><input type="checkbox" id="station-speaking-done"> أنهيت نشاط التحدث</label></div>`;
     } else if (station.kind === "writing") {
@@ -286,11 +339,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
         {prompt:"Which sentence is correct?",options:["I have not finished yet.","I did not finished yet.","I has not finish yet."],answer:"I have not finished yet."},
         {prompt:"Which statement is supported by the listening passage?",options:["The speaker understood a whole story yesterday.","The speaker speaks to a native speaker every day.","The speaker started the routine last week."],answer:"The speaker understood a whole story yesterday."}
       ];
-      const questions = currentIndex === 0 ? dayOneQuestions : words.slice(0,4).map((item,index) => ({
-        prompt:`ما معنى كلمة ${item.word}؟`,
-        options:words.slice(0,4).map(option=>option.meaning),
-        answer:item.meaning
-      }));
+      const questions = currentIndex === 0 ? dayOneQuestions : buildDailyQuestions(lesson,words);
       activeQuestions = questions.length ? questions : [{
         prompt:"راجع محتوى الدرس، ثم اختر «أنهيت المراجعة» للعودة إلى المسار.",
         options:["أنهيت المراجعة","أحتاج إلى مراجعة أخرى"],
@@ -368,8 +417,11 @@ async function renderLearningPlan(studentId, uid, parentUid) {
     if(exitStation) exitStation.addEventListener("click",()=>stationHost.classList.remove("station-fullscreen"));
     const readingNext=document.getElementById("station-reading-next");
     if(readingNext) readingNext.addEventListener("click",()=>{const count=(String(lesson.reading||"").match(/[^.!?]+[.!?]?/g)||[]).length;readingIndex=Math.min(readingIndex+1,Math.max(count-1,0));renderStation(lesson);});
+    const playListening=(rate)=>{if(!("speechSynthesis" in window)){alert("ميزة الصوت غير متاحة في هذا المتصفح.");return;}window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(lesson.listening||"");utterance.lang="en-US";utterance.rate=rate;window.speechSynthesis.speak(utterance);};
     const listen=document.getElementById("station-listen");
-    if(listen) listen.addEventListener("click",()=>{if(!("speechSynthesis" in window)){alert("ميزة الصوت غير متاحة في هذا المتصفح.");return;}window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(lesson.listening||"");utterance.lang="en-US";utterance.rate=0.88;window.speechSynthesis.speak(utterance);});
+    if(listen) listen.addEventListener("click",()=>playListening(0.88));
+    const listenSlow=document.getElementById("station-listen-slow");
+    if(listenSlow) listenSlow.addEventListener("click",()=>playListening(0.62));
     const back=document.getElementById("station-back");
     if(back) back.addEventListener("click",()=>{stationIndex=Math.max(0,stationIndex-1);renderStation(lesson);});
     const nextStation=document.getElementById("station-next");
