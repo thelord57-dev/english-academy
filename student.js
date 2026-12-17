@@ -320,7 +320,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
         </div>
         <div class="grammar-rule"><span class="grammar-kicker">2 · افهم القاعدة</span><p>${escapeHtml(lesson.grammar)}</p></div>
         <div class="grammar-practice"><span class="grammar-kicker">3 · طبّق بنفسك</span><h3 dir="ltr">${escapeHtml(practice[2])}</h3>
-          ${grammarOptions.length ? `<div class="grammar-options">${grammarOptions.map(option=>`<button type="button" class="grammar-option" data-answer="${escapeHtml(option)}">${escapeHtml(option)}</button>`).join("")}</div>` : `<p class="grammar-question-hint">فكر في إجابتك، ثم راجعها مع القاعدة أعلاه.</p><button type="button" id="grammar-self-check" class="learning-secondary">راجعت القاعدة وفهمت التطبيق</button>`}
+          ${grammarOptions.length ? `<div class="grammar-options">${grammarOptions.map(option=>`<button type="button" class="grammar-option" data-answer="${escapeHtml(option)}">${escapeHtml(option)}</button>`).join("")}</div>` : `<div class="grammar-question-hint" role="status">هذا التطبيق لم يُجهّز له سؤال بإجابة معتمدة بعد. لن نحتسبه إجابة صحيحة أو نسمح بتجاوزه حتى يكتمل إعداد السؤال ومفتاح التصحيح.</div>`}
           <p id="grammar-feedback" aria-live="polite"></p>
         </div>
         <div class="grammar-audio"><button type="button" id="grammar-say-example" class="learning-listen">🔊 استمع إلى المثال</button></div>
@@ -401,14 +401,6 @@ async function renderLearningPlan(studentId, uid, parentUid) {
         option.classList.add("incorrect");
       }
     }));
-    const grammarSelfCheck=document.getElementById("grammar-self-check");
-    if(grammarSelfCheck) grammarSelfCheck.addEventListener("click",()=>{
-      const feedback=document.getElementById("grammar-feedback");
-      feedback.textContent="رائع! انتقل إلى المحطة التالية وطبّق القاعدة في القراءة والكتابة.";
-      feedback.className="grammar-correct";
-      grammarSelfCheck.disabled=true;
-      const next=document.getElementById("station-next"); if(next) next.disabled=false;
-    });
     const sayWord=document.getElementById("vocab-say-word");
     if(sayWord) sayWord.addEventListener("click",()=>say(vocabItem.word,0.82));
     const saySlow=document.getElementById("vocab-say-slow");
