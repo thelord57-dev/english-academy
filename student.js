@@ -83,6 +83,12 @@ async function renderLearningPlan(studentId, uid, parentUid) {
       item.data().status === "completed"
     ).length;
 
+    const savedAssessments = await getDocs(collection(
+      db, "parents", parentUid, "students", studentId, "learningAssessments"
+    ));
+    assessmentSummaries = {};
+    savedAssessments.docs.forEach(item => { assessmentSummaries[item.id] = item.data(); });
+
     // ترحيل الإنجاز المحلي السابق مرة واحدة حتى لا يفقد الطالب ما سجله قبل المزامنة.
     if (savedProgress.empty) {
       let legacyCompleted = 0;
@@ -136,7 +142,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
   let vocabIndex = 0;
   let readingIndex = 0;
   let assessmentPassed = false;
-  let currentAttempt = null;
+  let assessmentSummaries = {};
 
 
   title.textContent = "مسارك اليومي — " + plan.level;
@@ -250,6 +256,15 @@ async function renderLearningPlan(studentId, uid, parentUid) {
           questions:activeQuestions.map(q=>q.prompt),
           passed:true,createdAt:serverTimestamp()
         });
+        const previousSummary = assessmentSummaries[lessonId] || {};
+        const summary = {
+          studentId,lessonId,lessonTitle:lesson.title,planLevel:plan.level,
+          score,questionCount:activeQuestions.length,percentage:percent,
+          passed:true,attemptCount:(previousSummary.attemptCount || 0)+1,
+          lastAttemptAt:serverTimestamp()
+        };
+        await setDoc(doc(db,"parents",parentUid,"students",studentId,"learningAssessments",lessonId),summary);
+        assessmentSummaries[lessonId] = summary;
         assessmentPassed=true;
         completeButton.disabled=currentIndex!==completed||completed>=28;
         result.textContent+= " أحسنت! اجتزت الاختبار وحُفظت محاولتك.";
@@ -268,7 +283,9 @@ async function renderLearningPlan(studentId, uid, parentUid) {
     dayLabel.textContent = "اليوم " + (currentIndex + 1) + " من 28";
     lessonTitle.textContent = lesson.title;
     lessonGoal.textContent = week.focus;
-    stationIndex = 0; vocabIndex = 0; readingIndex = 0; assessmentPassed = currentIndex < completed;
+    stationIndex = 0; vocabIndex = 0; readingIndex = 0;
+    const selectedLessonId = "day-" + String(currentIndex + 1).padStart(2, "0");
+    assessmentPassed = currentIndex < completed || assessmentSummaries[selectedLessonId]?.passed === true;
     stationStatus.textContent = assessmentPassed ? "هذا اليوم مسجل ضمن إنجازاتك السابقة." : "أكمل المحطات ثم اجتز الاختبار بنسبة 80% على الأقل.";
     renderStation(lesson);
     progress.value = Math.min(completed, 28);
