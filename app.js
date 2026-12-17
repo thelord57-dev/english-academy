@@ -161,13 +161,13 @@ async function loadStudentProfiles(user) {
       let masteryAverage = null;
       try {
         const progressSnapshot = await getDocs(
-          collection(db, "parents", user.uid, "students", student.id, "learningProgress")
+          collection(db, "parents", user.uid, "students", student.id, "learningPlanVersions", "foundation-v2", "progress")
         );
         completedLessons = progressSnapshot.docs.filter(item =>
           item.data().status === "completed"
         ).length;
         const assessmentSnapshot = await getDocs(
-          collection(db, "parents", user.uid, "students", student.id, "learningAssessments")
+          collection(db, "parents", user.uid, "students", student.id, "learningPlanVersions", "foundation-v2", "assessments")
         );
         const assessments = assessmentSnapshot.docs.map(item => item.data()).filter(item => item.passed === true);
         masteryLessons = assessments.length;
