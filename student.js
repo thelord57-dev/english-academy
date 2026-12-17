@@ -198,7 +198,36 @@ async function renderLearningPlan(studentId, uid, parentUid) {
     let body = "";
     if (station.kind === "vocabulary") {
       const item = words[vocabIndex] || words[0] || {word:lesson.words,meaning:""};
-      body = `<div class="station-word-card"><span>الكلمة ${vocabIndex+1} من ${Math.max(words.length,1)}</span><strong dir="ltr">${escapeHtml(item.word)}</strong><p>${escapeHtml(item.meaning)}</p><button type="button" id="station-word-next" class="learning-secondary">${vocabIndex >= words.length-1 ? "أنهيت المفردات" : "الكلمة التالية"}</button></div>`;
+      const examples = {
+        "name":["My name is Adam.","اسمي آدم."],
+        "age":["I am twelve years old.","عمري اثنتا عشرة سنة."],
+        "student":["I am a student.","أنا طالب."],
+        "from":["I am from Saudi Arabia.","أنا من المملكة العربية السعودية."],
+        "book":["This is my English book.","هذا كتابي للغة الإنجليزية."],
+        "pencil":["I write with a pencil.","أكتب بقلم رصاص."],
+        "bag":["My school bag is blue.","حقيبتي المدرسية زرقاء."],
+        "ruler":["I use a ruler to draw a line.","أستخدم المسطرة لرسم خط."],
+        "experience":["I have experience in learning English.","لدي خبرة في تعلم الإنجليزية."],
+        "recently":["I have recently finished my homework.","أنهيت واجبي مؤخرًا."],
+        "since":["I have studied English since 2022.","أدرس الإنجليزية منذ عام 2022."],
+        "yet":["I have not finished my project yet.","لم أنهِ مشروعي حتى الآن."]
+      };
+      const example = examples[item.word.toLowerCase()] || [`I can use the word ${item.word} in a sentence.`, `أستطيع استخدام كلمة ${item.word} في جملة.`];
+      const choices = [item.meaning, ...words.filter((w,i)=>i!==vocabIndex).slice(0,2).map(w=>w.meaning)];
+      const shuffledChoices = choices.sort((a,b)=>a.localeCompare(b));
+      body = `<div class="vocab-learning-card">
+        <div class="vocab-count">المفردة ${vocabIndex+1} من ${Math.max(words.length,1)}</div>
+        <div class="vocab-picture"><img src="https://loremflickr.com/720/420/${encodeURIComponent(item.word)},object,education" alt="صورة توضح ${escapeHtml(item.word)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="vocab-picture-fallback" style="display:none">${item.word.toLowerCase()==="book"?"📚":item.word.toLowerCase()==="pencil"?"✏️":item.word.toLowerCase()==="bag"?"🎒":item.word.toLowerCase()==="ruler"?"📏":"💡"}</span></div>
+        <h2 class="vocab-word" dir="ltr">${escapeHtml(item.word)}</h2>
+        <p class="vocab-meaning">${escapeHtml(item.meaning)}</p>
+        <div class="vocab-audio-actions">
+          <button type="button" class="learning-listen" id="vocab-say-word">🔊 استمع إلى الكلمة</button>
+          <button type="button" class="learning-secondary" id="vocab-say-slow">🐢 نطق بطيء</button>
+        </div>
+        <div class="vocab-example"><span>ضعها في جملة</span><p dir="ltr">${escapeHtml(example[0])}</p><small>${escapeHtml(example[1])}</small><button type="button" class="learning-secondary" id="vocab-say-sentence">🔊 استمع إلى الجملة</button></div>
+        <div class="vocab-recall"><strong>تأكد أنك تذكرت المعنى</strong><p>ما معنى هذه الكلمة؟</p><div class="vocab-choice-list">${shuffledChoices.map((choice,i)=>`<button type="button" class="vocab-choice" data-choice="${escapeHtml(choice)}">${escapeHtml(choice)}</button>`).join("")}</div><p id="vocab-feedback" aria-live="polite"></p></div>
+        <button type="button" id="station-word-next" class="learning-complete" disabled>${vocabIndex >= words.length-1 ? "أنهيت المفردات ✓" : "الكلمة التالية ←"}</button>
+      </div>`;
     } else if (station.kind === "grammar") {
       body = `<div class="station-content"><p>${escapeHtml(lesson.grammar)}</p><p class="station-tip">اقرأ القاعدة، ثم حاول أن تشرحها بكلماتك قبل الانتقال.</p></div>`;
     } else if (station.kind === "reading") {
@@ -225,17 +254,46 @@ async function renderLearningPlan(studentId, uid, parentUid) {
       body = `<div class="station-quiz"><p>أجب عن أسئلة المفردات. تحتاج إلى 80% على الأقل لاجتياز هذا التقويم.</p>${activeQuestions.map((q,i)=>`
         <fieldset class="station-question"><legend>${i+1}. ${escapeHtml(q.prompt)}</legend>${q.options.map((option,j)=>`<label><input type="radio" name="station-q-${i}" value="${escapeHtml(option)}"> ${escapeHtml(option)}</label>`).join("")}</fieldset>`).join("")}<button type="button" id="station-submit-quiz" class="learning-complete">تصحيح الاختبار</button><p id="station-quiz-result" aria-live="polite"></p></div>`;
     }
+    stationHost.classList.add("station-fullscreen");
     stationHost.innerHTML = `
+      <div class="station-fullscreen-top"><span>EA ENGLISH ACADEMY</span><button type="button" id="station-exit" class="learning-secondary">العودة إلى الخطة ✕</button></div>
       <div class="station-progress"><span>المحطة ${stationIndex+1} من ${stations.length}</span><strong>${station.name}</strong><small>${station.time}</small></div>
       <div class="station-track">${stations.map((item,i)=>`<span class="${i<stationIndex?'done':i===stationIndex?'active':''}">${i+1}</span>`).join("")}</div>
       <h4 class="station-title">${station.name}</h4>
       ${body}
       <div class="station-navigation">
-        <button type="button" id="station-back" class="learning-secondary" ${stationIndex===0?"disabled":""}>السابق</button>
-        <button type="button" id="station-next" class="learning-complete" ${stationIndex===stations.length-1?"disabled":""}>المحطة التالية</button>
+        <button type="button" id="station-back" class="learning-secondary" ${stationIndex===0?"disabled":""}>المحطة السابقة</button>
+        <button type="button" id="station-next" class="learning-complete" ${stationIndex===stations.length-1?"disabled":""}>المحطة التالية ←</button>
       </div>`;
+    const say = (text, rate=0.82) => {
+      if (!("speechSynthesis" in window)) { alert("ميزة الصوت غير متاحة في هذا المتصفح."); return; }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "en-US"; utterance.rate = rate;
+      window.speechSynthesis.speak(utterance);
+    };
+    const sayWord=document.getElementById("vocab-say-word");
+    if(sayWord) sayWord.addEventListener("click",()=>say(item.word,0.82));
+    const saySlow=document.getElementById("vocab-say-slow");
+    if(saySlow) saySlow.addEventListener("click",()=>say(item.word,0.58));
+    const saySentence=document.getElementById("vocab-say-sentence");
+    if(saySentence) saySentence.addEventListener("click",()=>say(example[0],0.82));
+    stationHost.querySelectorAll(".vocab-choice").forEach(choiceButton=>choiceButton.addEventListener("click",()=>{
+      const feedback=document.getElementById("vocab-feedback");
+      const correct=choiceButton.dataset.choice===item.meaning;
+      stationHost.querySelectorAll(".vocab-choice").forEach(b=>{b.disabled=true;b.classList.toggle("correct",b.dataset.choice===item.meaning);});
+      feedback.textContent=correct?"ممتاز! تذكرت المعنى بشكل صحيح 🌟":"لا بأس، الإجابة الصحيحة هي: "+item.meaning+" — استمع للكلمة مرة أخرى.";
+      feedback.className=correct?"vocab-correct":"vocab-try-again";
+      const next=document.getElementById("station-word-next");
+      if(next) next.disabled=false;
+    }));
     const wordNext=document.getElementById("station-word-next");
-    if(wordNext) wordNext.addEventListener("click",()=>{vocabIndex=Math.min(vocabIndex+1,Math.max(words.length-1,0));renderStation(lesson);});
+    if(wordNext) wordNext.addEventListener("click",()=>{
+      if(vocabIndex < words.length-1){vocabIndex++;renderStation(lesson);}
+      else { stationIndex=Math.min(stations.length-1,stationIndex+1); renderStation(lesson); }
+    });
+    const exitStation=document.getElementById("station-exit");
+    if(exitStation) exitStation.addEventListener("click",()=>stationHost.classList.remove("station-fullscreen"));
     const readingNext=document.getElementById("station-reading-next");
     if(readingNext) readingNext.addEventListener("click",()=>{const count=(String(lesson.reading||"").match(/[^.!?]+[.!?]?/g)||[]).length;readingIndex=Math.min(readingIndex+1,Math.max(count-1,0));renderStation(lesson);});
     const listen=document.getElementById("station-listen");
