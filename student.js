@@ -83,11 +83,15 @@ async function renderLearningPlan(studentId, uid, parentUid) {
       item.data().status === "completed"
     ).length;
 
-    const savedAssessments = await getDocs(collection(
-      db, "parents", parentUid, "students", studentId, "learningAssessments"
-    ));
     assessmentSummaries = {};
-    savedAssessments.docs.forEach(item => { assessmentSummaries[item.id] = item.data(); });
+    try {
+      const savedAssessments = await getDocs(collection(
+        db, "parents", parentUid, "students", studentId, "learningAssessments"
+      ));
+      savedAssessments.docs.forEach(item => { assessmentSummaries[item.id] = item.data(); });
+    } catch (assessmentReadError) {
+      console.warn("Mastery summaries are not readable yet; publish the updated Firestore rules:", assessmentReadError);
+    }
 
     // ترحيل الإنجاز المحلي السابق مرة واحدة حتى لا يفقد الطالب ما سجله قبل المزامنة.
     if (savedProgress.empty) {
