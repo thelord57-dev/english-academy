@@ -226,6 +226,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
       });
       completed += 1;
       render();
+      showMessage("أحسنت! حُفظ إنجازك وأضيفت 10 نقاط إلى رصيدك.");
     } catch (error) {
       console.error("Could not save lesson progress:", error);
       completeButton.disabled = false;
