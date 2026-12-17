@@ -166,7 +166,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
 
   function parseWords(lesson) {
     return String(lesson.words || "").split("·").map(part => {
-      const match = part.trim().match(/^(.+?)\s*\\((.+?)\\)$/);
+      const match = part.trim().match(/^(.+?)\s*\((.+?)\)$/);
       return match ? { word: match[1].trim(), meaning: match[2].trim() } : null;
     }).filter(Boolean);
   }
@@ -189,6 +189,9 @@ async function renderLearningPlan(studentId, uid, parentUid) {
     const stations = buildStations(lesson);
     const station = stations[stationIndex];
     const words = parseWords(lesson);
+    if (!words.length) {
+      for (const earlierLesson of lessons.slice(0, currentIndex)) words.push(...parseWords(earlierLesson));
+    }
     let body = "";
     if (station.kind === "vocabulary") {
       const item = words[vocabIndex] || words[0] || {word:lesson.words,meaning:""};
