@@ -159,6 +159,7 @@ async function loadStudentProfiles(user) {
       let completedLessons = null;
       let masteryLessons = null;
       let masteryAverage = null;
+      let recentWork = [];
       try {
         const progressSnapshot = await getDocs(
           collection(db, "parents", user.uid, "students", student.id, "learningPlanVersions", "foundation-v2", "progress")
@@ -174,6 +175,12 @@ async function loadStudentProfiles(user) {
         masteryAverage = assessments.length
           ? Math.round(assessments.reduce((sum,item)=>sum+(item.percentage||0),0)/assessments.length)
           : null;
+        const workSnapshot = await getDocs(
+          collection(db, "parents", user.uid, "students", student.id, "learningPlanVersions", "foundation-v2", "work")
+        );
+        recentWork = workSnapshot.docs.map(item => item.data()).sort((a,b) =>
+          (b.submittedAt?.toMillis?.() || 0) - (a.submittedAt?.toMillis?.() || 0)
+        ).slice(0, 4);
       } catch (progressError) {
         // لا نعطّل لوحة ولي الأمر إذا لم تُنشر صلاحيات التقدم الجديدة بعد.
         console.warn("Daily progress is not readable yet:", progressError);
@@ -182,6 +189,18 @@ async function loadStudentProfiles(user) {
         ? null
         : Math.round(completedLessons / 28 * 100);
       studentRecords.push({ student, data, completedLessons });
+
+      const safeText = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+      }[char]));
+      const workSummary = recentWork.length
+        ? '<section class="parent-student-work"><h6>أحدث أعمال الطالب</h6>' + recentWork.map(item =>
+            '<details class="parent-work-item"><summary>' +
+            (item.type === "writing" ? "✍️ كتابة" : "🎙️ تأمل التحدث") + ' — ' + safeText(item.lessonTitle) +
+            '</summary><p><strong>المهمة:</strong> ' + safeText(item.prompt) +
+            '</p><p class="parent-work-response">' + safeText(item.response) + '</p></details>'
+          ).join("") + '</section>'
+        : '<p class="parent-work-empty">لم تُحفظ أعمال كتابية أو تأملات تحدث بعد.</p>';
       const skillLabels = {grammar:"القواعد",vocabulary:"المفردات",reading:"القراءة",listening:"الاستماع"};
       const skillScores = data.placementSkillScores || {};
       const skillSummary = data.placementTestStatus === "completed"
@@ -207,6 +226,7 @@ async function loadStudentProfiles(user) {
             <div><strong>اختبارات إتقان الدروس</strong><span>${masteryLessons === null ? "بانتظار تفعيل المزامنة" : masteryLessons + " درسًا مجتازًا" + (masteryAverage === null ? "" : " · متوسط " + masteryAverage + "%")}</span></div>
           </div>
           ${skillSummary}
+          ${workSummary}
         </article>`);
     }
     studentsList.innerHTML = cards.join("");
