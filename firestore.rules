@@ -139,6 +139,48 @@ service cloud.firestore {
         }
 
         // إنجازات المنهج اليومي: الطالب يكتب سجله، وولي الأمر يقرأه.
+
+        // محاولات اختبارات محطات التعلم؛ الطالب ينشئ محاولاته وولي الأمر يراجعها.
+        match /learningAssessments/{lessonId}/attempts/{attemptId} {
+          function validLearningAssessment() {
+            return request.resource.data.keys().hasAll([
+              'studentId','lessonId','lessonTitle','planLevel','score',
+              'questionCount','percentage','answers','correctAnswers',
+              'questions','passed','createdAt'
+            ])
+            && request.resource.data.keys().hasOnly([
+              'studentId','lessonId','lessonTitle','planLevel','score',
+              'questionCount','percentage','answers','correctAnswers',
+              'questions','passed','createdAt'
+            ])
+            && request.resource.data.studentId == studentId
+            && request.resource.data.lessonId == lessonId
+            && lessonId.matches('day-(0[1-9]|1[0-9]|2[0-8])')
+            && request.resource.data.lessonTitle is string
+            && request.resource.data.planLevel in ['A1','A2','B1','B2']
+            && request.resource.data.score is int
+            && request.resource.data.questionCount is int
+            && request.resource.data.questionCount >= 1
+            && request.resource.data.questionCount <= 10
+            && request.resource.data.score >= 0
+            && request.resource.data.score <= request.resource.data.questionCount
+            && request.resource.data.percentage is int
+            && request.resource.data.percentage >= 0
+            && request.resource.data.percentage <= 100
+            && request.resource.data.answers is list
+            && request.resource.data.answers.size() == request.resource.data.questionCount
+            && request.resource.data.correctAnswers is list
+            && request.resource.data.correctAnswers.size() == request.resource.data.questionCount
+            && request.resource.data.questions is list
+            && request.resource.data.questions.size() == request.resource.data.questionCount
+            && request.resource.data.passed == (request.resource.data.percentage >= 80)
+            && request.resource.data.createdAt == request.time;
+          }
+          allow read: if isParent(parentId) || studentBelongsTo(parentId, studentId);
+          allow create: if studentBelongsTo(parentId, studentId) && validLearningAssessment();
+          allow update, delete: if isParent(parentId);
+        }
+
         match /learningProgress/{lessonId} {
           function validLearningProgress() {
             return request.resource.data.keys().hasAll([
