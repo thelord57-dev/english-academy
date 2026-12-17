@@ -248,7 +248,35 @@ async function renderLearningPlan(studentId, uid, parentUid) {
         <button type="button" id="station-word-next" class="learning-complete" disabled>${vocabIndex >= words.length-1 ? "أنهيت المفردات ✓" : "الكلمة التالية ←"}</button>
       </div>`;
     } else if (station.kind === "grammar") {
-      body = `<div class="station-content"><p>${escapeHtml(lesson.grammar)}</p><p class="station-tip">اقرأ القاعدة، ثم حاول أن تشرحها بكلماتك قبل الانتقال.</p></div>`;
+      const grammarExamples = plan.level === "A1"
+        ? { "Introducing yourself": ["I am a student. — أنا طالب.", "She is happy. — هي سعيدة.", "My name ___ Amer.", ["am","is","are"], "am"],
+            "Classroom objects and a/an": ["This is a book. — هذا كتاب.", "It is an apple. — إنها تفاحة.", "It is ___ apple.", ["a","an"], "an"],
+            "Family and possessive adjectives": ["This is my father. — هذا أبي.", "His name is Ali. — اسمه علي.", "Ali has a sister. ___ sister is ten.", ["His","Her"], "His"],
+            "Daily routines and present simple": ["I go to school. — أذهب إلى المدرسة.", "She goes to school. — هي تذهب إلى المدرسة.", "She ___ to school every day.", ["go","goes"], "goes"],
+            "Numbers, time and days": ["It is seven o'clock. — الساعة السابعة تمامًا.", "I study at five. — أدرس الساعة الخامسة.", "I go to bed ___ nine o'clock.", ["at","in"], "at"],
+            "Likes and dislikes": ["I like football. — أحب كرة القدم.", "I like reading. — أحب القراءة.", "I like ___ stories.", ["read","reading"], "reading"] }
+        : { "Present perfect vs. past simple": ["I have visited London. — سبق أن زرت لندن.", "I visited London in 2024. — زرت لندن عام 2024.", "I ___ this book last week.", ["read","have read"], "read"],
+            "Past continuous and interruptions": ["I was reading when he called. — كنت أقرأ عندما اتصل.", "She was cooking when it rained. — كانت تطبخ عندما أمطرت.", "While we ___ dinner, the phone rang.", ["had","were having"], "were having"],
+            "Future forms and plans": ["I am going to study. — أنوي الدراسة.", "I am meeting my team tomorrow. — سألتقي فريقي غدًا.", "Look at those clouds! It ___ rain.", ["will","is going to"], "is going to"],
+            "Modals: obligation and advice": ["You must wear a seat belt. — يجب أن ترتدي حزام الأمان.", "You should get some rest. — ينبغي أن ترتاح.", "It is optional. You ___ wear a uniform.", ["mustn't","don't have to"], "don't have to"] };
+      const exampleSet = grammarExamples[lesson.title] || null;
+      const practice = exampleSet || [lesson.grammar, "اقرأ القاعدة وحاول تطبيقها في مثال من عندك.", lesson.check || "اكتب مثالًا صحيحًا باستخدام القاعدة.", [], ""];
+      const grammarOptions = practice[3];
+      body = `<div class="grammar-learning-card">
+        <div class="grammar-discovery"><span class="grammar-kicker">1 · اكتشف</span><h3>لاحظ المثالين</h3>
+          <div class="grammar-example"><p dir="ltr">${escapeHtml(practice[0])}</p></div>
+          <div class="grammar-example"><p dir="ltr">${escapeHtml(practice[1])}</p></div>
+          <p class="grammar-question-hint">ما الجزء الذي تغيّر؟ حاول ملاحظة النمط قبل قراءة الشرح.</p>
+        </div>
+        <div class="grammar-rule"><span class="grammar-kicker">2 · افهم القاعدة</span><p>${escapeHtml(lesson.grammar)}</p></div>
+        <div class="grammar-practice"><span class="grammar-kicker">3 · طبّق بنفسك</span><h3 dir="ltr">${escapeHtml(practice[2])}</h3>
+          ${grammarOptions.length ? `<div class="grammar-options">${grammarOptions.map(option=>`<button type="button" class="grammar-option" data-answer="${escapeHtml(option)}">${escapeHtml(option)}</button>`).join("")}</div>` : `<p class="grammar-question-hint">فكر في إجابتك، ثم راجعها مع القاعدة أعلاه.</p><button type="button" id="grammar-self-check" class="learning-secondary">راجعت القاعدة وفهمت التطبيق</button>`}
+          <p id="grammar-feedback" aria-live="polite"></p>
+        </div>
+        <div class="grammar-audio"><button type="button" id="grammar-say-example" class="learning-listen">🔊 استمع إلى المثال</button></div>
+      </div>`;
+      var grammarCorrectAnswer = practice[4];
+      var grammarExampleToRead = practice[0];
     } else if (station.kind === "reading") {
       const sentences = String(lesson.reading || "").match(/[^.!?]+[.!?]?/g) || [lesson.reading || ""];
       const sentence = sentences[readingIndex] || sentences[0] || "";
@@ -282,7 +310,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
       ${body}
       <div class="station-navigation">
         <button type="button" id="station-back" class="learning-secondary" ${stationIndex===0?"disabled":""}>المحطة السابقة</button>
-        <button type="button" id="station-next" class="learning-complete" ${stationIndex===stations.length-1 || station.kind==="vocabulary"?"disabled":""}>المحطة التالية ←</button>
+        <button type="button" id="station-next" class="learning-complete" ${stationIndex===stations.length-1 || (station.kind==="vocabulary"||station.kind==="grammar")?"disabled":""}>المحطة التالية ←</button>
       </div>`;
     const say = (text, rate=0.82, language="en-US") => {
       if (!("speechSynthesis" in window)) { alert("ميزة الصوت غير متاحة في هذا المتصفح."); return; }
@@ -292,6 +320,30 @@ async function renderLearningPlan(studentId, uid, parentUid) {
       utterance.rate = rate;
       window.speechSynthesis.speak(utterance);
     };
+    const grammarSay=document.getElementById("grammar-say-example");
+    if(grammarSay) grammarSay.addEventListener("click",()=>say((typeof grammarExampleToRead!=="undefined"?grammarExampleToRead:""),0.82,"en-US"));
+    stationHost.querySelectorAll(".grammar-option").forEach(option=>option.addEventListener("click",()=>{
+      const feedback=document.getElementById("grammar-feedback");
+      const correct=option.dataset.answer===grammarCorrectAnswer;
+      if(correct){
+        stationHost.querySelectorAll(".grammar-option").forEach(button=>{button.disabled=true;button.classList.toggle("correct",button===option);});
+        feedback.textContent="أحسنت! فهمت القاعدة وطبّقتها بشكل صحيح 🌟";
+        feedback.className="grammar-correct";
+        const next=document.getElementById("station-next"); if(next) next.disabled=false;
+      }else{
+        feedback.textContent="محاولة جيدة. ارجع إلى القاعدة ولاحظ المثالين، ثم حاول مرة أخرى.";
+        feedback.className="grammar-try-again";
+        option.classList.add("incorrect");
+      }
+    }));
+    const grammarSelfCheck=document.getElementById("grammar-self-check");
+    if(grammarSelfCheck) grammarSelfCheck.addEventListener("click",()=>{
+      const feedback=document.getElementById("grammar-feedback");
+      feedback.textContent="رائع! انتقل إلى المحطة التالية وطبّق القاعدة في القراءة والكتابة.";
+      feedback.className="grammar-correct";
+      grammarSelfCheck.disabled=true;
+      const next=document.getElementById("station-next"); if(next) next.disabled=false;
+    });
     const sayWord=document.getElementById("vocab-say-word");
     if(sayWord) sayWord.addEventListener("click",()=>say(vocabItem.word,0.82));
     const saySlow=document.getElementById("vocab-say-slow");
