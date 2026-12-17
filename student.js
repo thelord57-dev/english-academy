@@ -120,13 +120,6 @@ async function renderLearningPlan(studentId, uid, parentUid) {
   const dayLabel = document.getElementById("learning-day-label");
   const lessonTitle = document.getElementById("learning-lesson-title");
   const lessonGoal = document.getElementById("learning-lesson-goal");
-  const vocabulary = document.getElementById("learning-vocabulary");
-  const grammar = document.getElementById("learning-grammar");
-  const reading = document.getElementById("learning-reading");
-  const listening = document.getElementById("learning-listening");
-  const speaking = document.getElementById("learning-speaking");
-  const task = document.getElementById("learning-task");
-  const check = document.getElementById("learning-check");
   const progress = document.getElementById("learning-progress");
   const progressText = document.getElementById("learning-progress-text");
   const previous = document.getElementById("learning-previous");
@@ -134,7 +127,6 @@ async function renderLearningPlan(studentId, uid, parentUid) {
   const completeButton = document.getElementById("learning-complete");
   const weekSelect = document.getElementById("learning-week-select");
   const daySelect = document.getElementById("learning-day-select");
-  const listenButton = document.getElementById("learning-listen-button");
   const rewardPoints = document.getElementById("learning-reward-points");
   const rewardBadges = document.getElementById("learning-reward-badges");
   const rewardNext = document.getElementById("learning-reward-next");
@@ -168,7 +160,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
 
   function parseWords(lesson) {
     return String(lesson.words || "").split("·").map(part => {
-      const match = part.trim().match(/^(.+?)\\s*\\((.+?)\\)$/);
+      const match = part.trim().match(/^(.+?)\s*\\((.+?)\\)$/);
       return match ? { word: match[1].trim(), meaning: match[2].trim() } : null;
     }).filter(Boolean);
   }
@@ -276,13 +268,6 @@ async function renderLearningPlan(studentId, uid, parentUid) {
     dayLabel.textContent = "اليوم " + (currentIndex + 1) + " من 28";
     lessonTitle.textContent = lesson.title;
     lessonGoal.textContent = week.focus;
-    vocabulary.textContent = lesson.words;
-    grammar.textContent = lesson.grammar;
-    reading.textContent = lesson.reading;
-    listening.textContent = lesson.listening;
-    speaking.textContent = lesson.speak;
-    task.textContent = lesson.task;
-    check.textContent = lesson.check;
     stationIndex = 0; vocabIndex = 0; readingIndex = 0; assessmentPassed = currentIndex < completed;
     stationStatus.textContent = assessmentPassed ? "هذا اليوم مسجل ضمن إنجازاتك السابقة." : "أكمل المحطات ثم اجتز الاختبار بنسبة 80% على الأقل.";
     renderStation(lesson);
@@ -351,18 +336,6 @@ async function renderLearningPlan(studentId, uid, parentUid) {
       showMessage("لم يُحفظ إنجاز الدرس. تحقق من اتصال الإنترنت وصلاحيات Firestore.", true);
     }
   });
-  listenButton.addEventListener("click", () => {
-    if (!("speechSynthesis" in window)) {
-      alert("ميزة القراءة الصوتية غير متاحة في هذا المتصفح.");
-      return;
-    }
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(listening.textContent);
-    utterance.lang = "en-US";
-    utterance.rate = 0.88;
-    window.speechSynthesis.speak(utterance);
-  });
-
   render();
   host.hidden = false;
 }
