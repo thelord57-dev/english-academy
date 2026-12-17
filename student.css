@@ -76,3 +76,10 @@
 .station-quiz #station-quiz-result{font-weight:700;color:#176b5c;line-height:1.9}
 .station-status{margin:12px 0 0;color:#527184;font-size:12px;line-height:1.8}
 @media(max-width:560px){.learning-station-host{padding:12px}.station-track{gap:4px}.station-track span{width:24px;height:24px;font-size:10px}}
+
+.station-attempt-history{margin-top:16px;padding:12px;border:1px solid #dce8ed;border-radius:10px;background:#fff}
+.station-attempt-history summary{cursor:pointer;color:#176b5c;font-size:13px;font-weight:700}
+.station-attempt{padding:10px 0;border-top:1px solid #edf1f3}
+.station-attempt strong{font-size:12px;color:#173d52}
+.station-attempt p{margin:7px 0 3px;font-size:12px;color:#344e5e}
+.station-attempt small{color:#607888;font-size:11px}
