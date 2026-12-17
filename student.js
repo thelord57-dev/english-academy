@@ -196,6 +196,8 @@ async function renderLearningPlan(studentId, uid, parentUid) {
       for (const earlierLesson of lessons.slice(0, currentIndex)) words.push(...parseWords(earlierLesson));
     }
     let body = "";
+    let vocabItem = null;
+    let vocabExample = null;
     if (station.kind === "vocabulary") {
       const item = words[vocabIndex] || words[0] || {word:lesson.words,meaning:""};
       const examples = {
@@ -213,6 +215,8 @@ async function renderLearningPlan(studentId, uid, parentUid) {
         "yet":["I have not finished my project yet.","لم أنهِ مشروعي حتى الآن."]
       };
       const example = examples[item.word.toLowerCase()] || [`I can use the word ${item.word} in a sentence.`, `أستطيع استخدام كلمة ${item.word} في جملة.`];
+      vocabItem = item;
+      vocabExample = example;
       const choices = [item.meaning, ...words.filter((w,i)=>i!==vocabIndex).slice(0,2).map(w=>w.meaning)];
       const shuffledChoices = choices.sort((a,b)=>a.localeCompare(b));
       body = `<div class="vocab-learning-card">
@@ -273,16 +277,16 @@ async function renderLearningPlan(studentId, uid, parentUid) {
       window.speechSynthesis.speak(utterance);
     };
     const sayWord=document.getElementById("vocab-say-word");
-    if(sayWord) sayWord.addEventListener("click",()=>say(item.word,0.82));
+    if(sayWord) sayWord.addEventListener("click",()=>say(vocabItem.word,0.82));
     const saySlow=document.getElementById("vocab-say-slow");
-    if(saySlow) saySlow.addEventListener("click",()=>say(item.word,0.58));
+    if(saySlow) saySlow.addEventListener("click",()=>say(vocabItem.word,0.58));
     const saySentence=document.getElementById("vocab-say-sentence");
-    if(saySentence) saySentence.addEventListener("click",()=>say(example[0],0.82));
+    if(saySentence) saySentence.addEventListener("click",()=>say(vocabExample[0],0.82));
     stationHost.querySelectorAll(".vocab-choice").forEach(choiceButton=>choiceButton.addEventListener("click",()=>{
       const feedback=document.getElementById("vocab-feedback");
-      const correct=choiceButton.dataset.choice===item.meaning;
-      stationHost.querySelectorAll(".vocab-choice").forEach(b=>{b.disabled=true;b.classList.toggle("correct",b.dataset.choice===item.meaning);});
-      feedback.textContent=correct?"ممتاز! تذكرت المعنى بشكل صحيح 🌟":"لا بأس، الإجابة الصحيحة هي: "+item.meaning+" — استمع للكلمة مرة أخرى.";
+      const correct=choiceButton.dataset.choice===vocabItem.meaning;
+      stationHost.querySelectorAll(".vocab-choice").forEach(b=>{b.disabled=true;b.classList.toggle("correct",b.dataset.choice===vocabItem.meaning);});
+      feedback.textContent=correct?"ممتاز! تذكرت المعنى بشكل صحيح 🌟":"لا بأس، الإجابة الصحيحة هي: "+vocabItem.meaning+" — استمع للكلمة مرة أخرى.";
       feedback.className=correct?"vocab-correct":"vocab-try-again";
       const next=document.getElementById("station-word-next");
       if(next) next.disabled=false;
