@@ -135,6 +135,9 @@ async function renderLearningPlan(studentId, uid, parentUid) {
   const weekSelect = document.getElementById("learning-week-select");
   const daySelect = document.getElementById("learning-day-select");
   const listenButton = document.getElementById("learning-listen-button");
+  const rewardPoints = document.getElementById("learning-reward-points");
+  const rewardBadges = document.getElementById("learning-reward-badges");
+  const rewardNext = document.getElementById("learning-reward-next");
 
   title.textContent = "مسارك اليومي — " + plan.level;
   target.textContent = plan.target;
@@ -168,6 +171,25 @@ async function renderLearningPlan(studentId, uid, parentUid) {
     check.textContent = lesson.check;
     progress.value = Math.min(completed, 28);
     progressText.textContent = completed + " من 28 يومًا مكتملًا — محفوظ في حسابك";
+    if (rewardPoints) rewardPoints.textContent = String(completed * 10);
+    if (rewardBadges) {
+      const badges = [
+        {name:"البداية الذهبية", icon:"🌟", earned:completed >= 1, hint:"إكمال أول يوم"},
+        {name:"صانع العادات", icon:"🔥", earned:completed >= 3, hint:"إكمال 3 أيام"},
+        {name:"بطل الأسبوع", icon:"🏅", earned:completed >= 7, hint:"إكمال أسبوع كامل"},
+        {name:"مستكشف المعرفة", icon:"💎", earned:completed >= 14, hint:"إكمال نصف المسار"},
+        {name:"بطل الأكاديمية", icon:"🏆", earned:completed >= 28, hint:"إكمال المسار كاملًا"}
+      ];
+      rewardBadges.innerHTML = badges.map(badge =>
+        '<div class="learning-badge ' + (badge.earned ? 'earned' : 'locked') + '" title="' + badge.hint + '">' +
+        '<span class="learning-badge-icon">' + (badge.earned ? badge.icon : '🔒') + '</span>' +
+        '<strong>' + badge.name + '</strong><small>' + badge.hint + '</small></div>'
+      ).join("");
+      const nextBadge = badges.find(badge => !badge.earned);
+      if (rewardNext) rewardNext.textContent = nextBadge
+        ? 'الوسام القادم: ' + nextBadge.name + ' — تبقى ' + (nextBadge.name === "البداية الذهبية" ? 1 - completed : nextBadge.name === "صانع العادات" ? 3 - completed : nextBadge.name === "بطل الأسبوع" ? 7 - completed : nextBadge.name === "مستكشف المعرفة" ? 14 - completed : 28 - completed) + ' يومًا.'
+        : 'رائع! حصلت على جميع أوسمة المسار.';
+    }
     previous.disabled = currentIndex === 0;
     next.disabled = currentIndex === lessons.length - 1;
     completeButton.textContent = currentIndex < completed ? "أُنجز هذا اليوم ✓" : currentIndex > completed ? "أكمل الأيام السابقة أولًا" : "تسجيل إنجاز اليوم";
