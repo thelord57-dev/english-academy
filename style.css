@@ -159,3 +159,13 @@ main{max-width:1180px;margin:auto;padding:0 30px}.hero{min-height:475px;display:
 .technical-test-details{display:grid;gap:7px;margin-top:13px;padding:11px;border-radius:9px;background:#fff8e9;color:#6e6248;font-size:11px}
 .technical-test-details strong{color:#4b5660}
 .technical-test-note{margin:10px 0 0!important;font-size:10px!important;color:#8b7954!important;line-height:1.8}
+
+
+/* Parent dashboard: readable review of student production samples */
+.parent-student-work{margin-top:18px;padding:16px;border:1px solid #dce7ec;border-radius:15px;background:#f8fbfc}
+.parent-student-work h6{margin:0 0 10px;color:#173d52;font-size:15px}
+.parent-work-item{margin:8px 0;border:1px solid #e0e9ed;border-radius:11px;background:#fff}
+.parent-work-item summary{padding:11px 13px;color:#24556a;font-weight:700;cursor:pointer}
+.parent-work-item p{margin:8px 13px;line-height:1.8;overflow-wrap:anywhere}
+.parent-work-response{padding:12px;border-radius:9px;background:#f5f8fa;white-space:pre-wrap}
+.parent-work-empty{margin:12px 0;color:#728591;font-size:13px}
