@@ -157,6 +157,8 @@ async function loadStudentProfiles(user) {
       const snapshot = await getDoc(studentRef);
       const data = snapshot.data() || student;
       let completedLessons = null;
+      let masteryLessons = null;
+      let masteryAverage = null;
       try {
         const progressSnapshot = await getDocs(
           collection(db, "parents", user.uid, "students", student.id, "learningProgress")
@@ -164,6 +166,14 @@ async function loadStudentProfiles(user) {
         completedLessons = progressSnapshot.docs.filter(item =>
           item.data().status === "completed"
         ).length;
+        const assessmentSnapshot = await getDocs(
+          collection(db, "parents", user.uid, "students", student.id, "learningAssessments")
+        );
+        const assessments = assessmentSnapshot.docs.map(item => item.data()).filter(item => item.passed === true);
+        masteryLessons = assessments.length;
+        masteryAverage = assessments.length
+          ? Math.round(assessments.reduce((sum,item)=>sum+(item.percentage||0),0)/assessments.length)
+          : null;
       } catch (progressError) {
         // لا نعطّل لوحة ولي الأمر إذا لم تُنشر صلاحيات التقدم الجديدة بعد.
         console.warn("Daily progress is not readable yet:", progressError);
@@ -192,6 +202,9 @@ async function loadStudentProfiles(user) {
           <div class="parent-learning-progress">
             <div><strong>إنجاز المنهج اليومي</strong><span>${completedLessons === null ? "بانتظار تفعيل المزامنة" : completedLessons + " / 28 يومًا · " + progressPercent + "%"}</span></div>
             <div class="analytics-track"><i style="width:${progressPercent === null ? 0 : progressPercent}%"></i></div>
+          </div>
+          <div class="parent-learning-progress">
+            <div><strong>اختبارات إتقان الدروس</strong><span>${masteryLessons === null ? "بانتظار تفعيل المزامنة" : masteryLessons + " درسًا مجتازًا" + (masteryAverage === null ? "" : " · متوسط " + masteryAverage + "%")}</span></div>
           </div>
           ${skillSummary}
         </article>`);
