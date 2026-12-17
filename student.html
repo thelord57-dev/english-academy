@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="student.css?v=daily-progress-2">
+  <link rel="stylesheet" href="student.css?v=academy-rewards-1">
 
   <style>
     #student-login-card[hidden],
@@ -186,6 +186,14 @@
           <div class="learning-progress-label"><strong>إنجازك</strong><span id="learning-progress-text">0 من 28</span></div>
           <progress id="learning-progress" max="28" value="0"></progress>
         </div>
+        <section class="learning-rewards" aria-label="نقاط وأوسمة الإنجاز">
+          <div class="learning-rewards-top">
+            <div><span class="learning-rewards-kicker">EXTRA REWARDS</span><h3>رصيدك وأوسمتك</h3></div>
+            <div class="learning-points"><strong id="learning-reward-points">0</strong><span>نقطة</span> ⭐</div>
+          </div>
+          <p id="learning-reward-next" class="learning-reward-next">أكمل أول يوم لتحصل على وسام البداية الذهبية.</p>
+          <div id="learning-reward-badges" class="learning-badges"></div>
+        </section>
         <div class="learning-selectors">
           <label>الأسبوع<select id="learning-week-select"></select></label>
           <label>اليوم<select id="learning-day-select"></select></label>
@@ -206,7 +214,7 @@
           <button type="button" class="learning-complete" id="learning-complete">تسجيل إنجاز اليوم</button>
           <button type="button" class="learning-secondary" id="learning-next">اليوم التالي</button>
         </div>
-        <p class="learning-progress-note">يُحفظ مؤشر الإنجاز حاليًا على جهاز الطالب نفسه. مزامنته مع لوحة ولي الأمر ستكون في مرحلة ربط التقدم بقاعدة البيانات.</p>
+        <p class="learning-progress-note">تُحتسب النقاط والأوسمة من أيام الإنجاز المحفوظة في حسابك، وتظهر عند تسجيل الدخول من جديد.</p>
       </section>
 
       <a
@@ -225,7 +233,7 @@
 
   </main>
 
-  <script type="module" src="student.js?v=daily-progress-2"></script>
+  <script type="module" src="student.js?v=academy-rewards-1"></script>
 
 </body>
 </html>
