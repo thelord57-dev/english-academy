@@ -198,6 +198,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
     let body = "";
     let vocabItem = null;
     let vocabExample = null;
+    let activeQuestions = [];
     if (station.kind === "vocabulary") {
       const item = words[vocabIndex] || words[0] || {word:lesson.words,meaning:""};
       const examples = {
@@ -250,7 +251,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
         options:words.slice(0,4).map(option=>option.meaning),
         answer:item.meaning
       }));
-      const activeQuestions = questions.length ? questions : [{
+      activeQuestions = questions.length ? questions : [{
         prompt:"راجع محتوى الدرس، ثم اختر «أنهيت المراجعة» للعودة إلى المسار.",
         options:["أنهيت المراجعة","أحتاج إلى مراجعة أخرى"],
         answer:"أنهيت المراجعة"
@@ -267,7 +268,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
       ${body}
       <div class="station-navigation">
         <button type="button" id="station-back" class="learning-secondary" ${stationIndex===0?"disabled":""}>المحطة السابقة</button>
-        <button type="button" id="station-next" class="learning-complete" ${stationIndex===stations.length-1?"disabled":""}>المحطة التالية ←</button>
+        <button type="button" id="station-next" class="learning-complete" ${stationIndex===stations.length-1 || station.kind==="vocabulary"?"disabled":""}>المحطة التالية ←</button>
       </div>`;
     const say = (text, rate=0.82) => {
       if (!("speechSynthesis" in window)) { alert("ميزة الصوت غير متاحة في هذا المتصفح."); return; }
