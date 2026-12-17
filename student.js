@@ -229,7 +229,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
           <button type="button" class="learning-listen" id="vocab-say-word">🔊 استمع إلى الكلمة</button>
           <button type="button" class="learning-secondary" id="vocab-say-slow">🐢 نطق بطيء</button>
         </div>
-        <div class="vocab-example"><span>ضعها في جملة</span><p dir="ltr">${escapeHtml(example[0])}</p><small>${escapeHtml(example[1])}</small><button type="button" class="learning-secondary" id="vocab-say-sentence">🔊 استمع إلى الجملة</button></div>
+        <div class="vocab-example"><span>استمع وافهم الجملة</span><p dir="ltr">${escapeHtml(example[0])}</p><small>${escapeHtml(example[1])}</small><div class="vocab-audio-actions"><button type="button" class="learning-listen" id="vocab-say-sentence-en">🔊 استمع إلى الجملة بالإنجليزية</button><button type="button" class="learning-secondary" id="vocab-say-sentence-ar">🔊 استمع إلى الجملة بالعربية</button></div></div>
         <div class="vocab-recall"><strong>تأكد أنك تذكرت المعنى</strong><p>ما معنى هذه الكلمة؟</p><div class="vocab-choice-list">${shuffledChoices.map((choice,i)=>`<button type="button" class="vocab-choice" data-choice="${escapeHtml(choice)}">${escapeHtml(choice)}</button>`).join("")}</div><p id="vocab-feedback" aria-live="polite"></p></div>
         <button type="button" id="station-word-next" class="learning-complete" disabled>${vocabIndex >= words.length-1 ? "أنهيت المفردات ✓" : "الكلمة التالية ←"}</button>
       </div>`;
@@ -270,19 +270,22 @@ async function renderLearningPlan(studentId, uid, parentUid) {
         <button type="button" id="station-back" class="learning-secondary" ${stationIndex===0?"disabled":""}>المحطة السابقة</button>
         <button type="button" id="station-next" class="learning-complete" ${stationIndex===stations.length-1 || station.kind==="vocabulary"?"disabled":""}>المحطة التالية ←</button>
       </div>`;
-    const say = (text, rate=0.82) => {
+    const say = (text, rate=0.82, language="en-US") => {
       if (!("speechSynthesis" in window)) { alert("ميزة الصوت غير متاحة في هذا المتصفح."); return; }
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = "en-US"; utterance.rate = rate;
+      utterance.lang = language;
+      utterance.rate = rate;
       window.speechSynthesis.speak(utterance);
     };
     const sayWord=document.getElementById("vocab-say-word");
     if(sayWord) sayWord.addEventListener("click",()=>say(vocabItem.word,0.82));
     const saySlow=document.getElementById("vocab-say-slow");
     if(saySlow) saySlow.addEventListener("click",()=>say(vocabItem.word,0.58));
-    const saySentence=document.getElementById("vocab-say-sentence");
-    if(saySentence) saySentence.addEventListener("click",()=>say(vocabExample[0],0.82));
+    const saySentenceEn=document.getElementById("vocab-say-sentence-en");
+    if(saySentenceEn) saySentenceEn.addEventListener("click",()=>say(vocabExample[0],0.82,"en-US"));
+    const saySentenceAr=document.getElementById("vocab-say-sentence-ar");
+    if(saySentenceAr) saySentenceAr.addEventListener("click",()=>say(vocabExample[1],0.86,"ar-SA"));
     stationHost.querySelectorAll(".vocab-choice").forEach(choiceButton=>choiceButton.addEventListener("click",()=>{
       const feedback=document.getElementById("vocab-feedback");
       const correct=choiceButton.dataset.choice===vocabItem.meaning;
