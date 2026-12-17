@@ -83,3 +83,37 @@
 .station-attempt strong{font-size:12px;color:#173d52}
 .station-attempt p{margin:7px 0 3px;font-size:12px;color:#344e5e}
 .station-attempt small{color:#607888;font-size:11px}
+
+/* Immersive station and guided vocabulary experience */
+.learning-station-host.station-fullscreen{position:fixed;inset:0;z-index:99999;margin:0;padding:clamp(16px,4vw,42px);border:0;border-radius:0;background:radial-gradient(circle at 50% 0%,#e9f5f3 0,#f5f8fa 48%,#fff 100%);overflow-y:auto;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:14px}
+.station-fullscreen-top{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#53717d;font:700 11px Inter,sans-serif;letter-spacing:1.2px}
+.station-fullscreen-top button{font:600 12px Cairo,sans-serif}
+.learning-station-host.station-fullscreen .station-progress,.learning-station-host.station-fullscreen .station-track,.learning-station-host.station-fullscreen .station-title,.learning-station-host.station-fullscreen .station-navigation,.learning-station-host.station-fullscreen>.vocab-learning-card,.learning-station-host.station-fullscreen>.station-content,.learning-station-host.station-fullscreen>.station-quiz{width:min(100%,820px);margin-left:auto;margin-right:auto}
+.learning-station-host.station-fullscreen .station-title{font-size:clamp(22px,3vw,30px);text-align:center;margin:4px auto}
+.learning-station-host.station-fullscreen .station-track{justify-content:center}
+.learning-station-host.station-fullscreen .station-track span{width:34px;height:34px}
+.learning-station-host.station-fullscreen .station-navigation{margin-top:auto;padding-top:18px}
+.vocab-learning-card{width:min(100%,760px);margin:0 auto;padding:clamp(16px,3vw,28px);border:1px solid #dfe9eb;border-radius:22px;background:#fff;box-shadow:0 18px 55px #173c5512;text-align:center}
+.vocab-count{color:#728895;font-size:12px;font-weight:700}
+.vocab-picture{height:clamp(150px,28vh,260px);margin:14px auto 12px;max-width:520px;border-radius:16px;overflow:hidden;background:#edf3f4;display:grid;place-items:center}
+.vocab-picture img{width:100%;height:100%;object-fit:cover}
+.vocab-picture-fallback{font-size:76px;width:100%;height:100%;place-items:center;background:linear-gradient(135deg,#e9f3f3,#f6f0df)}
+.vocab-word{font:800 clamp(32px,6vw,48px) Inter,sans-serif;color:#102a43;margin:8px 0}
+.vocab-meaning{font-size:20px;color:#176b5c;font-weight:700;margin:0 0 14px}
+.vocab-audio-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.vocab-audio-actions button,.vocab-example button{font:600 13px Cairo,sans-serif}
+.vocab-example{margin:20px 0;padding:17px;border-radius:15px;background:#f2f7f7;text-align:center}
+.vocab-example>span{font-size:12px;color:#53717d;font-weight:700}
+.vocab-example p{font:700 clamp(17px,3vw,22px) Inter,sans-serif;color:#183f55;margin:10px 0;line-height:1.6}
+.vocab-example small{display:block;color:#53717d;font-size:13px;margin-bottom:12px}
+.vocab-recall{margin:18px 0 14px}
+.vocab-recall>strong{font-size:16px;color:#173d52}
+.vocab-recall>p{color:#627986;font-size:13px}
+.vocab-choice-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.vocab-choice{padding:12px 8px;border:1px solid #d9e5e8;border-radius:12px;background:#fff;color:#28485a;font:600 14px Cairo,sans-serif;cursor:pointer}
+.vocab-choice:disabled{opacity:.8}
+.vocab-choice.correct{border-color:#2b9278;background:#e5f5ef;color:#176b5c}
+.vocab-correct{color:#16805f!important;font-weight:700}
+.vocab-try-again{color:#a45b2a!important;font-weight:700}
+#station-word-next:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:560px){.learning-station-host.station-fullscreen{padding:13px;gap:10px}.vocab-learning-card{padding:14px;border-radius:16px}.vocab-picture{height:170px}.vocab-choice-list{grid-template-columns:1fr}.station-fullscreen-top{font-size:9px}}
