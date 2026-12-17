@@ -213,6 +213,114 @@ service cloud.firestore {
           allow update, delete: if isParent(parentId);
         }
 
+
+        // New curriculum records are isolated by version; old records remain untouched.
+        match /learningPlanVersions/{versionId} {
+          allow read: if isParent(parentId) || studentBelongsTo(parentId, studentId);
+          allow create, update, delete: if isParent(parentId);
+
+          match /progress/{lessonId} {
+            function validVersionedProgress() {
+              return versionId == 'foundation-v2'
+                && request.resource.data.keys().hasAll([
+                  'studentId','lessonId','lessonTitle','planLevel',
+                  'weekNumber','dayNumber','status','completedAt'
+                ])
+                && request.resource.data.keys().hasOnly([
+                  'studentId','lessonId','lessonTitle','planLevel',
+                  'weekNumber','dayNumber','status','completedAt'
+                ])
+                && request.resource.data.studentId == studentId
+                && request.resource.data.lessonId == lessonId
+                && lessonId.matches('day-(0[1-9]|1[0-9]|2[0-8])')
+                && request.resource.data.lessonTitle is string
+                && request.resource.data.planLevel in ['A1','A2','B1','B2']
+                && request.resource.data.weekNumber is int
+                && request.resource.data.weekNumber >= 1
+                && request.resource.data.weekNumber <= 4
+                && request.resource.data.dayNumber is int
+                && request.resource.data.dayNumber >= 1
+                && request.resource.data.dayNumber <= 28
+                && request.resource.data.status == 'completed'
+                && request.resource.data.completedAt == request.time;
+            }
+            allow read: if isParent(parentId) || studentBelongsTo(parentId, studentId);
+            allow create, update: if studentBelongsTo(parentId, studentId) && validVersionedProgress();
+            allow delete: if isParent(parentId);
+          }
+
+          match /assessments/{lessonId} {
+            allow read: if isParent(parentId) || studentBelongsTo(parentId, studentId);
+            allow create, update: if versionId == 'foundation-v2'
+              && studentBelongsTo(parentId, studentId)
+              && request.resource.data.keys().hasAll([
+                'studentId','lessonId','lessonTitle','planLevel','score',
+                'questionCount','percentage','passed','attemptCount','lastAttemptAt'
+              ])
+              && request.resource.data.keys().hasOnly([
+                'studentId','lessonId','lessonTitle','planLevel','score',
+                'questionCount','percentage','passed','attemptCount','lastAttemptAt'
+              ])
+              && request.resource.data.studentId == studentId
+              && request.resource.data.lessonId == lessonId
+              && lessonId.matches('day-(0[1-9]|1[0-9]|2[0-8])')
+              && request.resource.data.planLevel in ['A1','A2','B1','B2']
+              && request.resource.data.score is int
+              && request.resource.data.questionCount is int
+              && request.resource.data.questionCount >= 1
+              && request.resource.data.questionCount <= 10
+              && request.resource.data.score >= 0
+              && request.resource.data.score <= request.resource.data.questionCount
+              && request.resource.data.percentage is int
+              && request.resource.data.percentage >= 80
+              && request.resource.data.percentage <= 100
+              && request.resource.data.passed == true
+              && request.resource.data.attemptCount is int
+              && request.resource.data.attemptCount >= 1
+              && request.resource.data.lastAttemptAt == request.time;
+            allow delete: if isParent(parentId);
+
+            match /attempts/{attemptId} {
+              allow read: if isParent(parentId) || studentBelongsTo(parentId, studentId);
+              allow create: if versionId == 'foundation-v2'
+                && studentBelongsTo(parentId, studentId)
+                && request.resource.data.keys().hasAll([
+                  'studentId','lessonId','lessonTitle','planLevel','score',
+                  'questionCount','percentage','answers','correctAnswers',
+                  'questions','passed','createdAt'
+                ])
+                && request.resource.data.keys().hasOnly([
+                  'studentId','lessonId','lessonTitle','planLevel','score',
+                  'questionCount','percentage','answers','correctAnswers',
+                  'questions','passed','createdAt'
+                ])
+                && request.resource.data.studentId == studentId
+                && request.resource.data.lessonId == lessonId
+                && lessonId.matches('day-(0[1-9]|1[0-9]|2[0-8])')
+                && request.resource.data.lessonTitle is string
+                && request.resource.data.planLevel in ['A1','A2','B1','B2']
+                && request.resource.data.score is int
+                && request.resource.data.questionCount is int
+                && request.resource.data.questionCount >= 1
+                && request.resource.data.questionCount <= 10
+                && request.resource.data.score >= 0
+                && request.resource.data.score <= request.resource.data.questionCount
+                && request.resource.data.percentage is int
+                && request.resource.data.percentage >= 0
+                && request.resource.data.percentage <= 100
+                && request.resource.data.answers is list
+                && request.resource.data.answers.size() == request.resource.data.questionCount
+                && request.resource.data.correctAnswers is list
+                && request.resource.data.correctAnswers.size() == request.resource.data.questionCount
+                && request.resource.data.questions is list
+                && request.resource.data.questions.size() == request.resource.data.questionCount
+                && request.resource.data.passed == (request.resource.data.percentage >= 80)
+                && request.resource.data.createdAt == request.time;
+              allow update, delete: if isParent(parentId);
+            }
+          }
+        }
+
         match /learningProgress/{lessonId} {
           function validLearningProgress() {
             return request.resource.data.keys().hasAll([
