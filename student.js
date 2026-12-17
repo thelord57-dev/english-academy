@@ -1,6 +1,9 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { learningPlans } from "./curriculum.js?v=daily-plan-1";
 
+// Isolate all new learning records from the archived curriculum.
+const PLAN_VERSION = "foundation-v2";
+
 import {
   getAuth,
   signInWithEmailAndPassword,
@@ -72,10 +75,9 @@ async function renderLearningPlan(studentId, uid, parentUid) {
   const lessons = plan.weeks.flatMap((week, weekIndex) =>
     week.days.map((lesson, dayIndex) => ({ ...lesson, weekIndex, dayIndex }))
   );
-  const progressCollection = collection(
-    db, "parents", parentUid, "students", studentId, "learningProgress"
-  );
-  const legacyStorageKey = "ea-learning-progress-" + uid;
+  const planVersionRef = doc(db, "parents", parentUid, "students", studentId, "learningPlanVersions", PLAN_VERSION);
+  const progressCollection = collection(planVersionRef, "progress");
+  const assessmentCollection = collection(planVersionRef, "assessments");
   let completed = 0;
   try {
     const savedProgress = await getDocs(progressCollection);
@@ -85,37 +87,14 @@ async function renderLearningPlan(studentId, uid, parentUid) {
 
     try {
       const savedAssessments = await getDocs(collection(
-        db, "parents", parentUid, "students", studentId, "learningAssessments"
-      ));
+        planVersionRef, "assessments"
+    ));
       savedAssessments.docs.forEach(item => { assessmentSummaries[item.id] = item.data(); });
     } catch (assessmentReadError) {
       console.warn("Mastery summaries are not readable yet; publish the updated Firestore rules:", assessmentReadError);
     }
 
-    // ترحيل الإنجاز المحلي السابق مرة واحدة حتى لا يفقد الطالب ما سجله قبل المزامنة.
-    if (savedProgress.empty) {
-      let legacyCompleted = 0;
-      try {
-        legacyCompleted = Math.max(0, Math.min(28,
-          Number(localStorage.getItem(legacyStorageKey) || 0)
-        ));
-      } catch (_) {}
-      for (let i = 0; i < legacyCompleted; i++) {
-        const legacyLesson = lessons[i];
-        await setDoc(doc(progressCollection, "day-" + String(i + 1).padStart(2, "0")), {
-          studentId,
-          lessonId: "day-" + String(i + 1).padStart(2, "0"),
-          lessonTitle: legacyLesson.title,
-          planLevel: plan.level,
-          weekNumber: legacyLesson.weekIndex + 1,
-          dayNumber: i + 1,
-          status: "completed",
-          completedAt: serverTimestamp(),
-          migratedFromLocal: true
-        });
-      }
-      completed = legacyCompleted;
-    }
+
   } catch (error) {
     console.error("Learning progress could not be loaded:", error);
     showMessage("تعذر تحميل تقدمك المحفوظ. تحقق من صلاحيات قاعدة البيانات.", true);
@@ -378,7 +357,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
     if(nextStation) nextStation.addEventListener("click",()=>{stationIndex=Math.min(stations.length-1,stationIndex+1);renderStation(lesson);});
     if (station.kind === "quiz") {
       const historyLessonId = "day-" + String(currentIndex + 1).padStart(2, "0");
-      getDocs(collection(db,"parents",parentUid,"students",studentId,"learningAssessments",historyLessonId,"attempts"))
+      getDocs(collection(assessmentCollection,historyLessonId,"attempts"))
         .then(snapshot => {
           const attempts = snapshot.docs.map(item=>item.data()).sort((a,b)=>
             (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0)
@@ -405,7 +384,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
       const lessonId="day-"+String(currentIndex+1).padStart(2,"0");
       const attemptId="attempt-"+Date.now();
       try{
-        await setDoc(doc(db,"parents",parentUid,"students",studentId,"learningAssessments",lessonId,"attempts",attemptId),{
+        await setDoc(doc(assessmentCollection,lessonId,"attempts",attemptId),{
           studentId,lessonId,lessonTitle:lesson.title,planLevel:plan.level,
           score,questionCount:activeQuestions.length,percentage:percent,
           answers,correctAnswers:activeQuestions.map(q=>q.answer),
@@ -423,7 +402,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
           passed:true,attemptCount:(previousSummary.attemptCount || 0)+1,
           lastAttemptAt:serverTimestamp()
         };
-        await setDoc(doc(db,"parents",parentUid,"students",studentId,"learningAssessments",lessonId),summary);
+        await setDoc(doc(assessmentCollection,lessonId),summary);
         assessmentSummaries[lessonId] = summary;
         assessmentPassed=true;
         completeButton.disabled=currentIndex!==completed||completed>=28;
