@@ -286,11 +286,19 @@ async function renderLearningPlan(studentId, uid, parentUid) {
             "Family and possessive adjectives": ["This is my father. — هذا أبي.", "His name is Ali. — اسمه علي.", "Ali has a sister. ___ sister is ten.", ["His","Her"], "His"],
             "Daily routines and present simple": ["I go to school. — أذهب إلى المدرسة.", "She goes to school. — هي تذهب إلى المدرسة.", "She ___ to school every day.", ["go","goes"], "goes"],
             "Numbers, time and days": ["It is seven o'clock. — الساعة السابعة تمامًا.", "I study at five. — أدرس الساعة الخامسة.", "I go to bed ___ nine o'clock.", ["at","in"], "at"],
-            "Likes and dislikes": ["I like football. — أحب كرة القدم.", "I like reading. — أحب القراءة.", "I like ___ stories.", ["read","reading"], "reading"] }
+            "Likes and dislikes": ["I like football. — أحب كرة القدم.", "I like reading. — أحب القراءة.", "I like ___ stories.", ["read","reading"], "reading"],
+            "My home: there is / there are": ["There is a kitchen in my house. — يوجد مطبخ في منزلي.", "There are two bedrooms. — توجد غرفتا نوم.", "___ three chairs in the room.", ["There is","There are"], "There are"],
+            "Adjectives and colours": ["The bag is blue. — الحقيبة زرقاء.", "The tall boy is my brother. — الولد الطويل أخي.", "The flowers are ___.", ["beautiful","beauty"], "beautiful"],
+            "Places and prepositions": ["The book is on the desk. — الكتاب على المكتب.", "The school is next to the park. — المدرسة بجوار الحديقة.", "The cat is ___ the table.", ["under","between"], "under"],
+            "Can and can't": ["I can swim. — أستطيع السباحة.", "She can't drive. — لا تستطيع القيادة.", "___ you help me, please?", ["Can","Are"], "Can"],
+            "Food and some/any": ["There is some milk. — يوجد بعض الحليب.", "Are there any apples? — هل توجد أي تفاحات؟", "We don't have ___ bread.", ["some","any"], "any"],
+            "Present continuous": ["I am reading now. — أقرأ الآن.", "They are playing outside. — يلعبون في الخارج.", "He ___ watching TV now.", ["is","are"], "is"] }
         : { "Present perfect vs. past simple": ["I have visited London. — سبق أن زرت لندن.", "I visited London in 2024. — زرت لندن عام 2024.", "I ___ this book last week.", ["read","have read"], "read"],
             "Past continuous and interruptions": ["I was reading when he called. — كنت أقرأ عندما اتصل.", "She was cooking when it rained. — كانت تطبخ عندما أمطرت.", "While we ___ dinner, the phone rang.", ["had","were having"], "were having"],
             "Future forms and plans": ["I am going to study. — أنوي الدراسة.", "I am meeting my team tomorrow. — سألتقي فريقي غدًا.", "Look at those clouds! It ___ rain.", ["will","is going to"], "is going to"],
-            "Modals: obligation and advice": ["You must wear a seat belt. — يجب أن ترتدي حزام الأمان.", "You should get some rest. — ينبغي أن ترتاح.", "It is optional. You ___ wear a uniform.", ["mustn't","don't have to"], "don't have to"] };
+            "Modals: obligation and advice": ["You must wear a seat belt. — يجب أن ترتدي حزام الأمان.", "You should get some rest. — ينبغي أن ترتاح.", "It is optional. You ___ wear a uniform.", ["mustn't","don't have to"], "don't have to"],
+            "Articles and countability": ["I need some information. — أحتاج إلى بعض المعلومات.", "She gave me a piece of advice. — أعطتني نصيحة.", "Choose: ___ useful information.", ["a","some"], "some"],
+            "Linking ideas clearly": ["It was raining. However, we continued. — كانت تمطر، ومع ذلك واصلنا.", "Although it was late, he studied. — رغم تأخر الوقت، درس.", "___ she was tired, she finished the task.", ["Although","Therefore"], "Although"] };
       const exampleSet = grammarExamples[lesson.title] || null;
       const practice = exampleSet || [lesson.grammar, "اقرأ القاعدة وحاول تطبيقها في مثال من عندك.", lesson.check || "اكتب مثالًا صحيحًا باستخدام القاعدة.", [], ""];
       const grammarOptions = practice[3];
