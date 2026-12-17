@@ -241,6 +241,25 @@ async function renderLearningPlan(studentId, uid, parentUid) {
     if(back) back.addEventListener("click",()=>{stationIndex=Math.max(0,stationIndex-1);renderStation(lesson);});
     const nextStation=document.getElementById("station-next");
     if(nextStation) nextStation.addEventListener("click",()=>{stationIndex=Math.min(stations.length-1,stationIndex+1);renderStation(lesson);});
+    if (station.kind === "quiz") {
+      const historyLessonId = "day-" + String(currentIndex + 1).padStart(2, "0");
+      getDocs(collection(db,"parents",parentUid,"students",studentId,"learningAssessments",historyLessonId,"attempts"))
+        .then(snapshot => {
+          const attempts = snapshot.docs.map(item=>item.data()).sort((a,b)=>
+            (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0)
+          ).slice(0,3);
+          if (!attempts.length) return;
+          const panel=document.createElement("details");
+          panel.className="station-attempt-history";
+          panel.innerHTML="<summary>راجع محاولاتك السابقة ("+snapshot.size+")</summary>"+
+            attempts.map((attempt,index)=>"<div class='station-attempt'><strong>المحاولة "+(attempts.length-index)+" — "+attempt.percentage+"%</strong>"+
+              (attempt.questions||[]).map((question,i)=>"<p>"+escapeHtml(question)+"</p><small>إجابتك: "+escapeHtml(attempt.answers?.[i]||"—")+" · الإجابة الصحيحة: "+escapeHtml(attempt.correctAnswers?.[i]||"—")+"</small>").join("")+
+              "</div>").join("");
+          stationHost.appendChild(panel);
+        })
+        .catch(error=>console.warn("Previous learning attempts unavailable:",error));
+    }
+
     const submit=document.getElementById("station-submit-quiz");
     if(submit) submit.addEventListener("click",async()=>{
       const result=document.getElementById("station-quiz-result");
