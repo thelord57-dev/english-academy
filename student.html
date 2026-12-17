@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="student.css?v=academy-rewards-1">
+  <link rel="stylesheet" href="student.css?v=academy-stations-1">
 
   <style>
     #student-login-card[hidden],
@@ -202,19 +202,15 @@
           <div class="learning-lesson-meta"><span id="learning-week-label"></span><span id="learning-day-label"></span></div>
           <h3 id="learning-lesson-title"></h3>
           <p class="learning-goal" id="learning-lesson-goal"></p>
-          <div class="learning-block"><h4>1. المفردات — 5 دقائق</h4><p id="learning-vocabulary"></p></div>
-          <div class="learning-block"><h4>2. القاعدة — 7 دقائق</h4><p id="learning-grammar"></p></div>
-          <div class="learning-block"><h4>3. القراءة — 6 دقائق</h4><p class="learning-english" id="learning-reading" dir="ltr"></p></div>
-          <div class="learning-block"><div class="learning-block-heading"><h4>4. الاستماع — 5 دقائق</h4><button type="button" class="learning-listen" id="learning-listen-button">استمع للنص</button></div><p class="learning-english" id="learning-listening" dir="ltr"></p></div>
-          <div class="learning-block"><h4>5. التحدث — 4 دقائق</h4><p id="learning-speaking"></p></div>
-          <div class="learning-block"><h4>6. التطبيق والتقويم — 3 دقائق</h4><p id="learning-task"></p><p class="learning-check"><strong>تحقق من فهمك:</strong> <span id="learning-check"></span></p></div>
+          <div id="learning-station-host" class="learning-station-host"></div>
+          <p id="learning-station-status" class="station-status" aria-live="polite"></p>
         </article>
         <div class="learning-actions">
           <button type="button" class="learning-secondary" id="learning-previous">اليوم السابق</button>
           <button type="button" class="learning-complete" id="learning-complete">تسجيل إنجاز اليوم</button>
           <button type="button" class="learning-secondary" id="learning-next">اليوم التالي</button>
         </div>
-        <p class="learning-progress-note">تُحتسب النقاط والأوسمة من أيام الإنجاز المحفوظة في حسابك، وتظهر عند تسجيل الدخول من جديد.</p>
+        <p class="learning-progress-note">لا يُسجّل إنجاز اليوم قبل إكمال المحطات واجتياز اختبار الإتقان بنسبة 80% على الأقل.</p>
       </section>
 
       <a
@@ -233,7 +229,7 @@
 
   </main>
 
-  <script type="module" src="student.js?v=academy-rewards-1"></script>
+  <script type="module" src="student.js?v=academy-stations-1"></script>
 
 </body>
 </html>
