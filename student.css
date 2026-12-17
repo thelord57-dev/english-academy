@@ -46,3 +46,33 @@
 .learning-badge strong{font-size:10px;line-height:1.4}
 .learning-badge small{font-size:9px;line-height:1.4;opacity:.8}
 @media(max-width:560px){.learning-badges{grid-template-columns:repeat(3,minmax(0,1fr))}.learning-rewards{padding:14px}}
+
+
+/* Learning stations */
+.learning-station-host{margin-top:18px;padding:17px;border:1px solid #dce8ed;border-radius:15px;background:#f8fbfc}
+.station-progress{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#527184;font-size:11px}
+.station-progress strong{color:#102a43;font-size:14px}
+.station-progress small{margin-right:auto}
+.station-track{display:flex;gap:7px;margin:15px 0;direction:rtl}
+.station-track span{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#e4ebef;color:#496273;font:700 11px Inter,sans-serif}
+.station-track span.active{background:#176b5c;color:#fff}
+.station-track span.done{background:#cce8df;color:#176b5c}
+.station-title{margin:12px 0;color:#176b5c;font-size:17px}
+.station-word-card,.station-content{padding:16px;border-radius:12px;background:#fff;border:1px solid #e6edf0}
+.station-word-card{text-align:center}
+.station-word-card span,.station-content>span{display:block;color:#738895;font-size:11px}
+.station-word-card strong{display:block;margin:12px 0 6px;font:800 27px Inter,sans-serif;color:#102a43}
+.station-word-card p{font-size:17px!important;color:#176b5c!important}
+.station-content p{font-size:14px;line-height:2;color:#344e5e}
+.station-reading{font-size:18px!important;padding:15px;background:#fff;border-radius:10px}
+.station-tip{padding:10px;background:#eef6f5;border-radius:9px;color:#426b68!important;font-size:12px!important}
+.station-done{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px}
+.station-content textarea{width:100%;margin-top:12px;padding:12px;border:1px solid #d9e4e9;border-radius:10px;font:inherit;line-height:1.8}
+.station-navigation{display:flex;justify-content:space-between;gap:10px;margin-top:15px}
+.station-quiz>p{font-size:12px;color:#607888;line-height:1.8}
+.station-question{margin:12px 0;padding:12px;border:1px solid #e0e9ed;border-radius:10px;background:#fff}
+.station-question legend{padding:0 5px;color:#173d52;font-size:13px;font-weight:700}
+.station-question label{display:block;padding:7px 3px;color:#405969;font-size:13px}
+.station-quiz #station-quiz-result{font-weight:700;color:#176b5c;line-height:1.9}
+.station-status{margin:12px 0 0;color:#527184;font-size:12px;line-height:1.8}
+@media(max-width:560px){.learning-station-host{padding:12px}.station-track{gap:4px}.station-track span{width:24px;height:24px;font-size:10px}}
