@@ -83,7 +83,6 @@ async function renderLearningPlan(studentId, uid, parentUid) {
       item.data().status === "completed"
     ).length;
 
-    assessmentSummaries = {};
     try {
       const savedAssessments = await getDocs(collection(
         db, "parents", parentUid, "students", studentId, "learningAssessments"
