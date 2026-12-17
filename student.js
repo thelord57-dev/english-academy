@@ -1,5 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { learningPlans } from "./curriculum.js?v=daily-plan-1";
+import { learningPlans } from "./curriculum.js?v=foundation-v2-day1";
 
 // Isolate all new learning records from the archived curriculum.
 const PLAN_VERSION = "foundation-v2";
@@ -267,7 +267,26 @@ async function renderLearningPlan(studentId, uid, parentUid) {
     } else if (station.kind === "writing") {
       body = `<div class="station-content"><p>${escapeHtml(lesson.task)}</p><textarea id="station-writing-answer" rows="4" placeholder="اكتب إجابتك هنا..."></textarea><p class="station-tip">احتفظ بإجابتك؛ ستراجعها وتطورها في المحاولات القادمة.</p></div>`;
     } else {
-      const questions = words.slice(0,4).map((item,index) => ({
+      const dayOneQuestions = plan.level === "A1" ? [
+        {prompt:"What does “favourite” mean?",options:["مفضّل","مدينة","عمر"],answer:"مفضّل"},
+        {prompt:"Choose the correct sentence.",options:["I am a student.","I is a student.","I are a student."],answer:"I am a student."},
+        {prompt:"Complete: She ___ twelve years old.",options:["am","is","are"],answer:"is"},
+        {prompt:"Choose the correct sentence.",options:["I live in Dammam.","I lives in Dammam.","I living in Dammam."],answer:"I live in Dammam."},
+        {prompt:"In the reading, what is Adam’s favourite subject?",options:["Science","English","Math"],answer:"Science"},
+        {prompt:"What does Adam enjoy playing?",options:["Football","Tennis","Basketball"],answer:"Football"},
+        {prompt:"Complete: They ___ students.",options:["is","am","are"],answer:"are"},
+        {prompt:"Why does Adam practise English every day?",options:["To speak with confidence","To become a football player","To travel tomorrow"],answer:"To speak with confidence"}
+      ] : [
+        {prompt:"Which phrase means “مؤخرًا”?",options:["recently","already","yet"],answer:"recently"},
+        {prompt:"Choose the correct present perfect form.",options:["She has improved.","She have improved.","She has improve."],answer:"She has improved."},
+        {prompt:"Choose the sentence with a finished past time.",options:["I visited London in 2024.","I have visited London.","I have already visited London."],answer:"I visited London in 2024."},
+        {prompt:"Complete: I have studied English ___ 2022.",options:["since","yesterday","last"],answer:"since"},
+        {prompt:"In the reading, what did Noura join last month?",options:["An online speaking group","A writing competition","A science club"],answer:"An online speaking group"},
+        {prompt:"What has Noura done since joining the group?",options:["Practised twice a week","Moved to London","Stopped listening"],answer:"Practised twice a week"},
+        {prompt:"Which sentence is correct?",options:["I have not finished yet.","I did not finished yet.","I has not finish yet."],answer:"I have not finished yet."},
+        {prompt:"Which statement is supported by the listening passage?",options:["The speaker understood a whole story yesterday.","The speaker speaks to a native speaker every day.","The speaker started the routine last week."],answer:"The speaker understood a whole story yesterday."}
+      ];
+      const questions = currentIndex === 0 ? dayOneQuestions : words.slice(0,4).map((item,index) => ({
         prompt:`ما معنى كلمة ${item.word}؟`,
         options:words.slice(0,4).map(option=>option.meaning),
         answer:item.meaning
@@ -277,7 +296,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
         options:["أنهيت المراجعة","أحتاج إلى مراجعة أخرى"],
         answer:"أنهيت المراجعة"
       }];
-      body = `<div class="station-quiz"><p>أجب عن أسئلة المفردات. تحتاج إلى 80% على الأقل لاجتياز هذا التقويم.</p>${activeQuestions.map((q,i)=>`
+      body = `<div class="station-quiz"><p>أجب عن أسئلة المفردات والقواعد والفهم. تحتاج إلى 80% على الأقل لاجتياز هذا التقويم.</p>${activeQuestions.map((q,i)=>`
         <fieldset class="station-question"><legend>${i+1}. ${escapeHtml(q.prompt)}</legend>${q.options.map((option,j)=>`<label><input type="radio" name="station-q-${i}" value="${escapeHtml(option)}"> ${escapeHtml(option)}</label>`).join("")}</fieldset>`).join("")}<button type="button" id="station-submit-quiz" class="learning-complete">تصحيح الاختبار</button><p id="station-quiz-result" aria-live="polite"></p></div>`;
     }
     stationHost.classList.add("station-fullscreen");
