@@ -139,3 +139,16 @@
 .grammar-audio{text-align:center}
 .grammar-audio button{max-width:100%}
 @media(max-width:560px){.grammar-options{display:grid;grid-template-columns:1fr}.grammar-option{width:100%}}
+
+
+/* Calm, consistent visual language for learning media. */
+.vocab-picture-illustration{background:radial-gradient(circle at 50% 42%,#fff 0,#f5f8fb 64%,#eaf1f5 100%);border:1px solid #e2eaf0}
+.vocab-picture-illustration img{width:min(58%,190px);height:min(76%,190px);object-fit:contain;filter:drop-shadow(0 8px 12px rgba(16,42,67,.08))}
+.vocab-picture-illustration .vocab-picture-fallback{background:transparent;font-size:clamp(76px,14vw,112px)}
+.listening-instructions{max-width:680px;margin:8px auto 18px;padding:18px 20px;border:1px solid #dce8ef;border-radius:16px;background:linear-gradient(135deg,#f3f8fb,#f7faf8);text-align:center}
+.listening-instructions strong{display:block;color:#173d52;font-size:18px;margin-bottom:6px}
+.listening-instructions p{margin:0;color:#526d7c;line-height:1.8}
+.listening-transcript{max-width:720px;margin:20px auto 0;border:1px solid #dce8ef;border-radius:13px;background:#fff;text-align:right}
+.listening-transcript summary{padding:13px 16px;color:#176b5c;font-weight:700;cursor:pointer}
+.listening-transcript[open]{padding-bottom:14px}
+.listening-transcript p{margin:8px 16px 0;padding:14px;border-radius:10px;background:#f4f7fa;line-height:1.9}
