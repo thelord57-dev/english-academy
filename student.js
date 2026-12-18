@@ -285,53 +285,19 @@ async function renderLearningPlan(studentId, uid, parentUid) {
     let vocabExample = null;
     let activeQuestions = [];
     if (station.kind === "vocabulary") {
-      const item = words[vocabIndex] || words[0] || {word:lesson.words,meaning:""};
-      const examples = {
-        "name":["My name is Adam.","اسمي آدم."],
-        "age":["I am twelve years old.","عمري اثنتا عشرة سنة."],
-        "student":["I am a student.","أنا طالب."],
-        "from":["I am from Saudi Arabia.","أنا من المملكة العربية السعودية."],
-        "book":["This is my English book.","هذا كتابي للغة الإنجليزية."],
-        "pencil":["I write with a pencil.","أكتب بقلم رصاص."],
-        "bag":["My school bag is blue.","حقيبتي المدرسية زرقاء."],
-        "ruler":["I use a ruler to draw a line.","أستخدم المسطرة لرسم خط."],
-        "experience":["I have experience in learning English.","لدي خبرة في تعلم الإنجليزية."],
-        "recently":["I have recently finished my homework.","أنهيت واجبي مؤخرًا."],
-        "since":["I have studied English since 2022.","أدرس الإنجليزية منذ عام 2022."],
-        "yet":["I have not finished my project yet.","لم أنهِ مشروعي حتى الآن."]
-      };
-      const example = examples[item.word.toLowerCase()] || [`I can use the word ${item.word} in a sentence.`, `أستطيع استخدام كلمة ${item.word} في جملة.`];
-      const emojiByWord = {
-        father:"👨", dad:"👨", mother:"👩", mom:"👩", parent:"🧑‍🧑‍🧒", family:"👨‍👩‍👧‍👦",
-        brother:"👦", sister:"👧", baby:"👶", man:"👨", woman:"👩", child:"🧒",
-        car:"🚗", drive:"🚙", bus:"🚌", train:"🚆", plane:"✈️", bicycle:"🚲",
-        book:"📚", pencil:"✏️", pen:"🖊️", bag:"🎒", ruler:"📏", school:"🏫",
-        teacher:"👩‍🏫", student:"🧑‍🎓", classroom:"🏫", desk:"🪑", chair:"🪑",
-        house:"🏠", home:"🏡", room:"🚪", door:"🚪", window:"🪟", water:"💧",
-        food:"🍎", apple:"🍎", banana:"🍌", orange:"🍊", milk:"🥛", bread:"🍞",
-        cat:"🐈", dog:"🐕", bird:"🐦", fish:"🐟", tree:"🌳", flower:"🌸",
-        sun:"☀️", moon:"🌙", star:"⭐", football:"⚽", ball:"🏀", phone:"📱",
-        computer:"💻", clock:"🕒", watch:"⌚", happy:"😊", sad:"😢", big:"🐘",
-        small:"🐜", run:"🏃", read:"📖", write:"✍️", eat:"🍽️", sleep:"😴"
-      };
-      const vocabEmoji = emojiByWord[item.word.toLowerCase()] || "🔤";
-      vocabItem = item;
-      vocabExample = example;
-      const choices = [item.meaning, ...words.filter((w,i)=>i!==vocabIndex).slice(0,2).map(w=>w.meaning)];
-      const shuffledChoices = choices.sort((a,b)=>a.localeCompare(b));
-      body = `<div class="vocab-learning-card">
-        <div class="vocab-count">المفردة ${vocabIndex+1} من ${Math.max(words.length,1)}</div>
-        <div class="vocab-picture vocab-picture-illustration"><img src="${emojiImageUrl(vocabEmoji)}" alt="رسم توضيحي: ${escapeHtml(item.word)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="vocab-picture-fallback" role="img" aria-label="رمز توضيحي للكلمة" style="display:none">${vocabEmoji}</span></div>
-        <h2 class="vocab-word" dir="ltr">${escapeHtml(item.word)}</h2>
-        <p class="vocab-meaning">${escapeHtml(item.meaning)}</p>
-        <div class="vocab-audio-actions">
-          <button type="button" class="learning-listen" id="vocab-say-word">🔊 استمع إلى الكلمة</button>
-          <button type="button" class="learning-secondary" id="vocab-say-slow">🐢 نطق بطيء</button>
-        </div>
-        <div class="vocab-example"><span>استمع وافهم الجملة</span><p dir="ltr">${escapeHtml(example[0])}</p><small>${escapeHtml(example[1])}</small><div class="vocab-audio-actions"><button type="button" class="learning-listen" id="vocab-say-sentence-en">🔊 استمع إلى الجملة بالإنجليزية</button><button type="button" class="learning-secondary" id="vocab-say-sentence-ar">🔊 استمع إلى الجملة بالعربية</button></div></div>
-        <div class="vocab-recall"><strong>تأكد أنك تذكرت المعنى</strong><p>ما معنى هذه الكلمة؟</p><div class="vocab-choice-list">${shuffledChoices.map((choice,i)=>`<button type="button" class="vocab-choice" data-choice="${escapeHtml(choice)}">${escapeHtml(choice)}</button>`).join("")}</div><p id="vocab-feedback" aria-live="polite"></p></div>
-        <button type="button" id="station-word-next" class="learning-complete" disabled>${vocabIndex >= words.length-1 ? "أنهيت المفردات ✓" : "الكلمة التالية ←"}</button>
-      </div>`;
+      const item=words[vocabIndex]||words[0]||{word:lesson.words,meaning:""};
+      const examples={"name":["My name is Adam.","اسمي آدم."],"age":["I am twelve years old.","عمري اثنتا عشرة سنة."],"student":["I am a student.","أنا طالب."],"from":["I am from Saudi Arabia.","أنا من المملكة العربية السعودية."],"book":["This is my English book.","هذا كتابي للغة الإنجليزية."],"pencil":["I write with a pencil.","أكتب بقلم رصاص."],"bag":["My school bag is blue.","حقيبتي المدرسية زرقاء."],"ruler":["I use a ruler to draw a line.","أستخدم المسطرة لرسم خط."],"experience":["I have experience in learning English.","لدي خبرة في تعلم الإنجليزية."],"recently":["I have recently finished my homework.","أنهيت واجبي مؤخرًا."],"since":["I have studied English since 2022.","أدرس الإنجليزية منذ عام 2022."],"yet":["I have not finished my project yet.","لم أنهِ مشروعي حتى الآن."]};
+      const example=examples[item.word.toLowerCase()]||[`I can use the word ${item.word} in a sentence.`,`أستطيع استخدام كلمة ${item.word} في جملة.`];
+      const emojiByWord={father:"👨",dad:"👨",mother:"👩",mom:"👩",parent:"🧑‍🧑‍🧒",family:"👨‍👩‍👧‍👦",brother:"👦",sister:"👧",baby:"👶",man:"👨",woman:"👩",child:"🧒",car:"🚗",drive:"🚙",bus:"🚌",train:"🚆",plane:"✈️",bicycle:"🚲",book:"📚",pencil:"✏️",pen:"🖊️",bag:"🎒",ruler:"📏",school:"🏫",teacher:"👩‍🏫",student:"🧑‍🎓",classroom:"🏫",desk:"🪑",chair:"🪑",house:"🏠",home:"🏡",room:"🚪",door:"🚪",window:"🪟",water:"💧",food:"🍎",apple:"🍎",banana:"🍌",orange:"🍊",milk:"🥛",bread:"🍞",cat:"🐈",dog:"🐕",bird:"🐦",fish:"🐟",tree:"🌳",flower:"🌸",sun:"☀️",moon:"🌙",star:"⭐",football:"⚽",ball:"🏀",phone:"📱",computer:"💻",clock:"🕒",watch:"⌚",happy:"😊",sad:"😢",big:"🐘",small:"🐜",run:"🏃",read:"📖",write:"✍️",eat:"🍽️",sleep:"😴"};
+      vocabItem=item;vocabExample=example;
+      const choices=[item.meaning,...words.filter((w,k)=>k!==vocabIndex).slice(0,2).map(w=>w.meaning)].sort((x,y)=>x.localeCompare(y));
+      const emoji=emojiByWord[item.word.toLowerCase()]||"🔤";
+      const content=vocabStage===0
+        ?`<div class="vocab-slide"><span class="vocab-count">المفردة ${vocabIndex+1} من ${Math.max(words.length,1)} · الشريحة 1 من 3</span><div class="vocab-picture vocab-picture-illustration"><img src="${emojiImageUrl(emoji)}" alt="رسم توضيحي للكلمة" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="vocab-picture-fallback" style="display:none">${emoji}</span></div><h2 class="vocab-word" dir="ltr">${escapeHtml(item.word)}</h2><div class="vocab-audio-actions"><button type="button" class="learning-listen" id="vocab-say-word">🔊 استمع إلى الكلمة</button><button type="button" class="learning-secondary" id="vocab-say-slow">🐢 نطق بطيء</button></div><p class="station-tip">استمع إلى الكلمة وكررها بصوتك.</p></div>`
+        :vocabStage===1
+        ?`<div class="vocab-slide"><span class="vocab-count">المفردة ${vocabIndex+1} من ${Math.max(words.length,1)} · الشريحة 2 من 3</span><h3>استمع وافهم الكلمة في سياق</h3><p class="learning-english vocab-context-sentence" dir="ltr">${escapeHtml(example[0])}</p><p class="vocab-meaning">${escapeHtml(example[1])}</p><div class="vocab-audio-actions"><button type="button" class="learning-listen" id="vocab-say-sentence-en">🔊 استمع إلى الجملة بالإنجليزية</button><button type="button" class="learning-secondary" id="vocab-say-sentence-ar">🔊 استمع إلى المعنى</button></div></div>`
+        :`<div class="vocab-slide"><span class="vocab-count">المفردة ${vocabIndex+1} من ${Math.max(words.length,1)} · الشريحة 3 من 3</span><h3>تأكد من فهمك</h3><p>ما معنى <b dir="ltr">${escapeHtml(item.word)}</b>؟</p><div class="vocab-choice-list">${choices.map(choice=>`<button type="button" class="vocab-choice" data-choice="${escapeHtml(choice)}">${escapeHtml(choice)}</button>`).join("")}</div><p id="vocab-feedback" aria-live="polite"></p></div>`;
+      body=`<div class="vocab-learning-card"><div class="vocab-slide-progress"><i style="width:${((vocabStage+1)/3)*100}%"></i></div>${content}<div class="vocab-slide-controls"><button type="button" id="vocab-slide-prev" class="learning-secondary" ${vocabStage===0?"disabled":""}>السابق</button><button type="button" id="station-word-next" class="learning-complete" ${vocabStage===2?"disabled":""}>التالي ←</button></div></div>`;
     } else if (station.kind === "grammar") {
       const sets={
         "Introducing yourself":{title:"Verb to be: am, is, are",slides:[
