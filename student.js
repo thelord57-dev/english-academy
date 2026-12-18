@@ -18,7 +18,8 @@ import {
   collection,
   getDocs,
   setDoc,
-  serverTimestamp
+  serverTimestamp,
+  arrayUnion
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 
@@ -124,6 +125,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
   let stationIndex = 0;
   let stationMenuOpen = true;
   let vocabIndex = 0;
+  let vocabPassedIndices = new Set();
   let readingIndex = 0;
   let listeningReady = false;
   let grammarDrillIndex = 0;
@@ -181,7 +183,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
     ];
   }
 
-  async function recordLearningActivity(lesson, stationKind) {
+  async function updateLearningActivity(lesson, stationKind, completedStation = false) {
     const lessonId = "day-" + String(currentIndex + 1).padStart(2, "0");
     const activityRef = doc(activityCollection, lessonId);
     try {
@@ -189,13 +191,24 @@ async function renderLearningPlan(studentId, uid, parentUid) {
       const payload = {
         studentId, lessonId, lessonTitle: lesson.title, planLevel: plan.level,
         lastActiveAt: serverTimestamp(),
-        stationVisits: (await import("https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js")).arrayUnion(stationKind)
+        stationVisits: arrayUnion(stationKind)
       };
-      if (!existing.exists()) payload.firstAccessAt = serverTimestamp();
+      if (!existing.exists()) {
+        payload.firstAccessAt = serverTimestamp();
+        payload.stationCompleted = completedStation ? [stationKind] : [];
+      } else if (completedStation) {
+        payload.stationCompleted = arrayUnion(stationKind);
+      }
       await setDoc(activityRef, payload, {merge:true});
     } catch (error) {
-      console.warn("Daily activity could not be recorded:", error);
+      console.warn("Daily learning activity could not be recorded:", error);
     }
+  }
+  function recordLearningActivity(lesson, stationKind) {
+    updateLearningActivity(lesson, stationKind, false);
+  }
+  function markStationCompleted(lesson, stationKind) {
+    updateLearningActivity(lesson, stationKind, true);
   }
 
   function buildDailyQuestions(lesson) {
@@ -391,6 +404,11 @@ async function renderLearningPlan(studentId, uid, parentUid) {
       ? ["I am a student.","I live in Dammam.","I enjoy playing football."]
       : ["I have recently started listening to English podcasts.","I have practised twice a week since joining the group.","I am still working towards my goal."];
     stationHost.querySelectorAll("[data-speak-line]").forEach(button=>button.addEventListener("click",()=>say(repeatLines[Number(button.dataset.speakLine)]||"",0.78,"en-US")));
+    const speakingChecks=stationHost.querySelectorAll(".pronunciation-line input[type=checkbox]");
+    speakingChecks.forEach(()=>{});
+    if(speakingChecks.length) speakingChecks.forEach(check=>check.addEventListener("change",()=>{
+      if([...speakingChecks].every(item=>item.checked)) markStationCompleted(lesson,"speaking");
+    }));
     const grammarSay=document.getElementById("grammar-say-example");
     if(grammarSay) grammarSay.addEventListener("click",()=>say((typeof grammarExampleToRead!=="undefined"?grammarExampleToRead:""),0.82,"en-US"));
     stationHost.querySelectorAll(".grammar-option").forEach(option=>option.addEventListener("click",()=>{
@@ -403,6 +421,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
         grammarAnswered=true;
         const next=document.getElementById("grammar-drill-next");
         if(next) next.hidden=false;
+        if(grammarDrillIndex === (grammarDrillCount||0)-1) markStationCompleted(lesson,"grammar");
         const stationNext=document.getElementById("station-next");
         if(stationNext && !document.getElementById("grammar-drill-next")) stationNext.disabled=false;
       }else{
@@ -431,7 +450,9 @@ async function renderLearningPlan(studentId, uid, parentUid) {
       feedback.textContent=correct?"ممتاز! تذكرت المعنى بشكل صحيح 🌟":"لا بأس، الإجابة الصحيحة هي: "+vocabItem.meaning+" — استمع للكلمة مرة أخرى.";
       feedback.className=correct?"vocab-correct":"vocab-try-again";
       const next=document.getElementById("station-word-next");
+      if(correct) vocabPassedIndices.add(vocabIndex);
       if(next) next.disabled=false;
+      if(correct && vocabPassedIndices.size>=words.length) markStationCompleted(lesson,"vocabulary");
     }));
     const wordNext=document.getElementById("station-word-next");
     if(wordNext) wordNext.addEventListener("click",()=>{
@@ -458,8 +479,10 @@ async function renderLearningPlan(studentId, uid, parentUid) {
         const answers=questions.map((q,i)=>stationHost.querySelector('input[name="'+kind+'-q-'+i+'"]:checked')?.value||"");
         const correct=questions.filter((q,i)=>answers[i]===q.answer).length;
         const feedback=document.getElementById(kind+"-feedback");
-        feedback.textContent="نتيجتك: "+correct+" من "+questions.length+". "+(correct===questions.length?"ممتاز! فهمت النص جيدًا.":"راجع النص واستمع أو اقرأ مرة أخرى ثم حاول.");
-        feedback.className=correct===questions.length?"grammar-correct":"grammar-try-again";
+        const percentage=Math.round(correct/questions.length*100);
+        feedback.textContent="نتيجتك: "+correct+" من "+questions.length+" ("+percentage+"%). "+(percentage>=80?"ممتاز! حققت هدف المحطة.":"راجع النص أو استمع مرة أخرى ثم حاول.");
+        feedback.className=percentage>=80?"grammar-correct":"grammar-try-again";
+        if(percentage>=80) markStationCompleted(lesson,kind);
       });
     }
     bindComprehension("reading",typeof readingQuestionsActive!=="undefined"?readingQuestionsActive:[]);
@@ -514,6 +537,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
         writingFeedback.className="grammar-correct";
         const next=document.getElementById("writing-next-task");if(next)next.hidden=false;
         if(writingSave)writingSave.disabled=false;
+        if(writingTaskIndex===2) markStationCompleted(lesson,"writing");
       }else{
         writingFeedback.textContent=orderedWritingWords.length?"واصل ترتيب الكلمات.":"";
         writingFeedback.className="grammar-try-again";
@@ -598,6 +622,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
         await setDoc(doc(assessmentCollection,lessonId),summary);
         assessmentSummaries[lessonId] = summary;
         assessmentPassed=true;
+        markStationCompleted(lesson,"quiz");
         completeButton.disabled=currentIndex!==completed||completed>=28;
         result.textContent+= " أحسنت! اجتزت الاختبار وحُفظت محاولتك.";
         stationStatus.textContent="اجتزت اختبار الإتقان بنسبة "+percent+"%. يمكنك الآن تسجيل إنجاز اليوم.";
@@ -615,7 +640,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
     dayLabel.textContent = "اليوم " + (currentIndex + 1) + " من 28";
     lessonTitle.textContent = lesson.title;
     lessonGoal.textContent = week.focus;
-    stationIndex = 0; stationMenuOpen = true; vocabIndex = 0; readingIndex = 0; listeningReady = false; grammarDrillIndex = 0; grammarAnswered = false; writingTaskIndex = 0;
+    stationIndex = 0; stationMenuOpen = true; vocabIndex = 0; vocabPassedIndices = new Set(); readingIndex = 0; listeningReady = false; grammarDrillIndex = 0; grammarAnswered = false; writingTaskIndex = 0;
     const selectedLessonId = "day-" + String(currentIndex + 1).padStart(2, "0");
     assessmentPassed = currentIndex < completed || assessmentSummaries[selectedLessonId]?.passed === true;
     stationStatus.textContent = assessmentPassed ? "هذا اليوم مسجل ضمن إنجازاتك السابقة." : "أكمل المحطات ثم اجتز الاختبار بنسبة 80% على الأقل.";
