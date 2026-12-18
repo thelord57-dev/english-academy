@@ -170,3 +170,23 @@
 .parent-work-item p{margin:8px 13px;line-height:1.8;overflow-wrap:anywhere}
 .parent-work-response{padding:12px;border-radius:9px;background:#f5f8fa;white-space:pre-wrap}
 .parent-work-empty{margin:12px 0;color:#728591;font-size:13px}
+
+
+/* Flexible, independent learning station menu */
+.station-menu-intro{width:min(100%,820px);margin:10px auto;text-align:center}
+.station-menu-intro h3{margin:4px 0;color:#173d52;font-size:clamp(22px,4vw,30px)}
+.station-menu-intro p{color:#627987;font-size:13px;line-height:1.8}
+.station-menu-grid{width:min(100%,900px);margin:10px auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.station-menu-card{min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:18px 10px;border:1px solid #dce8ed;border-radius:17px;background:#fff;color:#173d52;cursor:pointer;box-shadow:0 8px 24px rgba(16,42,67,.05);transition:transform .18s,border-color .18s}
+.station-menu-card:hover{transform:translateY(-2px);border-color:#70aaa0}
+.station-menu-icon{font-size:34px}
+.station-menu-card strong{font:800 15px Inter,sans-serif}
+.station-menu-card>span:not(.station-menu-icon){font-size:12px}
+.station-menu-card small{color:#738895;font-size:11px}
+.station-menu-footnote{width:min(100%,820px);margin:8px auto;color:#607887;font-size:11px;text-align:center;line-height:1.8}
+.station-track-selectable{gap:8px;flex-wrap:wrap}
+.station-track-selectable button{display:grid;place-items:center;width:38px;height:38px;border:1px solid #dce8ed;border-radius:12px;background:#fff;font-size:18px;cursor:pointer}
+.station-track-selectable button.active{background:#176b5c;border-color:#176b5c;color:#fff}
+.grammar-error-reminder{margin:12px 0;padding:13px 15px;border:1px solid #e6a5a5;border-right:4px solid #c83d3d;border-radius:12px;background:#fff1f1;color:#9c2929;text-align:right;line-height:1.9}
+.grammar-error-reminder strong{display:block;margin-bottom:5px}
+@media(max-width:650px){.station-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.station-menu-card{min-height:130px;padding:13px 7px}.station-menu-icon{font-size:29px}}
