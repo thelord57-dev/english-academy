@@ -173,7 +173,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
   }
 
   function buildStations(lesson) {
-    return [
+    const standardCatalog = [
       {name:"Vocabulary",label:"المفردات",icon:"📚",time:"7 دقائق",kind:"vocabulary"},
       {name:"Grammar",label:"القواعد",icon:"🧩",time:"10 دقائق",kind:"grammar"},
       {name:"Reading",label:"القراءة والفهم",icon:"📖",time:"7 دقائق",kind:"reading"},
@@ -182,6 +182,9 @@ async function renderLearningPlan(studentId, uid, parentUid) {
       {name:"Writing",label:"الكتابة والتطبيق",icon:"✍️",time:"5 دقائق",kind:"writing"},
       {name:"Review Quiz",label:"اختبار المراجعة",icon:"🏆",time:"4 دقائق",kind:"quiz"}
     ];
+    const catalog = Array.isArray(plan.stationCatalog) ? plan.stationCatalog : standardCatalog;
+    const additions = Array.isArray(lesson.additionalStations) ? lesson.additionalStations : [];
+    return [...catalog.filter(item=>item.enabled!==false),...additions];
   }
 
   async function updateLearningActivity(lesson, stationKind, completedStation = false) {
@@ -377,10 +380,13 @@ async function renderLearningPlan(studentId, uid, parentUid) {
         body = `<div class="station-content production-station"><p>${escapeHtml(lesson.task)}</p><label for="station-writing-answer">مساحة الكتابة</label><textarea id="station-writing-answer" rows="6" maxlength="5000" placeholder="اكتب إجابتك هنا..."></textarea><button type="button" id="station-save-writing" class="learning-complete">حفظ كتابتي لولي الأمر</button><p id="station-writing-feedback" aria-live="polite"></p><p class="station-tip">ستظهر آخر نسخة محفوظة في لوحة ولي الأمر.</p></div>`;
         var writingTaskAnswer = null;
       }
-    } else {
+    } else if (station.kind === "quiz") {
       activeQuestions = Array.isArray(lesson.reviewQuestions) ? lesson.reviewQuestions : [];
       body = activeQuestions.length ? `<div class="station-quiz"><p>اختبار مراجعة مبني على محتوى هذا الدرس ومفاتيح إجابة معتمدة. تحتاج إلى 80% على الأقل لاجتيازه.</p>${activeQuestions.map((q,i)=>`
         <fieldset class="station-question"><legend>${i+1}. ${escapeHtml(q.prompt)}</legend>${q.options.map(option=>`<label><input type="radio" name="station-q-${i}" value="${escapeHtml(option)}"> ${escapeHtml(option)}</label>`).join("")}</fieldset>`).join("")}<button type="button" id="station-submit-quiz" class="learning-complete">تصحيح الاختبار</button><p id="station-quiz-result" aria-live="polite"></p></div>` : `<div class="station-content"><h3>اختبار المراجعة قيد الإعداد</h3><p>لم تُعتمد أسئلة هذا اليوم ومفاتيحها بعد. لن نضع اختبارًا تخمينيًا أو نسجل إتقانًا دون تحقق علمي.</p></div>`;
+    } else {
+      const customContent = lesson.stationContent?.[station.kind] || {};
+      body = `<div class="station-content"><h3>${escapeHtml(station.label || station.name)}</h3><p>${escapeHtml(customContent.description || station.description || "هذه محطة إضافية قابلة للتخصيص. سيُضاف محتواها وأنشطتها بعد اعتماد أهدافها التعليمية.")}</p></div>`;
     }
     stationHost.classList.add("station-fullscreen");
     stationHost.innerHTML = `
