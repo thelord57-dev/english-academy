@@ -78,6 +78,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
   const planVersionRef = doc(db, "parents", parentUid, "students", studentId, "learningPlanVersions", PLAN_VERSION);
   const progressCollection = collection(planVersionRef, "progress");
   const assessmentCollection = collection(planVersionRef, "assessments");
+  const activityCollection = collection(planVersionRef, "activity");
   let completed = 0;
   try {
     const savedProgress = await getDocs(progressCollection);
@@ -121,8 +122,12 @@ async function renderLearningPlan(studentId, uid, parentUid) {
   const stationHost = document.getElementById("learning-station-host");
   const stationStatus = document.getElementById("learning-station-status");
   let stationIndex = 0;
+  let stationMenuOpen = true;
   let vocabIndex = 0;
   let readingIndex = 0;
+  let listeningReady = false;
+  let grammarDrillIndex = 0;
+  let grammarAnswered = false;
   let assessmentPassed = false;
   let assessmentSummaries = {};
 
@@ -164,16 +169,32 @@ async function renderLearningPlan(studentId, uid, parentUid) {
   }
 
   function buildStations(lesson) {
-    const sentences = String(lesson.reading || "").match(/[^.!?]+[.!?]?/g) || [lesson.reading || ""];
     return [
-      {name:"المفردات",time:"5 دقائق",kind:"vocabulary"},
-      {name:"اكتشف القاعدة",time:"7 دقائق",kind:"grammar"},
-      {name:"اقرأ وافهم",time:"6 دقائق",kind:"reading"},
-      {name:"استمع",time:"4 دقائق",kind:"listening"},
-      {name:"تحدث",time:"3 دقائق",kind:"speaking"},
-      {name:"اكتب وطبّق",time:"3 دقائق",kind:"writing"},
-      {name:"اختبر إتقانك",time:"دقيقتان",kind:"quiz"}
+      {name:"Vocabulary",label:"المفردات",icon:"📚",time:"7 دقائق",kind:"vocabulary"},
+      {name:"Grammar",label:"القواعد",icon:"🧩",time:"10 دقائق",kind:"grammar"},
+      {name:"Reading",label:"القراءة والفهم",icon:"📖",time:"7 دقائق",kind:"reading"},
+      {name:"Listening",label:"الاستماع والفهم",icon:"🎧",time:"7 دقائق",kind:"listening"},
+      {name:"Speaking",label:"النطق والتحدث",icon:"🗣️",time:"5 دقائق",kind:"speaking"},
+      {name:"Writing",label:"الكتابة والتطبيق",icon:"✍️",time:"5 دقائق",kind:"writing"},
+      {name:"Review Quiz",label:"اختبار المراجعة",icon:"🏆",time:"4 دقائق",kind:"quiz"}
     ];
+  }
+
+  async function recordLearningActivity(lesson, stationKind) {
+    const lessonId = "day-" + String(currentIndex + 1).padStart(2, "0");
+    const activityRef = doc(activityCollection, lessonId);
+    try {
+      const existing = await getDoc(activityRef);
+      const payload = {
+        studentId, lessonId, lessonTitle: lesson.title, planLevel: plan.level,
+        lastActiveAt: serverTimestamp(),
+        stationVisits: (await import("https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js")).arrayUnion(stationKind)
+      };
+      if (!existing.exists()) payload.firstAccessAt = serverTimestamp();
+      await setDoc(activityRef, payload, {merge:true});
+    } catch (error) {
+      console.warn("Daily activity could not be recorded:", error);
+    }
   }
 
   function buildDailyQuestions(lesson, words) {
@@ -232,7 +253,26 @@ async function renderLearningPlan(studentId, uid, parentUid) {
   function renderStation(lesson) {
     if (!stationHost) return;
     const stations = buildStations(lesson);
+    if (stationMenuOpen) {
+      stationHost.classList.add("station-fullscreen");
+      stationHost.innerHTML = `
+        <div class="station-fullscreen-top"><span>EA ENGLISH ACADEMY · TODAY'S JOURNEY</span><button type="button" id="station-exit" class="learning-secondary">إغلاق ✕</button></div>
+        <div class="station-menu-intro"><span class="grammar-kicker">YOUR DAILY LEARNING JOURNEY</span><h3>اختر محطتك التعليمية</h3><p>تنقّل بحرية بين المحطات، ويمكنك العودة إلى أي محطة في أي وقت.</p></div>
+        <div class="station-menu-grid">${stations.map((item,i)=>`
+          <button type="button" class="station-menu-card" data-station-index="${i}">
+            <span class="station-menu-icon">${item.icon}</span><strong dir="ltr">${item.name}</strong><span>${item.label}</span><small>${item.time}</small>
+          </button>`).join("")}</div>
+        <p class="station-menu-footnote">إكمال المحطة لا يعني إتقانها؛ يظهر الإتقان بعد التدريب والتقييم المعتمد.</p>`;
+      stationHost.querySelectorAll("[data-station-index]").forEach(button=>button.addEventListener("click",()=>{
+        stationIndex=Number(button.dataset.stationIndex);
+        stationMenuOpen=false;
+        renderStation(lesson);
+      }));
+      document.getElementById("station-exit")?.addEventListener("click",()=>stationHost.classList.remove("station-fullscreen"));
+      return;
+    }
     const station = stations[stationIndex];
+    recordLearningActivity(lesson, station.kind);
     const words = parseWords(lesson);
     if (!words.length) {
       for (const earlierLesson of lessons.slice(0, currentIndex)) words.push(...parseWords(earlierLesson));
@@ -368,14 +408,14 @@ async function renderLearningPlan(studentId, uid, parentUid) {
     }
     stationHost.classList.add("station-fullscreen");
     stationHost.innerHTML = `
-      <div class="station-fullscreen-top"><span>EA ENGLISH ACADEMY</span><button type="button" id="station-exit" class="learning-secondary">العودة إلى الخطة ✕</button></div>
+      <div class="station-fullscreen-top"><span>EA ENGLISH ACADEMY · ${station.label}</span><button type="button" id="station-exit" class="learning-secondary">كل المحطات ☷</button></div>
       <div class="station-progress"><span>المحطة ${stationIndex+1} من ${stations.length}</span><strong>${station.name}</strong><small>${station.time}</small></div>
-      <div class="station-track">${stations.map((item,i)=>`<span class="${i<stationIndex?'done':i===stationIndex?'active':''}">${i+1}</span>`).join("")}</div>
-      <h4 class="station-title">${station.name}</h4>
+      <div class="station-track station-track-selectable">${stations.map((item,i)=>`<button type="button" data-jump-station="${i}" class="${i===stationIndex?'active':''}" aria-label="انتقل إلى ${item.name}">${item.icon}</button>`).join("")}</div>
+      <h4 class="station-title">${station.label}</h4>
       ${body}
       <div class="station-navigation">
-        <button type="button" id="station-back" class="learning-secondary" ${stationIndex===0?"disabled":""}>المحطة السابقة</button>
-        <button type="button" id="station-next" class="learning-complete" ${stationIndex===stations.length-1 || (station.kind==="vocabulary"||station.kind==="grammar")?"disabled":""}>المحطة التالية ←</button>
+        <button type="button" id="station-back" class="learning-secondary">المحطة السابقة</button>
+        <button type="button" id="station-next" class="learning-complete">محطة أخرى ←</button>
       </div>`;
     const say = (text, rate=0.82, language="en-US") => {
       if (!("speechSynthesis" in window)) { alert("ميزة الصوت غير متاحة في هذا المتصفح."); return; }
@@ -424,7 +464,10 @@ async function renderLearningPlan(studentId, uid, parentUid) {
       else { stationIndex=Math.min(stations.length-1,stationIndex+1); renderStation(lesson); }
     });
     const exitStation=document.getElementById("station-exit");
-    if(exitStation) exitStation.addEventListener("click",()=>stationHost.classList.remove("station-fullscreen"));
+    if(exitStation) exitStation.addEventListener("click",()=>{stationMenuOpen=true;renderStation(lesson);});
+    stationHost.querySelectorAll("[data-jump-station]").forEach(button=>button.addEventListener("click",()=>{
+      stationIndex=Number(button.dataset.jumpStation);stationMenuOpen=false;renderStation(lesson);
+    }));
     const readingNext=document.getElementById("station-reading-next");
     if(readingNext) readingNext.addEventListener("click",()=>{const count=(String(lesson.reading||"").match(/[^.!?]+[.!?]?/g)||[]).length;readingIndex=Math.min(readingIndex+1,Math.max(count-1,0));renderStation(lesson);});
     const playListening=(rate)=>{if(!("speechSynthesis" in window)){alert("ميزة الصوت غير متاحة في هذا المتصفح.");return;}window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(lesson.listening||"");utterance.lang="en-US";utterance.rate=rate;window.speechSynthesis.speak(utterance);};
@@ -471,9 +514,9 @@ async function renderLearningPlan(studentId, uid, parentUid) {
     if (saveSpeaking) saveSpeaking.addEventListener("click", () => saveProductionWork("speaking"));
 
     const back=document.getElementById("station-back");
-    if(back) back.addEventListener("click",()=>{stationIndex=Math.max(0,stationIndex-1);renderStation(lesson);});
+    if(back) back.addEventListener("click",()=>{stationMenuOpen=true;renderStation(lesson);});
     const nextStation=document.getElementById("station-next");
-    if(nextStation) nextStation.addEventListener("click",()=>{stationIndex=Math.min(stations.length-1,stationIndex+1);renderStation(lesson);});
+    if(nextStation) nextStation.addEventListener("click",()=>{stationMenuOpen=true;renderStation(lesson);});
     if (station.kind === "quiz") {
       const historyLessonId = "day-" + String(currentIndex + 1).padStart(2, "0");
       getDocs(collection(assessmentCollection,historyLessonId,"attempts"))
@@ -541,7 +584,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
     dayLabel.textContent = "اليوم " + (currentIndex + 1) + " من 28";
     lessonTitle.textContent = lesson.title;
     lessonGoal.textContent = week.focus;
-    stationIndex = 0; vocabIndex = 0; readingIndex = 0;
+    stationIndex = 0; stationMenuOpen = true; vocabIndex = 0; readingIndex = 0; listeningReady = false; grammarDrillIndex = 0; grammarAnswered = false;
     const selectedLessonId = "day-" + String(currentIndex + 1).padStart(2, "0");
     assessmentPassed = currentIndex < completed || assessmentSummaries[selectedLessonId]?.passed === true;
     stationStatus.textContent = assessmentPassed ? "هذا اليوم مسجل ضمن إنجازاتك السابقة." : "أكمل المحطات ثم اجتز الاختبار بنسبة 80% على الأقل.";
