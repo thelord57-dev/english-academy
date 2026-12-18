@@ -160,7 +160,29 @@ async function loadStudentProfiles(user) {
       let masteryLessons = null;
       let masteryAverage = null;
       let recentWork = [];
+      let activityDays = 0;
+      let activityToday = false;
+      let lastActiveAt = null;
+      const stationDayCounts = {vocabulary:0,grammar:0,reading:0,listening:0,speaking:0,writing:0,quiz:0};
       try {
+        const activitySnapshot = await getDocs(
+          collection(db, "parents", user.uid, "students", student.id, "learningPlanVersions", "foundation-v2", "activity")
+        );
+        activityDays = activitySnapshot.size;
+        const now = new Date();
+        const todayKey = [now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");
+        activitySnapshot.docs.forEach(activityDoc => {
+          const activity = activityDoc.data();
+          const activeDate = activity.lastActiveAt?.toDate?.();
+          if (activeDate) {
+            if (!lastActiveAt || activeDate > lastActiveAt) lastActiveAt = activeDate;
+            const activeKey = [activeDate.getFullYear(),String(activeDate.getMonth()+1).padStart(2,"0"),String(activeDate.getDate()).padStart(2,"0")].join("-");
+            if (activeKey === todayKey) activityToday = true;
+          }
+          (activity.stationVisits || []).forEach(kind => {
+            if (Object.prototype.hasOwnProperty.call(stationDayCounts,kind)) stationDayCounts[kind] += 1;
+          });
+        });
         const progressSnapshot = await getDocs(
           collection(db, "parents", user.uid, "students", student.id, "learningPlanVersions", "foundation-v2", "progress")
         );
@@ -225,6 +247,19 @@ async function loadStudentProfiles(user) {
           <div class="parent-learning-progress">
             <div><strong>اختبارات إتقان الدروس</strong><span>${masteryLessons === null ? "بانتظار تفعيل المزامنة" : masteryLessons + " درسًا مجتازًا" + (masteryAverage === null ? "" : " · متوسط " + masteryAverage + "%")}</span></div>
           </div>
+          <section class="parent-activity-panel">
+            <h6>الحضور والنشاط التعليمي</h6>
+            <div class="parent-activity-metrics">
+              <div><span>دخل اليوم؟</span><strong class="${activityToday ? "activity-present" : "activity-absent"}">${activityToday ? "نعم" : "لا"}</strong></div>
+              <div><span>أيام دخل فيها</span><strong>${activityDays}</strong></div>
+              <div><span>آخر نشاط مسجل</span><strong>${lastActiveAt ? lastActiveAt.toLocaleString("ar-SA",{dateStyle:"medium",timeStyle:"short"}) : "لا يوجد"}</strong></div>
+            </div>
+            <p>الدروس المكتملة: <strong>${completedLessons === null ? "—" : completedLessons + " من 28"}</strong> · أيام بدأ فيها التعلم: <strong>${activityDays}</strong></p>
+            <div class="parent-station-coverage">
+              ${Object.entries({vocabulary:"المفردات",grammar:"القواعد",reading:"القراءة",listening:"الاستماع",speaking:"النطق",writing:"الكتابة",quiz:"المراجعة"}).map(([key,label])=>`<span>${label}: <b>${stationDayCounts[key]} يومًا</b></span>`).join("")}
+            </div>
+            <small>يُسجّل الحضور عند بدء نشاط تعليمي داخل الدرس، وليس بمجرد فتح صفحة تسجيل الدخول. وعدد الأيام لا يعني إكمال الدرس أو إتقانه.</small>
+          </section>
           ${skillSummary}
           ${workSummary}
         </article>`);
