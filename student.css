@@ -246,3 +246,13 @@
 .quiz-result-message{margin:12px 0;padding:12px 14px;border-radius:12px;font-weight:700;line-height:1.8}
 .quiz-result-pass{background:#eaf6ed;color:#21643b;border:1px solid #b9dfc3}
 .quiz-result-retry{background:#fff5e9;color:#8b5720;border:1px solid #f0d6ad}
+
+.comprehension-choice-list{display:grid;gap:10px;margin:16px 0}
+.comprehension-choice{width:100%;padding:13px 15px;border:1px solid #d3e0e6;border-radius:12px;background:#fff;color:#24485a;text-align:left;font:700 15px Inter,Cairo,sans-serif;cursor:pointer}
+.comprehension-choice.correct{border-color:#58a875;background:#e8f6ec;color:#176238}
+.comprehension-choice.incorrect{border-color:#d6a0a0;background:#fff2f2;color:#9c2929}
+.comprehension-choice:disabled{opacity:.82}
+.station-content{width:min(100%,760px);margin:0 auto;line-height:1.9}
+.station-content h3{color:#173d52;line-height:1.7}
+.station-reading{font-size:16px;line-height:2.05;overflow-wrap:anywhere}
+.station-quiz-result{width:min(100%,620px);margin:16px auto}
