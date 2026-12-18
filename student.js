@@ -208,11 +208,14 @@ async function renderLearningPlan(studentId, uid, parentUid) {
       console.warn("Daily learning activity could not be recorded:", error);
     }
   }
+  let activityWriteReady = Promise.resolve();
   function recordLearningActivity(lesson, stationKind) {
-    updateLearningActivity(lesson, stationKind, false);
+    activityWriteReady = updateLearningActivity(lesson, stationKind, false);
+    return activityWriteReady;
   }
-  function markStationCompleted(lesson, stationKind) {
-    updateLearningActivity(lesson, stationKind, true);
+  async function markStationCompleted(lesson, stationKind) {
+    await activityWriteReady;
+    return updateLearningActivity(lesson, stationKind, true);
   }
 
   function buildDailyQuestions(lesson) {
