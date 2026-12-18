@@ -322,6 +322,21 @@ async function renderLearningPlan(studentId, uid, parentUid) {
           ["Ahmed and I ___ friends.",["am","is","are"],"are","Ahmed and I تعني we؛ لذلك نستخدم are."],
           ["The classroom ___ clean.",["am","is","are"],"is","The classroom مفرد؛ لذلك نستخدم is."]
         ]},
+        "Classroom objects and a/an":{title:"A or An: choosing the correct article",slides:[
+          ["القاعدة أولًا: متى نستخدم A و AN؟","نستخدم <b dir='ltr'>a</b> أو <b dir='ltr'>an</b> قبل اسم مفرد معدود عندما نتحدث عنه بصورة عامة أو نذكره لأول مرة. الاختيار يعتمد على <b>الصوت الأول</b> في الكلمة التالية، وليس على الحرف المكتوب فقط."],
+          ["متى نستخدم A؟","نستخدم <b dir='ltr'>a</b> قبل الكلمة التي تبدأ بصوت ساكن.<div class='grammar-example'><p dir='ltr'>a book</p><small>كتاب</small></div><div class='grammar-example'><p dir='ltr'>a pencil</p><small>قلم رصاص</small></div><div class='grammar-example'><p dir='ltr'>a ruler</p><small>مسطرة</small></div>"],
+          ["متى نستخدم AN؟","نستخدم <b dir='ltr'>an</b> قبل الكلمة التي تبدأ بصوت متحرك، مثل أصوات a, e, i, o, u.<div class='grammar-example'><p dir='ltr'>an apple</p><small>تفاحة</small></div><div class='grammar-example'><p dir='ltr'>an eraser</p><small>ممحاة</small></div><div class='grammar-example'><p dir='ltr'>an orange</p><small>برتقالة</small></div>"],
+          ["انتبه: العبرة بالصوت","نختار الأداة بحسب النطق لا شكل الحرف. نقول <b dir='ltr'>an hour</b> لأن h لا تُنطق في هذه الكلمة، ونقول <b dir='ltr'>a university</b> لأن بدايتها تُنطق بصوت يشبه (يـ)."],
+          ["مثال محلول","<h3 dir='ltr'>I have ___ apple.</h3><p>الإجابة: <b dir='ltr'>an</b>.</p><p>السبب: كلمة <b dir='ltr'>apple</b> تبدأ بصوت متحرك.</p><div class='grammar-example'><p dir='ltr'>I have an apple.</p><small>لدي تفاحة.</small></div>"],
+          ["تذكّر قبل الإجابة","<div class='grammar-rule-grid'><div class='grammar-rule-row'><span class='grammar-subject-tile' dir='ltr'>a</span><span class='grammar-verb-tile'>صوت ساكن</span></div><div class='grammar-rule-row'><span class='grammar-subject-tile' dir='ltr'>an</span><span class='grammar-verb-tile'>صوت متحرك</span></div></div><p>يأتي بعدهما اسم مفرد معدود، مثل <b dir='ltr'>a desk</b> و<b dir='ltr'>an egg</b>.</p>"]
+        ],drills:[
+          ["I have ___ book.",["a","an"],"a","كلمة book تبدأ بصوت ساكن؛ لذلك نستخدم a."],
+          ["She eats ___ apple.",["a","an"],"an","كلمة apple تبدأ بصوت متحرك؛ لذلك نستخدم an."],
+          ["This is ___ pencil.",["a","an"],"a","كلمة pencil تبدأ بصوت ساكن؛ لذلك نستخدم a."],
+          ["He has ___ orange.",["a","an"],"an","كلمة orange تبدأ بصوت متحرك؛ لذلك نستخدم an."],
+          ["It is ___ eraser.",["a","an"],"an","كلمة eraser تبدأ بصوت متحرك؛ لذلك نستخدم an."],
+          ["She studies at ___ university.",["a","an"],"a","university تبدأ بصوت /y/ الساكن؛ لذلك نستخدم a."]
+        ]},
         "Present perfect vs. past simple":{title:"Present perfect and past simple",slides:[
           ["لماذا نحتاج إلى زمنين؟","قد نتحدث عن تجربة حدثت في حياتنا دون ذكر وقتها، وقد نتحدث عن حدث وقع في وقت محدد وانتهى. نميّز بين الحالتين باستخدام <b dir='ltr'>present perfect</b> و<b dir='ltr'>past simple</b>."],
           ["Present perfect: الصيغة","يتكون من <b dir='ltr'>have / has + past participle (V3)</b>. نستخدم <b dir='ltr'>have</b> مع I وyou وwe وthey، و<b dir='ltr'>has</b> مع he وshe وit.<div class='grammar-example'><p dir='ltr'>I have finished.</p><small>لقد انتهيت.</small></div><div class='grammar-example'><p dir='ltr'>She has finished.</p><small>لقد انتهت.</small></div>"],
