@@ -463,7 +463,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
     const wordNext=document.getElementById("station-word-next");
     if(wordNext) wordNext.addEventListener("click",()=>{
       if(vocabIndex < words.length-1){vocabIndex++;renderStation(lesson);}
-      else { stationIndex=Math.min(stations.length-1,stationIndex+1); renderStation(lesson); }
+      else { stationMenuOpen=true; renderStation(lesson); }
     });
     const exitStation=document.getElementById("station-exit");
     if(exitStation) exitStation.addEventListener("click",()=>{stationMenuOpen=true;renderStation(lesson);});
