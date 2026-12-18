@@ -204,9 +204,11 @@
 .draggable-word:disabled{opacity:.28;cursor:default}
 .word-drop-zone{min-height:62px;display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;padding:12px;border:2px dashed #83a99f;border-radius:13px;background:#f2f8f5;color:#6b828b;font-size:12px}
 .ordered-word{padding:9px 12px;border-radius:9px;background:#e0f0ea;color:#174f43;font:700 15px Inter,sans-serif}
-.grammar-rule-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
-.grammar-rule-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;border-radius:10px;background:#fff}
-.grammar-rule-row b,.grammar-rule-row span{font:700 14px Inter,sans-serif;color:#173d52}
+.grammar-rule-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.grammar-rule-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:8px;padding:8px;border:1px solid #e1eaf0;border-radius:13px;background:#f8fbfc}
+.grammar-subject-tile,.grammar-verb-tile{display:grid;place-items:center;min-height:43px;padding:7px 5px;border-radius:10px;font:800 16px Inter,Cairo,sans-serif;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
+.grammar-subject-tile{background:#eaf1f7;border:1px solid #d2e0eb;color:#173d52}
+.grammar-verb-tile{background:#e8f5ef;border:1px solid #c8e5d7;color:#176b50}
 .grammar-drill-progress{height:7px;margin:10px 0 16px;border-radius:9px;background:#e6edef;overflow:hidden}
 .grammar-drill-progress i{display:block;height:100%;background:#26816f;border-radius:9px}
 #grammar-drill-next[hidden]{display:none!important}
@@ -256,3 +258,6 @@
 .station-content h3{color:#173d52;line-height:1.7}
 .station-reading{font-size:16px;line-height:2.05;overflow-wrap:anywhere}
 .station-quiz-result{width:min(100%,620px);margin:16px auto}
+
+/* Keep grammar word tiles readable and separated on narrow phone screens. */
+@media(max-width:560px){.grammar-rule-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.grammar-rule-row{gap:5px;padding:6px}.grammar-subject-tile,.grammar-verb-tile{min-height:40px;font-size:14px;padding:6px 3px}}
