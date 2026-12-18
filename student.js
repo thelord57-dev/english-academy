@@ -197,57 +197,9 @@ async function renderLearningPlan(studentId, uid, parentUid) {
     }
   }
 
-  function buildDailyQuestions(lesson, words) {
-    const vocab = words.length ? words : [{word:"practice",meaning:"تدريب"}];
-    const makeChoice = (correct, distractors) => [correct, ...distractors.filter(item=>item && item!==correct)].slice(0,3);
-    const readingSentences = String(lesson.reading || "").match(/[^.!?]+[.!?]?/g) || [];
-    const listeningSentences = String(lesson.listening || "").match(/[^.!?]+[.!?]?/g) || [];
-    const readingFact = (readingSentences[0] || lesson.reading || "The text introduces the lesson.").trim();
-    const listeningFact = (listeningSentences[0] || lesson.listening || "The speaker talks about the lesson.").trim();
-    const grammarRule = String(lesson.grammar || "Use the lesson examples to build a correct sentence.");
-    const otherRule1 = "Use the same verb form with every subject and every time expression.";
-    const otherRule2 = "Word order does not matter in an English sentence.";
-    const questions = [];
-    for (let i=0;i<Math.min(2,vocab.length);i++) {
-      const item=vocab[i];
-      const alternatives=vocab.filter((w,index)=>index!==i).map(w=>w.meaning);
-      questions.push({
-        prompt:"ما معنى كلمة "+item.word+"؟",
-        options:makeChoice(item.meaning,alternatives.length?alternatives:["غير معروف","جملة"]),
-        answer:item.meaning
-      });
-    }
-    questions.push({
-      prompt:"أي وصف يعبّر عن قاعدة هذا الدرس؟",
-      options:makeChoice(grammarRule,[otherRule1,otherRule2]),
-      answer:grammarRule
-    });
-    questions.push({
-      prompt:"أي عبارة تذكّرك بتطبيق القاعدة في هذا الدرس؟",
-      options:makeChoice(grammarRule,[otherRule2,otherRule1]),
-      answer:grammarRule
-    });
-    questions.push({
-      prompt:"أي جملة وردت في نص القراءة؟",
-      options:makeChoice(readingFact,[listeningFact,"The students are playing in the garden."]),
-      answer:readingFact
-    });
-    questions.push({
-      prompt:"ما الجملة التي وردت في نص القراءة؟",
-      options:makeChoice(readingSentences[readingSentences.length-1] || readingFact,[listeningFact,"Learning English is always impossible."]),
-      answer:(readingSentences[readingSentences.length-1] || readingFact).trim()
-    });
-    questions.push({
-      prompt:"أي جملة سمعتها في مقطع الاستماع؟",
-      options:makeChoice(listeningFact,[readingFact,"The speaker never practises English."]),
-      answer:listeningFact
-    });
-    questions.push({
-      prompt:"اختر العبارة التي وردت في الاستماع.",
-      options:makeChoice(listeningSentences[listeningSentences.length-1] || listeningFact,[readingFact,"Tomorrow, everyone will stop learning."]),
-      answer:(listeningSentences[listeningSentences.length-1] || listeningFact).trim()
-    });
-    return questions.slice(0,8);
+  function buildDailyQuestions(lesson) {
+    // No inferred or generic answer keys: only explicitly reviewed questions are assessed.
+    return Array.isArray(lesson.reviewQuestions) ? lesson.reviewQuestions : [];
   }
 
   function renderStation(lesson) {
@@ -330,81 +282,75 @@ async function renderLearningPlan(studentId, uid, parentUid) {
         <button type="button" id="station-word-next" class="learning-complete" disabled>${vocabIndex >= words.length-1 ? "أنهيت المفردات ✓" : "الكلمة التالية ←"}</button>
       </div>`;
     } else if (station.kind === "grammar") {
-      const grammarExamples = plan.level === "A1"
-        ? { "Introducing yourself": ["I am a student. — أنا طالب.", "She is happy. — هي سعيدة.", "My name ___ Amer.", ["am","is","are"], "am"],
-            "Classroom objects and a/an": ["This is a book. — هذا كتاب.", "It is an apple. — إنها تفاحة.", "It is ___ apple.", ["a","an"], "an"],
-            "Family and possessive adjectives": ["This is my father. — هذا أبي.", "His name is Ali. — اسمه علي.", "Ali has a sister. ___ sister is ten.", ["His","Her"], "His"],
-            "Daily routines and present simple": ["I go to school. — أذهب إلى المدرسة.", "She goes to school. — هي تذهب إلى المدرسة.", "She ___ to school every day.", ["go","goes"], "goes"],
-            "Numbers, time and days": ["It is seven o'clock. — الساعة السابعة تمامًا.", "I study at five. — أدرس الساعة الخامسة.", "I go to bed ___ nine o'clock.", ["at","in"], "at"],
-            "Likes and dislikes": ["I like football. — أحب كرة القدم.", "I like reading. — أحب القراءة.", "I like ___ stories.", ["read","reading"], "reading"],
-            "My home: there is / there are": ["There is a kitchen in my house. — يوجد مطبخ في منزلي.", "There are two bedrooms. — توجد غرفتا نوم.", "___ three chairs in the room.", ["There is","There are"], "There are"],
-            "Adjectives and colours": ["The bag is blue. — الحقيبة زرقاء.", "The tall boy is my brother. — الولد الطويل أخي.", "The flowers are ___.", ["beautiful","beauty"], "beautiful"],
-            "Places and prepositions": ["The book is on the desk. — الكتاب على المكتب.", "The school is next to the park. — المدرسة بجوار الحديقة.", "The cat is ___ the table.", ["under","between"], "under"],
-            "Can and can't": ["I can swim. — أستطيع السباحة.", "She can't drive. — لا تستطيع القيادة.", "___ you help me, please?", ["Can","Are"], "Can"],
-            "Food and some/any": ["There is some milk. — يوجد بعض الحليب.", "Are there any apples? — هل توجد أي تفاحات؟", "We don't have ___ bread.", ["some","any"], "any"],
-            "Present continuous": ["I am reading now. — أقرأ الآن.", "They are playing outside. — يلعبون في الخارج.", "He ___ watching TV now.", ["is","are"], "is"] }
-        : { "Present perfect vs. past simple": ["I have visited London. — سبق أن زرت لندن.", "I visited London in 2024. — زرت لندن عام 2024.", "I ___ this book last week.", ["read","have read"], "read"],
-            "Past continuous and interruptions": ["I was reading when he called. — كنت أقرأ عندما اتصل.", "She was cooking when it rained. — كانت تطبخ عندما أمطرت.", "While we ___ dinner, the phone rang.", ["had","were having"], "were having"],
-            "Future forms and plans": ["I am going to study. — أنوي الدراسة.", "I am meeting my team tomorrow. — سألتقي فريقي غدًا.", "Look at those clouds! It ___ rain.", ["will","is going to"], "is going to"],
-            "Modals: obligation and advice": ["You must wear a seat belt. — يجب أن ترتدي حزام الأمان.", "You should get some rest. — ينبغي أن ترتاح.", "It is optional. You ___ wear a uniform.", ["mustn't","don't have to"], "don't have to"],
-            "Articles and countability": ["I need some information. — أحتاج إلى بعض المعلومات.", "She gave me a piece of advice. — أعطتني نصيحة.", "Choose: ___ useful information.", ["a","some"], "some"],
-            "Linking ideas clearly": ["It was raining. However, we continued. — كانت تمطر، ومع ذلك واصلنا.", "Although it was late, he studied. — رغم تأخر الوقت، درس.", "___ she was tired, she finished the task.", ["Although","Therefore"], "Although"] };
-      const exampleSet = grammarExamples[lesson.title] || null;
-      const practice = exampleSet || [lesson.grammar, "اقرأ القاعدة وحاول تطبيقها في مثال من عندك.", lesson.check || "اكتب مثالًا صحيحًا باستخدام القاعدة.", [], ""];
-      const grammarOptions = practice[3];
-      body = `<div class="grammar-learning-card">
-        <div class="grammar-discovery"><span class="grammar-kicker">1 · اكتشف</span><h3>لاحظ المثالين</h3>
-          <div class="grammar-example"><p dir="ltr">${escapeHtml(practice[0])}</p></div>
-          <div class="grammar-example"><p dir="ltr">${escapeHtml(practice[1])}</p></div>
-          <p class="grammar-question-hint">ما الجزء الذي تغيّر؟ حاول ملاحظة النمط قبل قراءة الشرح.</p>
-        </div>
-        <div class="grammar-rule"><span class="grammar-kicker">2 · افهم القاعدة</span><p>${escapeHtml(lesson.grammar)}</p></div>
-        <div class="grammar-practice"><span class="grammar-kicker">3 · طبّق بنفسك</span><h3 dir="ltr">${escapeHtml(practice[2])}</h3>
-          ${grammarOptions.length ? `<div class="grammar-options">${grammarOptions.map(option=>`<button type="button" class="grammar-option" data-answer="${escapeHtml(option)}">${escapeHtml(option)}</button>`).join("")}</div>` : `<div class="grammar-question-hint" role="status">هذا التطبيق لم يُجهّز له سؤال بإجابة معتمدة بعد. لن نحتسبه إجابة صحيحة أو نسمح بتجاوزه حتى يكتمل إعداد السؤال ومفتاح التصحيح.</div>`}
-          <p id="grammar-feedback" aria-live="polite"></p>
-        </div>
-        <div class="grammar-audio"><button type="button" id="grammar-say-example" class="learning-listen">🔊 استمع إلى المثال</button></div>
-      </div>`;
-      var grammarCorrectAnswer = practice[4];
-      var grammarExampleToRead = practice[0];
+      const grammarSets = {
+        "Introducing yourself": {
+          example:"I am a student.",
+          translation:"أنا طالب.",
+          ruleRows:[["I","am"],["He / She / It","is"],["You / We / They","are"],["My name","is"]],
+          drills:[
+            {prompt:"My name ___ Amer.",options:["am","is","are"],answer:"is",why:"الفاعل My name مفرد، لذلك نستخدم is."},
+            {prompt:"She ___ twelve years old.",options:["am","is","are"],answer:"is",why:"نستخدم is مع She."},
+            {prompt:"They ___ students.",options:["am","is","are"],answer:"are",why:"نستخدم are مع They."},
+            {prompt:"I ___ from Saudi Arabia.",options:["am","is","are"],answer:"am",why:"نستخدم am مع الضمير I."},
+            {prompt:"We ___ ready.",options:["am","is","are"],answer:"are",why:"نستخدم are مع We."},
+            {prompt:"He ___ my brother.",options:["am","is","are"],answer:"is",why:"نستخدم is مع He."}
+          ]
+        },
+        "Present perfect vs. past simple": {
+          example:"I have visited London.",
+          translation:"سبق أن زرت لندن (دون تحديد وقت ماضٍ منتهٍ).",
+          ruleRows:[["Present perfect","have / has + V3"],["Past simple","V2"],["Finished past time","past simple"]],
+          drills:[
+            {prompt:"I ___ my English book yesterday.",options:["read","have read"],answer:"read",why:"وجود yesterday يحدد وقتًا ماضيًا منتهيًا؛ نستخدم past simple."},
+            {prompt:"She ___ finished her homework.",options:["has","have"],answer:"has",why:"نستخدم has مع She."},
+            {prompt:"We have ___ this film before.",options:["see","seen"],answer:"seen",why:"بعد have نستخدم التصريف الثالث V3: seen."},
+            {prompt:"They ___ to London in 2022.",options:["went","have gone"],answer:"went",why:"in 2022 وقت ماضٍ محدد ومنتهٍ؛ نستخدم past simple."},
+            {prompt:"I have lived here ___ 2021.",options:["since","yesterday"],answer:"since",why:"since تحدد نقطة بداية زمنية مستمرة حتى الآن."},
+            {prompt:"He has not called me ___.",options:["yet","last week"],answer:"yet",why:"yet شائعة في النفي والسؤال مع present perfect بمعنى حتى الآن."}
+          ]
+        }
+      };
+      const set = grammarSets[lesson.title];
+      if (set) {
+        const drill = set.drills[grammarDrillIndex];
+        const ruleRows = set.ruleRows.map(row=>`<div class="grammar-rule-row"><b dir="ltr">${escapeHtml(row[0])}</b><span dir="ltr">${escapeHtml(row[1])}</span></div>`).join("");
+        body = `<div class="grammar-learning-card">
+          <section class="grammar-discovery"><span class="grammar-kicker">1 · مثال محلول</span><h3 dir="ltr">${escapeHtml(set.example)}</h3><p class="grammar-question-hint">${escapeHtml(set.translation)}</p></section>
+          <section class="grammar-rule"><span class="grammar-kicker">2 · تذكير بصري بالقاعدة</span><div class="grammar-rule-grid">${ruleRows}</div></section>
+          <section class="grammar-practice"><span class="grammar-kicker">3 · تدرب بنفسك · مثال ${grammarDrillIndex+1} من ${set.drills.length}</span><div class="grammar-drill-progress"><i style="width:${(grammarDrillIndex/set.drills.length)*100}%"></i></div><h3 dir="ltr">${escapeHtml(drill.prompt)}</h3>
+            <div class="grammar-options">${drill.options.map(option=>`<button type="button" class="grammar-option" data-answer="${escapeHtml(option)}">${escapeHtml(option)}</button>`).join("")}</div>
+            <div id="grammar-feedback" aria-live="polite"></div>
+            <button type="button" id="grammar-drill-next" class="learning-complete" hidden>${grammarDrillIndex===set.drills.length-1?"أنهيت تدريبات القاعدة ✓":"السؤال التالي ←"}</button>
+          </section>
+          <div class="grammar-audio"><button type="button" id="grammar-say-example" class="learning-listen">🔊 استمع إلى المثال المحلول</button></div>
+        </div>`;
+        var grammarCorrectAnswer = drill.answer;
+        var grammarExplanation = drill.why;
+        var grammarExampleToRead = set.example;
+        var grammarDrillCount = set.drills.length;
+      } else {
+        body = `<div class="grammar-learning-card"><section class="grammar-discovery"><span class="grammar-kicker">افهم القاعدة</span><p>${escapeHtml(lesson.grammar)}</p></section><section class="grammar-practice"><p class="grammar-question-hint">لم تُجهّز لهذه القاعدة بعد تدريبات متعددة بمفاتيح إجابة مدققة. لن نعرض سؤالًا تخمينيًا أو نصحح إجابة دون مفتاح معتمد.</p></section></div>`;
+        var grammarCorrectAnswer = null;
+        var grammarExampleToRead = "";
+        var grammarExplanation = "";
+        var grammarDrillCount = 0;
+      }
     } else if (station.kind === "reading") {
-      const sentences = String(lesson.reading || "").match(/[^.!?]+[.!?]?/g) || [lesson.reading || ""];
-      const sentence = sentences[readingIndex] || sentences[0] || "";
-      body = `<div class="station-content"><span>الجملة ${readingIndex+1} من ${sentences.length}</span><p class="learning-english station-reading" dir="ltr">${escapeHtml(sentence)}</p><button type="button" id="station-reading-next" class="learning-secondary">${readingIndex >= sentences.length-1 ? "أنهيت القراءة" : "الجملة التالية"}</button></div>`;
+      const questions = lesson.readingQuestions || [];
+      body = `<div class="station-content comprehension-station"><div class="comprehension-passage"><span>اقرأ النص كاملًا</span><p class="learning-english station-reading" dir="ltr">${escapeHtml(lesson.reading || "")}</p></div>${questions.length ? `<div class="comprehension-questions"><h4>أسئلة الفهم القرائي · ${questions.length} أسئلة</h4>${questions.map((q,i)=>`<fieldset class="station-question"><legend>${i+1}. ${escapeHtml(q.prompt)}</legend>${q.options.map(option=>`<label><input type="radio" name="reading-q-${i}" value="${escapeHtml(option)}"> ${escapeHtml(option)}</label>`).join("")}</fieldset>`).join("")}<button type="button" id="reading-check" class="learning-complete">تحقق من إجاباتي</button><p id="reading-feedback" aria-live="polite"></p></div>` : `<p class="station-tip">أسئلة الفهم القرائي لهذا الدرس قيد المراجعة العلمية. لن نعرض أسئلة غير معتمدة أو نحتسبها تقييمًا.</p>`}</div>`;
+      var readingQuestionsActive = questions;
     } else if (station.kind === "listening") {
-      body = `<div class="station-content listening-station"><div class="listening-instructions"><strong>🎧 تحدّي الاستماع</strong><p>استمع أولًا دون النظر إلى النص. حاول التقاط الفكرة العامة وكلمتين تعرفهما، ثم أعد الاستماع للتحقق.</p></div><div class="vocab-audio-actions"><button type="button" id="station-listen" class="learning-listen">🔊 استمع بالسرعة الطبيعية</button><button type="button" id="station-listen-slow" class="learning-secondary">🐢 استمع ببطء</button></div><details class="listening-transcript"><summary>أظهر النص بعد الاستماع</summary><p class="learning-english" dir="ltr">${escapeHtml(lesson.listening)}</p></details></div>`;
+      const questions = lesson.listeningQuestions || [];
+      body = `<div class="station-content listening-station"><div class="listening-instructions"><strong>🎧 استمع ثم أجب</strong><p>استمع إلى المقطع أولًا دون قراءة النص. ستظهر أسئلة الفهم بعد تشغيل المقطع.</p></div><div class="vocab-audio-actions"><button type="button" id="station-listen" class="learning-listen">🔊 استمع بالسرعة الطبيعية</button><button type="button" id="station-listen-slow" class="learning-secondary">🐢 استمع ببطء</button></div><div id="listening-comprehension" ${listeningReady?"":"hidden"}>${questions.length ? `<h4>أسئلة الفهم السماعي · ${questions.length} أسئلة</h4>${questions.map((q,i)=>`<fieldset class="station-question"><legend>${i+1}. ${escapeHtml(q.prompt)}</legend>${q.options.map(option=>`<label><input type="radio" name="listening-q-${i}" value="${escapeHtml(option)}"> ${escapeHtml(option)}</label>`).join("")}</fieldset>`).join("")}<button type="button" id="listening-check" class="learning-complete">تحقق من إجاباتي</button><p id="listening-feedback" aria-live="polite"></p>` : `<p class="station-tip">أسئلة الفهم السماعي لهذا الدرس قيد المراجعة العلمية.</p>`}</div><details class="listening-transcript"><summary>أظهر النص بعد المحاولة</summary><p class="learning-english" dir="ltr">${escapeHtml(lesson.listening || "")}</p></details></div>`;
+      var listeningQuestionsActive = questions;
     } else if (station.kind === "speaking") {
       body = `<div class="station-content production-station"><p>${escapeHtml(lesson.speak)}</p><div class="production-prompt">🎙️ تحدث بصوت مسموع لمدة 30–60 ثانية. بعد التحدث، دوّن الكلمات أو الجمل التي استخدمتها لتراجعها لاحقًا.</div><label for="station-speaking-notes">ملاحظاتي بعد التحدث</label><textarea id="station-speaking-notes" rows="3" maxlength="5000" placeholder="اكتب ملخصًا قصيرًا لما قلته..."></textarea><button type="button" id="station-save-speaking" class="learning-complete">حفظ ملاحظات التحدث</button><p id="station-speaking-feedback" aria-live="polite"></p><p class="station-tip">هذا حفظ للتأمل الذاتي وليس تسجيلًا صوتيًا أو تقييمًا آليًا للنطق.</p></div>`;
     } else if (station.kind === "writing") {
       body = `<div class="station-content production-station"><p>${escapeHtml(lesson.task)}</p><label for="station-writing-answer">مساحة الكتابة</label><textarea id="station-writing-answer" rows="6" maxlength="5000" placeholder="اكتب إجابتك هنا..."></textarea><button type="button" id="station-save-writing" class="learning-complete">حفظ كتابتي لولي الأمر</button><p id="station-writing-feedback" aria-live="polite"></p><p class="station-tip">يمكنك تعديل إجابتك وحفظ نسخة أحدث. ستظهر آخر نسخة محفوظة في لوحة ولي الأمر.</p></div>`;
     } else {
-      const dayOneQuestions = plan.level === "A1" ? [
-        {prompt:"What does “favourite” mean?",options:["مفضّل","مدينة","عمر"],answer:"مفضّل"},
-        {prompt:"Choose the correct sentence.",options:["I am a student.","I is a student.","I are a student."],answer:"I am a student."},
-        {prompt:"Complete: She ___ twelve years old.",options:["am","is","are"],answer:"is"},
-        {prompt:"Choose the correct sentence.",options:["I live in Dammam.","I lives in Dammam.","I living in Dammam."],answer:"I live in Dammam."},
-        {prompt:"In the reading, what is Adam’s favourite subject?",options:["Science","English","Math"],answer:"Science"},
-        {prompt:"What does Adam enjoy playing?",options:["Football","Tennis","Basketball"],answer:"Football"},
-        {prompt:"Complete: They ___ students.",options:["is","am","are"],answer:"are"},
-        {prompt:"Why does Adam practise English every day?",options:["To speak with confidence","To become a football player","To travel tomorrow"],answer:"To speak with confidence"}
-      ] : [
-        {prompt:"Which phrase means “مؤخرًا”?",options:["recently","already","yet"],answer:"recently"},
-        {prompt:"Choose the correct present perfect form.",options:["She has improved.","She have improved.","She has improve."],answer:"She has improved."},
-        {prompt:"Choose the sentence with a finished past time.",options:["I visited London in 2024.","I have visited London.","I have already visited London."],answer:"I visited London in 2024."},
-        {prompt:"Complete: I have studied English ___ 2022.",options:["since","yesterday","last"],answer:"since"},
-        {prompt:"In the reading, what did Noura join last month?",options:["An online speaking group","A writing competition","A science club"],answer:"An online speaking group"},
-        {prompt:"What has Noura done since joining the group?",options:["Practised twice a week","Moved to London","Stopped listening"],answer:"Practised twice a week"},
-        {prompt:"Which sentence is correct?",options:["I have not finished yet.","I did not finished yet.","I has not finish yet."],answer:"I have not finished yet."},
-        {prompt:"Which statement is supported by the listening passage?",options:["The speaker understood a whole story yesterday.","The speaker speaks to a native speaker every day.","The speaker started the routine last week."],answer:"The speaker understood a whole story yesterday."}
-      ];
-      const questions = currentIndex === 0 ? dayOneQuestions : buildDailyQuestions(lesson,words);
-      activeQuestions = questions.length ? questions : [{
-        prompt:"راجع محتوى الدرس، ثم اختر «أنهيت المراجعة» للعودة إلى المسار.",
-        options:["أنهيت المراجعة","أحتاج إلى مراجعة أخرى"],
-        answer:"أنهيت المراجعة"
-      }];
-      body = `<div class="station-quiz"><p>أجب عن أسئلة المفردات والقواعد والفهم. تحتاج إلى 80% على الأقل لاجتياز هذا التقويم.</p>${activeQuestions.map((q,i)=>`
-        <fieldset class="station-question"><legend>${i+1}. ${escapeHtml(q.prompt)}</legend>${q.options.map((option,j)=>`<label><input type="radio" name="station-q-${i}" value="${escapeHtml(option)}"> ${escapeHtml(option)}</label>`).join("")}</fieldset>`).join("")}<button type="button" id="station-submit-quiz" class="learning-complete">تصحيح الاختبار</button><p id="station-quiz-result" aria-live="polite"></p></div>`;
+      activeQuestions = Array.isArray(lesson.reviewQuestions) ? lesson.reviewQuestions : [];
+      body = activeQuestions.length ? `<div class="station-quiz"><p>اختبار مراجعة مبني على محتوى هذا الدرس ومفاتيح إجابة معتمدة. تحتاج إلى 80% على الأقل لاجتيازه.</p>${activeQuestions.map((q,i)=>`
+        <fieldset class="station-question"><legend>${i+1}. ${escapeHtml(q.prompt)}</legend>${q.options.map(option=>`<label><input type="radio" name="station-q-${i}" value="${escapeHtml(option)}"> ${escapeHtml(option)}</label>`).join("")}</fieldset>`).join("")}<button type="button" id="station-submit-quiz" class="learning-complete">تصحيح الاختبار</button><p id="station-quiz-result" aria-live="polite"></p></div>` : `<div class="station-content"><h3>اختبار المراجعة قيد الإعداد</h3><p>لم تُعتمد أسئلة هذا اليوم ومفاتيحها بعد. لن نضع اختبارًا تخمينيًا أو نسجل إتقانًا دون تحقق علمي.</p></div>`;
     }
     stationHost.classList.add("station-fullscreen");
     stationHost.innerHTML = `
@@ -429,18 +375,27 @@ async function renderLearningPlan(studentId, uid, parentUid) {
     if(grammarSay) grammarSay.addEventListener("click",()=>say((typeof grammarExampleToRead!=="undefined"?grammarExampleToRead:""),0.82,"en-US"));
     stationHost.querySelectorAll(".grammar-option").forEach(option=>option.addEventListener("click",()=>{
       const feedback=document.getElementById("grammar-feedback");
+      if(!feedback || !grammarCorrectAnswer) return;
       const correct=option.dataset.answer===grammarCorrectAnswer;
       if(correct){
         stationHost.querySelectorAll(".grammar-option").forEach(button=>{button.disabled=true;button.classList.toggle("correct",button===option);});
-        feedback.textContent="أحسنت! فهمت القاعدة وطبّقتها بشكل صحيح 🌟";
-        feedback.className="grammar-correct";
-        const next=document.getElementById("station-next"); if(next) next.disabled=false;
+        feedback.innerHTML='<p class="grammar-correct">إجابة صحيحة! أحسنت.</p><p>طبّقت القاعدة بشكل سليم.</p>';
+        grammarAnswered=true;
+        const next=document.getElementById("grammar-drill-next");
+        if(next) next.hidden=false;
+        const stationNext=document.getElementById("station-next");
+        if(stationNext && !document.getElementById("grammar-drill-next")) stationNext.disabled=false;
       }else{
-        feedback.textContent="محاولة جيدة. ارجع إلى القاعدة ولاحظ المثالين، ثم حاول مرة أخرى.";
+        feedback.innerHTML='<div class="grammar-error-reminder"><strong>تذكير بالقاعدة التي تحتاج إليها</strong>'+escapeHtml(grammarExplanation||"راجع القاعدة والمثال المحلول، ثم حاول مرة أخرى.")+'</div>';
         feedback.className="grammar-try-again";
         option.classList.add("incorrect");
       }
     }));
+    const grammarDrillNext=document.getElementById("grammar-drill-next");
+    if(grammarDrillNext) grammarDrillNext.addEventListener("click",()=>{
+      if(grammarDrillIndex < (grammarDrillCount||0)-1){grammarDrillIndex++;grammarAnswered=false;renderStation(lesson);}
+      else {stationMenuOpen=true;renderStation(lesson);}
+    });
     const sayWord=document.getElementById("vocab-say-word");
     if(sayWord) sayWord.addEventListener("click",()=>say(vocabItem.word,0.82));
     const saySlow=document.getElementById("vocab-say-slow");
@@ -470,11 +425,25 @@ async function renderLearningPlan(studentId, uid, parentUid) {
     }));
     const readingNext=document.getElementById("station-reading-next");
     if(readingNext) readingNext.addEventListener("click",()=>{const count=(String(lesson.reading||"").match(/[^.!?]+[.!?]?/g)||[]).length;readingIndex=Math.min(readingIndex+1,Math.max(count-1,0));renderStation(lesson);});
-    const playListening=(rate)=>{if(!("speechSynthesis" in window)){alert("ميزة الصوت غير متاحة في هذا المتصفح.");return;}window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(lesson.listening||"");utterance.lang="en-US";utterance.rate=rate;window.speechSynthesis.speak(utterance);};
+    const playListening=(rate)=>{if(!("speechSynthesis" in window)){alert("ميزة الصوت غير متاحة في هذا المتصفح.");return;}window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(lesson.listening||"");utterance.lang="en-US";utterance.rate=rate;utterance.onend=()=>{if(!listeningReady){listeningReady=true;renderStation(lesson);}};window.speechSynthesis.speak(utterance);};
     const listen=document.getElementById("station-listen");
     if(listen) listen.addEventListener("click",()=>playListening(0.88));
     const listenSlow=document.getElementById("station-listen-slow");
     if(listenSlow) listenSlow.addEventListener("click",()=>playListening(0.62));
+    function bindComprehension(kind,questions){
+      if(!questions?.length)return;
+      const check=document.getElementById(kind+"-check");
+      if(!check)return;
+      check.addEventListener("click",()=>{
+        const answers=questions.map((q,i)=>stationHost.querySelector('input[name="'+kind+'-q-'+i+'"]:checked')?.value||"");
+        const correct=questions.filter((q,i)=>answers[i]===q.answer).length;
+        const feedback=document.getElementById(kind+"-feedback");
+        feedback.textContent="نتيجتك: "+correct+" من "+questions.length+". "+(correct===questions.length?"ممتاز! فهمت النص جيدًا.":"راجع النص واستمع أو اقرأ مرة أخرى ثم حاول.");
+        feedback.className=correct===questions.length?"grammar-correct":"grammar-try-again";
+      });
+    }
+    bindComprehension("reading",typeof readingQuestionsActive!=="undefined"?readingQuestionsActive:[]);
+    bindComprehension("listening",typeof listeningQuestionsActive!=="undefined"?listeningQuestionsActive:[]);
     async function saveProductionWork(type) {
       const isWriting = type === "writing";
       const field = document.getElementById(isWriting ? "station-writing-answer" : "station-speaking-notes");
