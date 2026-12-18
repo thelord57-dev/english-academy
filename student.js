@@ -126,7 +126,8 @@ async function renderLearningPlan(studentId, uid, parentUid) {
   let stationMenuOpen = true;
   let vocabIndex = 0;
   let vocabPassedIndices = new Set();
-  let readingIndex = 0;
+  let readingIndex = -1;
+  let listeningQuestionIndex = 0;
   let listeningReady = false;
   let grammarDrillIndex = 0;
   let grammarSlideIndex = 0;
@@ -344,13 +345,27 @@ async function renderLearningPlan(studentId, uid, parentUid) {
         body=`<div class="grammar-learning-card grammar-slide-card"><div class="grammar-slide-meta"><span>الشريحة ${grammarSlideIndex+1} من ${total}</span><span>${isDrill?"تدرب بنفسك":"افهم القاعدة"}</span></div><div class="grammar-slide-progress"><i style="width:${((grammarSlideIndex+1)/total)*100}%"></i></div><section class="grammar-slide-content">${isDrill?`<span class="grammar-kicker">تدريب ${di+1} من ${set.drills.length}</span><h3 dir="ltr">${escapeHtml(d[0])}</h3><div class="grammar-options">${d[1].map(o=>`<button type="button" class="grammar-option" data-answer="${escapeHtml(o)}">${escapeHtml(o)}</button>`).join("")}</div><div id="grammar-feedback" aria-live="polite"></div>`:`<span class="grammar-kicker">${escapeHtml(set.title)}</span><h3>${escapeHtml(slide[0])}</h3><div class="grammar-slide-explanation">${slide[1]}</div>${slide[2]?`<button type="button" id="grammar-say-example" class="learning-listen">🔊 استمع إلى المثال</button>`:""}`}</section><div class="grammar-slide-controls"><button type="button" id="grammar-slide-prev" class="learning-secondary" ${grammarSlideIndex===0?"disabled":""}>السابق</button><button type="button" id="grammar-slide-next" class="learning-complete" ${isDrill?"disabled":""}>${grammarSlideIndex===total-1?"إنهاء القاعدة ✓":"التالي ←"}</button></div></div>`;
       }else{body=`<div class="grammar-learning-card"><p>${escapeHtml(lesson.grammar)}</p><p class="station-tip">لم تُجهز هذه القاعدة بعد بشرائح وأمثلة وتدريبات معتمدة؛ لذلك لن تُحتسب مكتملة.</p></div>`;var grammarCorrectAnswer=null,grammarExplanation="",grammarExampleToRead="",grammarTotalSlides=0;}
     } else if (station.kind === "reading") {
-      const questions = lesson.readingQuestions || [];
-      body = `<div class="station-content comprehension-station"><div class="comprehension-passage"><span>اقرأ النص كاملًا</span><p class="learning-english station-reading" dir="ltr">${escapeHtml(lesson.reading || "")}</p></div>${questions.length ? `<div class="comprehension-questions"><h4>أسئلة الفهم القرائي · ${questions.length} أسئلة</h4>${questions.map((q,i)=>`<fieldset class="station-question"><legend>${i+1}. ${escapeHtml(q.prompt)}</legend>${q.options.map(option=>`<label><input type="radio" name="reading-q-${i}" value="${escapeHtml(option)}"> ${escapeHtml(option)}</label>`).join("")}</fieldset>`).join("")}<button type="button" id="reading-check" class="learning-complete">تحقق من إجاباتي</button><p id="reading-feedback" aria-live="polite"></p></div>` : `<p class="station-tip">أسئلة الفهم القرائي لهذا الدرس قيد المراجعة العلمية. لن نعرض أسئلة غير معتمدة أو نحتسبها تقييمًا.</p>`}</div>`;
-      var readingQuestionsActive = questions;
+      const questions=Array.isArray(lesson.readingQuestions)?lesson.readingQuestions:[];
+      if(readingIndex<0){
+        body=`<div class="station-content comprehension-station"><div class="comprehension-passage"><span>اقرأ النص كاملًا</span><p class="learning-english station-reading" dir="ltr">${escapeHtml(lesson.reading||"")}</p></div><p class="station-tip">اقرأ النص بهدوء، ثم انتقل إلى أسئلة الفهم واحدًا بعد الآخر.</p><button type="button" id="reading-begin" class="learning-complete" ${questions.length?"":"disabled"}>ابدأ أسئلة الفهم ←</button>${questions.length?"":'<p class="station-tip">لا توجد أسئلة معتمدة لهذا النص بعد.</p>'}</div>`;
+      }else if(readingIndex>=questions.length){
+        body=`<div class="station-content comprehension-station"><h3 class="grammar-correct">أكملت الفهم القرائي ✓</h3><p>أجبت عن جميع أسئلة النص.</p><button type="button" id="reading-finish" class="learning-complete">العودة إلى المحطات</button></div>`;
+      }else{
+        const q=questions[readingIndex];
+        body=`<div class="station-content comprehension-station"><div class="comprehension-passage"><span>النص المرجعي</span><p class="learning-english station-reading" dir="ltr">${escapeHtml(lesson.reading||"")}</p></div><div class="comprehension-questions"><div class="grammar-slide-meta"><span>سؤال ${readingIndex+1} من ${questions.length}</span><span>الفهم القرائي</span></div><h3>${escapeHtml(q.prompt)}</h3><div class="comprehension-choice-list">${q.options.map(option=>`<button type="button" class="comprehension-choice" data-reading-answer="${escapeHtml(option)}">${escapeHtml(option)}</button>`).join("")}</div><p id="reading-feedback" aria-live="polite"></p><button type="button" id="reading-question-next" class="learning-complete" hidden>السؤال التالي ←</button></div></div>`;
+      }
     } else if (station.kind === "listening") {
-      const questions = lesson.listeningQuestions || [];
-      body = `<div class="station-content listening-station"><div class="listening-instructions"><strong>🎧 استمع ثم أجب</strong><p>استمع إلى المقطع أولًا دون قراءة النص. ستظهر أسئلة الفهم بعد تشغيل المقطع.</p></div><div class="vocab-audio-actions"><button type="button" id="station-listen" class="learning-listen">🔊 استمع بالسرعة الطبيعية</button><button type="button" id="station-listen-slow" class="learning-secondary">🐢 استمع ببطء</button></div><div id="listening-comprehension" ${listeningReady?"":"hidden"}>${questions.length ? `<h4>أسئلة الفهم السماعي · ${questions.length} أسئلة</h4>${questions.map((q,i)=>`<fieldset class="station-question"><legend>${i+1}. ${escapeHtml(q.prompt)}</legend>${q.options.map(option=>`<label><input type="radio" name="listening-q-${i}" value="${escapeHtml(option)}"> ${escapeHtml(option)}</label>`).join("")}</fieldset>`).join("")}<button type="button" id="listening-check" class="learning-complete">تحقق من إجاباتي</button><p id="listening-feedback" aria-live="polite"></p>` : `<p class="station-tip">أسئلة الفهم السماعي لهذا الدرس قيد المراجعة العلمية.</p>`}</div><details class="listening-transcript"><summary>أظهر النص بعد المحاولة</summary><p class="learning-english" dir="ltr">${escapeHtml(lesson.listening || "")}</p></details></div>`;
-      var listeningQuestionsActive = questions;
+      const questions=Array.isArray(lesson.listeningQuestions)?lesson.listeningQuestions:[];
+      if(!listeningReady){
+        body=`<div class="station-content listening-station"><div class="listening-instructions"><strong>🎧 استمع ثم أجب</strong><p>استمع إلى المقطع كاملًا. لن يظهر سؤال الفهم إلا بعد انتهاء الاستماع.</p></div><div class="vocab-audio-actions"><button type="button" id="station-listen" class="learning-listen">🔊 استمع بالسرعة الطبيعية</button><button type="button" id="station-listen-slow" class="learning-secondary">🐢 استمع ببطء</button></div><p class="station-tip">يمكنك إعادة الاستماع قبل الإجابة.</p></div>`;
+      }else if(!questions.length){
+        body=`<div class="station-content"><p class="station-tip">لا توجد أسئلة فهم سماعي معتمدة لهذا الدرس بعد؛ لن تُحتسب المحطة مكتملة.</p></div>`;
+      }else if(listeningQuestionIndex>=questions.length){
+        body=`<div class="station-content"><h3 class="grammar-correct">أكملت الفهم السماعي ✓</h3><p>استمعت إلى المقطع وأجبت عن جميع الأسئلة.</p><button type="button" id="listening-finish" class="learning-complete">العودة إلى المحطات</button><details class="listening-transcript"><summary>راجع نص الاستماع</summary><p class="learning-english" dir="ltr">${escapeHtml(lesson.listening||"")}</p></details></div>`;
+      }else{
+        const q=questions[listeningQuestionIndex];
+        body=`<div class="station-content listening-station"><div class="listening-instructions"><strong>🎧 سؤال الفهم السماعي</strong><p>استمع إلى المقطع ثم أجب اعتمادًا على ما سمعت.</p><button type="button" id="station-listen-again" class="learning-secondary">🔊 أعد الاستماع</button></div><div class="comprehension-questions"><div class="grammar-slide-meta"><span>سؤال ${listeningQuestionIndex+1} من ${questions.length}</span><span>Listening</span></div><h3>${escapeHtml(q.prompt)}</h3><div class="comprehension-choice-list">${q.options.map(option=>`<button type="button" class="comprehension-choice" data-listening-answer="${escapeHtml(option)}">${escapeHtml(option)}</button>`).join("")}</div><p id="listening-feedback" aria-live="polite"></p><button type="button" id="listening-question-next" class="learning-complete" hidden>السؤال التالي ←</button></div><details class="listening-transcript"><summary>أظهر النص بعد المحاولة</summary><p class="learning-english" dir="ltr">${escapeHtml(lesson.listening||"")}</p></details></div>`;
+      }
     } else if (station.kind === "speaking") {
       const repeatLines = plan.level === "A1"
         ? ["I am a student.","I live in Dammam.","I enjoy playing football."]
@@ -414,29 +429,30 @@ async function renderLearningPlan(studentId, uid, parentUid) {
     stationHost.querySelectorAll("[data-jump-station]").forEach(button=>button.addEventListener("click",()=>{
       stationIndex=Number(button.dataset.jumpStation);stationMenuOpen=false;renderStation(lesson);
     }));
-    const readingNext=document.getElementById("station-reading-next");
-    if(readingNext) readingNext.addEventListener("click",()=>{const count=(String(lesson.reading||"").match(/[^.!?]+[.!?]?/g)||[]).length;readingIndex=Math.min(readingIndex+1,Math.max(count-1,0));renderStation(lesson);});
-    const playListening=(rate)=>{if(!("speechSynthesis" in window)){alert("ميزة الصوت غير متاحة في هذا المتصفح.");return;}window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(lesson.listening||"");utterance.lang="en-US";utterance.rate=rate;utterance.onend=()=>{if(!listeningReady){listeningReady=true;renderStation(lesson);}};window.speechSynthesis.speak(utterance);};
-    const listen=document.getElementById("station-listen");
-    if(listen) listen.addEventListener("click",()=>playListening(0.88));
-    const listenSlow=document.getElementById("station-listen-slow");
-    if(listenSlow) listenSlow.addEventListener("click",()=>playListening(0.62));
-    function bindComprehension(kind,questions){
-      if(!questions?.length)return;
-      const check=document.getElementById(kind+"-check");
-      if(!check)return;
-      check.addEventListener("click",()=>{
-        const answers=questions.map((q,i)=>stationHost.querySelector('input[name="'+kind+'-q-'+i+'"]:checked')?.value||"");
-        const correct=questions.filter((q,i)=>answers[i]===q.answer).length;
-        const feedback=document.getElementById(kind+"-feedback");
-        const percentage=Math.round(correct/questions.length*100);
-        feedback.textContent="نتيجتك: "+correct+" من "+questions.length+" ("+percentage+"%). "+(percentage>=80?"ممتاز! حققت هدف المحطة.":"راجع النص أو استمع مرة أخرى ثم حاول.");
-        feedback.className=percentage>=80?"grammar-correct":"grammar-try-again";
-        if(percentage>=80) markStationCompleted(lesson,kind);
-      });
-    }
-    bindComprehension("reading",typeof readingQuestionsActive!=="undefined"?readingQuestionsActive:[]);
-    bindComprehension("listening",typeof listeningQuestionsActive!=="undefined"?listeningQuestionsActive:[]);
+    const readingBegin=document.getElementById("reading-begin");
+    if(readingBegin)readingBegin.addEventListener("click",()=>{readingIndex=0;renderStation(lesson);});
+    const readingFinish=document.getElementById("reading-finish");
+    if(readingFinish)readingFinish.addEventListener("click",()=>{stationMenuOpen=true;renderStation(lesson);});
+    stationHost.querySelectorAll("[data-reading-answer]").forEach(option=>option.addEventListener("click",()=>{
+      const q=lesson.readingQuestions?.[readingIndex],feedback=document.getElementById("reading-feedback");if(!q||!feedback)return;
+      if(option.dataset.readingAnswer===q.answer){stationHost.querySelectorAll("[data-reading-answer]").forEach(btn=>{btn.disabled=true;btn.classList.toggle("correct",btn===option);});feedback.textContent="إجابة صحيحة! أحسنت.";feedback.className="grammar-correct";const next=document.getElementById("reading-question-next");if(next)next.hidden=false;}
+      else{option.disabled=true;option.classList.add("incorrect");feedback.textContent="ليست الإجابة الصحيحة. أعد قراءة النص وحاول خيارًا آخر.";feedback.className="grammar-try-again";}
+    }));
+    const readingQuestionNext=document.getElementById("reading-question-next");
+    if(readingQuestionNext)readingQuestionNext.addEventListener("click",()=>{readingIndex++;if(readingIndex>=lesson.readingQuestions.length)markStationCompleted(lesson,"reading");renderStation(lesson);});
+    const playListening=(rate)=>{if(!("speechSynthesis" in window)){alert("ميزة الصوت غير متاحة في هذا المتصفح.");return;}window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(lesson.listening||"");utterance.lang="en-US";utterance.rate=rate;utterance.onend=()=>{listeningReady=true;renderStation(lesson);};window.speechSynthesis.speak(utterance);};
+    const listen=document.getElementById("station-listen");if(listen)listen.addEventListener("click",()=>playListening(0.88));
+    const listenSlow=document.getElementById("station-listen-slow");if(listenSlow)listenSlow.addEventListener("click",()=>playListening(0.62));
+    const listenAgain=document.getElementById("station-listen-again");if(listenAgain)listenAgain.addEventListener("click",()=>playListening(0.88));
+    stationHost.querySelectorAll("[data-listening-answer]").forEach(option=>option.addEventListener("click",()=>{
+      const q=lesson.listeningQuestions?.[listeningQuestionIndex],feedback=document.getElementById("listening-feedback");if(!q||!feedback)return;
+      if(option.dataset.listeningAnswer===q.answer){stationHost.querySelectorAll("[data-listening-answer]").forEach(btn=>{btn.disabled=true;btn.classList.toggle("correct",btn===option);});feedback.textContent="إجابة صحيحة! فهمت ما سمعته.";feedback.className="grammar-correct";const next=document.getElementById("listening-question-next");if(next)next.hidden=false;}
+      else{option.disabled=true;option.classList.add("incorrect");feedback.textContent="حاول مرة أخرى. أعد الاستماع إذا احتجت.";feedback.className="grammar-try-again";}
+    }));
+    const listeningQuestionNext=document.getElementById("listening-question-next");
+    if(listeningQuestionNext)listeningQuestionNext.addEventListener("click",()=>{listeningQuestionIndex++;if(listeningQuestionIndex>=lesson.listeningQuestions.length)markStationCompleted(lesson,"listening");renderStation(lesson);});
+    const listeningFinish=document.getElementById("listening-finish");
+    if(listeningFinish)listeningFinish.addEventListener("click",()=>{stationMenuOpen=true;renderStation(lesson);});
     async function saveProductionWork(type) {
       const isWriting = type === "writing";
       const field = document.getElementById(isWriting ? "station-writing-answer" : "station-speaking-notes");
@@ -556,7 +572,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
     dayLabel.textContent = "اليوم " + (currentIndex + 1) + " من 28";
     lessonTitle.textContent = lesson.title;
     lessonGoal.textContent = week.focus;
-    stationIndex = 0; stationMenuOpen = true; vocabIndex = 0; vocabPassedIndices = new Set(); readingIndex = 0; listeningReady = false; grammarDrillIndex = 0; grammarSlideIndex = 0; grammarAnswered = false; writingTaskIndex = 0; writingCompletedSentences = [];
+    stationIndex = 0; stationMenuOpen = true; vocabIndex = 0; vocabPassedIndices = new Set(); readingIndex = -1; listeningQuestionIndex = 0; listeningReady = false; grammarDrillIndex = 0; grammarSlideIndex = 0; grammarAnswered = false; writingTaskIndex = 0; writingCompletedSentences = [];
     const selectedLessonId = "day-" + String(currentIndex + 1).padStart(2, "0");
     assessmentPassed = currentIndex < completed || assessmentSummaries[selectedLessonId]?.passed === true;
     stationStatus.textContent = assessmentPassed ? "هذا اليوم مسجل ضمن إنجازاتك السابقة." : "أكمل المحطات ثم اجتز الاختبار بنسبة 80% على الأقل.";
