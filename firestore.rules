@@ -505,7 +505,7 @@ service cloud.firestore {
         && request.resource.data.expiresAt is timestamp
         && request.resource.data.expiresAt > request.time
         && request.resource.data.learnerId is string
-        && exists(/databases/$(database)/documents/learners/$(request.resource.data.learnerId));
+        && existsAfter(/databases/$(database)/documents/learners/$(request.resource.data.learnerId));
       allow get: if isAdmin()
         || (signedIn()
           && resource.data.status == 'pending'
