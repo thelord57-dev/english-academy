@@ -127,6 +127,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
   let readingIndex = 0;
   let listeningReady = false;
   let grammarDrillIndex = 0;
+  let writingTaskIndex = 0;
   let grammarAnswered = false;
   let assessmentPassed = false;
   let assessmentSummaries = {};
@@ -346,7 +347,19 @@ async function renderLearningPlan(studentId, uid, parentUid) {
     } else if (station.kind === "speaking") {
       body = `<div class="station-content production-station"><p>${escapeHtml(lesson.speak)}</p><div class="production-prompt">🎙️ تحدث بصوت مسموع لمدة 30–60 ثانية. بعد التحدث، دوّن الكلمات أو الجمل التي استخدمتها لتراجعها لاحقًا.</div><label for="station-speaking-notes">ملاحظاتي بعد التحدث</label><textarea id="station-speaking-notes" rows="3" maxlength="5000" placeholder="اكتب ملخصًا قصيرًا لما قلته..."></textarea><button type="button" id="station-save-speaking" class="learning-complete">حفظ ملاحظات التحدث</button><p id="station-speaking-feedback" aria-live="polite"></p><p class="station-tip">هذا حفظ للتأمل الذاتي وليس تسجيلًا صوتيًا أو تقييمًا آليًا للنطق.</p></div>`;
     } else if (station.kind === "writing") {
-      body = `<div class="station-content production-station"><p>${escapeHtml(lesson.task)}</p><label for="station-writing-answer">مساحة الكتابة</label><textarea id="station-writing-answer" rows="6" maxlength="5000" placeholder="اكتب إجابتك هنا..."></textarea><button type="button" id="station-save-writing" class="learning-complete">حفظ كتابتي لولي الأمر</button><p id="station-writing-feedback" aria-live="polite"></p><p class="station-tip">يمكنك تعديل إجابتك وحفظ نسخة أحدث. ستظهر آخر نسخة محفوظة في لوحة ولي الأمر.</p></div>`;
+      if (plan.level === "A1" && lesson.title === "Introducing yourself") {
+        const tasks = [
+          {words:["name","My","is","Amer","."],answer:"My name is Amer.",translation:"اسمي عامر."},
+          {words:["live","I","in","Dammam","."],answer:"I live in Dammam.",translation:"أنا أعيش في الدمام."},
+          {words:["student","a","am","I","."],answer:"I am a student.",translation:"أنا طالب."}
+        ];
+        const task = tasks[writingTaskIndex];
+        body = `<div class="station-content production-station"><span class="grammar-kicker">رتّب الكلمات لتكوين جملة · ${writingTaskIndex+1} من ${tasks.length}</span><p>${escapeHtml(task.translation)}</p><div class="word-bank" id="writing-word-bank">${task.words.slice().sort(()=>0.5-Math.random()).map((word,i)=>`<button type="button" draggable="true" class="draggable-word" data-word="${escapeHtml(word)}">${escapeHtml(word)}</button>`).join("")}</div><div class="word-drop-zone" id="writing-drop-zone" aria-label="منطقة ترتيب الكلمات"><span>اسحب الكلمات إلى هنا أو انقر عليها بالترتيب</span></div><p id="writing-order-feedback" aria-live="polite"></p><textarea id="station-writing-answer" hidden maxlength="5000"></textarea><button type="button" id="writing-next-task" class="learning-complete" hidden>${writingTaskIndex===tasks.length-1?"أنهيت التمرين ✓":"الجملة التالية ←"}</button><button type="button" id="station-save-writing" class="learning-secondary" disabled>حفظ عملي لولي الأمر</button><p id="station-writing-feedback" aria-live="polite"></p><p class="station-tip">يمكنك ترتيب الكلمات بالسحب والإفلات أو بالنقر، وهذا النشاط مناسب للتأسيس قبل الكتابة الحرة.</p></div>`;
+        var writingTaskAnswer = task.answer;
+      } else {
+        body = `<div class="station-content production-station"><p>${escapeHtml(lesson.task)}</p><label for="station-writing-answer">مساحة الكتابة</label><textarea id="station-writing-answer" rows="6" maxlength="5000" placeholder="اكتب إجابتك هنا..."></textarea><button type="button" id="station-save-writing" class="learning-complete">حفظ كتابتي لولي الأمر</button><p id="station-writing-feedback" aria-live="polite"></p><p class="station-tip">ستظهر آخر نسخة محفوظة في لوحة ولي الأمر.</p></div>`;
+        var writingTaskAnswer = null;
+      }
     } else {
       activeQuestions = Array.isArray(lesson.reviewQuestions) ? lesson.reviewQuestions : [];
       body = activeQuestions.length ? `<div class="station-quiz"><p>اختبار مراجعة مبني على محتوى هذا الدرس ومفاتيح إجابة معتمدة. تحتاج إلى 80% على الأقل لاجتيازه.</p>${activeQuestions.map((q,i)=>`
@@ -477,6 +490,48 @@ async function renderLearningPlan(studentId, uid, parentUid) {
         saveButton.textContent = isWriting ? "حفظ كتابتي لولي الأمر" : "حفظ ملاحظات التحدث";
       }
     }
+    const writingBank=document.getElementById("writing-word-bank");
+    const writingZone=document.getElementById("writing-drop-zone");
+    const writingFeedback=document.getElementById("writing-order-feedback");
+    const writingAnswerField=document.getElementById("station-writing-answer");
+    const writingSave=document.getElementById("station-save-writing");
+    let orderedWritingWords=[];
+    function updateWritingOrder(){
+      if(!writingZone)return;
+      writingZone.innerHTML=orderedWritingWords.length?orderedWritingWords.map(word=>`<span class="ordered-word" dir="ltr">${escapeHtml(word)}</span>`).join(""):'<span>اسحب الكلمات إلى هنا أو انقر عليها بالترتيب</span>';
+      const sentence=orderedWritingWords.join(" ").replace(/\s+([.,!?])/g,"$1");
+      if(writingAnswerField)writingAnswerField.value=sentence;
+      const complete=sentence===writingTaskAnswer;
+      if(complete){
+        writingFeedback.textContent="أحسنت! رتبت الكلمات لتكوين جملة صحيحة. 🌟";
+        writingFeedback.className="grammar-correct";
+        const next=document.getElementById("writing-next-task");if(next)next.hidden=false;
+        if(writingSave)writingSave.disabled=false;
+      }else{
+        writingFeedback.textContent=orderedWritingWords.length?"واصل ترتيب الكلمات.":"";
+        writingFeedback.className="grammar-try-again";
+      }
+    }
+    if(writingBank && writingZone){
+      writingBank.querySelectorAll(".draggable-word").forEach(wordButton=>{
+        wordButton.addEventListener("click",()=>{
+          if(wordButton.disabled)return;
+          orderedWritingWords.push(wordButton.dataset.word);wordButton.disabled=true;updateWritingOrder();
+        });
+        wordButton.addEventListener("dragstart",event=>event.dataTransfer.setData("text/plain",wordButton.dataset.word));
+      });
+      writingZone.addEventListener("dragover",event=>event.preventDefault());
+      writingZone.addEventListener("drop",event=>{
+        event.preventDefault();const word=event.dataTransfer.getData("text/plain");
+        const source=[...writingBank.querySelectorAll(".draggable-word")].find(button=>button.dataset.word===word&&!button.disabled);
+        if(source){orderedWritingWords.push(word);source.disabled=true;updateWritingOrder();}
+      });
+    }
+    const writingNextTask=document.getElementById("writing-next-task");
+    if(writingNextTask)writingNextTask.addEventListener("click",()=>{
+      if(writingTaskIndex<2){writingTaskIndex++;renderStation(lesson);}
+      else {stationMenuOpen=true;renderStation(lesson);}
+    });
     const saveWriting = document.getElementById("station-save-writing");
     if (saveWriting) saveWriting.addEventListener("click", () => saveProductionWork("writing"));
     const saveSpeaking = document.getElementById("station-save-speaking");
@@ -553,7 +608,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
     dayLabel.textContent = "اليوم " + (currentIndex + 1) + " من 28";
     lessonTitle.textContent = lesson.title;
     lessonGoal.textContent = week.focus;
-    stationIndex = 0; stationMenuOpen = true; vocabIndex = 0; readingIndex = 0; listeningReady = false; grammarDrillIndex = 0; grammarAnswered = false;
+    stationIndex = 0; stationMenuOpen = true; vocabIndex = 0; readingIndex = 0; listeningReady = false; grammarDrillIndex = 0; grammarAnswered = false; writingTaskIndex = 0;
     const selectedLessonId = "day-" + String(currentIndex + 1).padStart(2, "0");
     assessmentPassed = currentIndex < completed || assessmentSummaries[selectedLessonId]?.passed === true;
     stationStatus.textContent = assessmentPassed ? "هذا اليوم مسجل ضمن إنجازاتك السابقة." : "أكمل المحطات ثم اجتز الاختبار بنسبة 80% على الأقل.";
