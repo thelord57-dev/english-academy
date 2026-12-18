@@ -183,7 +183,7 @@ async function loadStudentProfiles(user) {
               activeCalendarDays.add(activeKey);
               if (activeKey === todayKey) activityToday = true;
             }
-            (activity.stationVisits || []).forEach(kind => {
+            (activity.stationCompleted || []).forEach(kind => {
               if (Object.prototype.hasOwnProperty.call(stationDayCounts,kind)) stationDayCounts[kind] += 1;
             });
           });
@@ -264,9 +264,9 @@ async function loadStudentProfiles(user) {
             </div>
             <p>الدروس المكتملة: <strong>${completedLessons === null ? "—" : completedLessons + " من 28"}</strong> · الدروس التي بدأها: <strong>${startedLessons}</strong></p>
             <div class="parent-station-coverage">
-              ${Object.entries({vocabulary:"المفردات",grammar:"القواعد",reading:"القراءة",listening:"الاستماع",speaking:"النطق",writing:"الكتابة",quiz:"المراجعة"}).map(([key,label])=>`<span>${label}: <b>${stationDayCounts[key]} درسًا</b></span>`).join("")}
+              ${Object.entries({vocabulary:"المفردات",grammar:"القواعد",reading:"القراءة",listening:"الاستماع",speaking:"النطق",writing:"الكتابة",quiz:"المراجعة"}).map(([key,label])=>{const pct=startedLessons?Math.round(stationDayCounts[key]/startedLessons*100):0;return `<span>${label}: <b>${stationDayCounts[key]} من ${startedLessons} · ${pct}%</b></span>`;}).join("")}
             </div>
-            <small>يُسجّل الحضور عند بدء نشاط تعليمي داخل الدرس، وليس بمجرد فتح صفحة تسجيل الدخول. وعدد الأيام لا يعني إكمال الدرس أو إتقانه.</small>
+            <small>النسب هنا تقيس إنجاز أنشطة المحطة في الدروس التي بدأها الطالب، وليست درجة إتقان نهائية. يُسجّل الحضور عند بدء نشاط تعليمي داخل الدرس، وليس بمجرد فتح صفحة تسجيل الدخول.</small>
           </section>
           ${skillSummary}
           ${workSummary}
