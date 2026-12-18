@@ -162,6 +162,7 @@ async function loadStudentProfiles(user) {
       let recentWork = [];
       let activityDays = 0;
       let startedLessons = 0;
+      let activityDataAvailable = false;
       let activityToday = false;
       let lastActiveAt = null;
       const activeCalendarDays = new Set();
@@ -171,6 +172,7 @@ async function loadStudentProfiles(user) {
           const activitySnapshot = await getDocs(
             collection(db, "parents", user.uid, "students", student.id, "learningPlanVersions", "foundation-v2", "activity")
           );
+          activityDataAvailable = true;
           startedLessons = activitySnapshot.size;
           const now = new Date();
           const todayKey = [now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");
@@ -258,13 +260,13 @@ async function loadStudentProfiles(user) {
           <section class="parent-activity-panel">
             <h6>الحضور والنشاط التعليمي</h6>
             <div class="parent-activity-metrics">
-              <div><span>بدأ نشاطًا اليوم؟</span><strong class="${activityToday ? "activity-present" : "activity-absent"}">${activityToday ? "نعم" : "لا"}</strong></div>
-              <div><span>أيام التعلم المسجلة</span><strong>${activityDays}</strong></div>
-              <div><span>آخر نشاط مسجل</span><strong>${lastActiveAt ? lastActiveAt.toLocaleString("ar-SA",{dateStyle:"medium",timeStyle:"short"}) : "لا يوجد"}</strong></div>
+              <div><span>بدأ نشاطًا اليوم؟</span><strong class="${activityToday ? "activity-present" : "activity-absent"}">${activityToday ? "نعم" : activityDataAvailable ? "لا" : "—"}</strong></div>
+              <div><span>أيام التعلم المسجلة</span><strong>${activityDataAvailable ? activityDays : "—"}</strong></div>
+              <div><span>آخر نشاط مسجل</span><strong>${lastActiveAt ? lastActiveAt.toLocaleString("ar-SA",{dateStyle:"medium",timeStyle:"short"}) : activityDataAvailable ? "لا يوجد" : "بانتظار تفعيل التسجيل"}</strong></div>
             </div>
-            <p>الدروس المكتملة: <strong>${completedLessons === null ? "—" : completedLessons + " من 28"}</strong> · الدروس التي بدأها: <strong>${startedLessons}</strong></p>
+            <p>الدروس المكتملة: <strong>${completedLessons === null ? "—" : completedLessons + " من 28"}</strong> · الدروس التي بدأها: <strong>${activityDataAvailable ? startedLessons : "—"}</strong></p>
             <div class="parent-station-coverage">
-              ${Object.entries({vocabulary:"المفردات",grammar:"القواعد",reading:"القراءة",listening:"الاستماع",speaking:"النطق",writing:"الكتابة",quiz:"المراجعة"}).map(([key,label])=>{const pct=startedLessons?Math.round(stationDayCounts[key]/startedLessons*100):0;return `<span>${label}: <b>${stationDayCounts[key]} من ${startedLessons} · ${pct}%</b></span>`;}).join("")}
+              ${Object.entries({vocabulary:"المفردات",grammar:"القواعد",reading:"القراءة",listening:"الاستماع",speaking:"النطق",writing:"الكتابة",quiz:"المراجعة"}).map(([key,label])=>{const pct=startedLessons?Math.round(stationDayCounts[key]/startedLessons*100):0;return `<span>${label}: <b>${activityDataAvailable ? stationDayCounts[key] + " من " + startedLessons + " · " + pct + "%" : "—"}</b></span>`;}).join("")}
             </div>
             <small>النسب هنا تقيس إنجاز أنشطة المحطة في الدروس التي بدأها الطالب، وليست درجة إتقان نهائية. يُسجّل الحضور عند بدء نشاط تعليمي داخل الدرس، وليس بمجرد فتح صفحة تسجيل الدخول.</small>
           </section>
