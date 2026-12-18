@@ -161,6 +161,7 @@ async function loadStudentProfiles(user) {
       let masteryAverage = null;
       let recentWork = [];
       let activityDays = 0;
+      let startedLessons = 0;
       let activityToday = false;
       let lastActiveAt = null;
       const activeCalendarDays = new Set();
@@ -170,6 +171,7 @@ async function loadStudentProfiles(user) {
           const activitySnapshot = await getDocs(
             collection(db, "parents", user.uid, "students", student.id, "learningPlanVersions", "foundation-v2", "activity")
           );
+          startedLessons = activitySnapshot.size;
           const now = new Date();
           const todayKey = [now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");
           activitySnapshot.docs.forEach(activityDoc => {
@@ -256,13 +258,13 @@ async function loadStudentProfiles(user) {
           <section class="parent-activity-panel">
             <h6>الحضور والنشاط التعليمي</h6>
             <div class="parent-activity-metrics">
-              <div><span>دخل اليوم؟</span><strong class="${activityToday ? "activity-present" : "activity-absent"}">${activityToday ? "نعم" : "لا"}</strong></div>
-              <div><span>أيام دخل فيها</span><strong>${activityDays}</strong></div>
+              <div><span>بدأ نشاطًا اليوم؟</span><strong class="${activityToday ? "activity-present" : "activity-absent"}">${activityToday ? "نعم" : "لا"}</strong></div>
+              <div><span>أيام التعلم المسجلة</span><strong>${activityDays}</strong></div>
               <div><span>آخر نشاط مسجل</span><strong>${lastActiveAt ? lastActiveAt.toLocaleString("ar-SA",{dateStyle:"medium",timeStyle:"short"}) : "لا يوجد"}</strong></div>
             </div>
-            <p>الدروس المكتملة: <strong>${completedLessons === null ? "—" : completedLessons + " من 28"}</strong> · أيام بدأ فيها التعلم: <strong>${activityDays}</strong></p>
+            <p>الدروس المكتملة: <strong>${completedLessons === null ? "—" : completedLessons + " من 28"}</strong> · الدروس التي بدأها: <strong>${startedLessons}</strong></p>
             <div class="parent-station-coverage">
-              ${Object.entries({vocabulary:"المفردات",grammar:"القواعد",reading:"القراءة",listening:"الاستماع",speaking:"النطق",writing:"الكتابة",quiz:"المراجعة"}).map(([key,label])=>`<span>${label}: <b>${stationDayCounts[key]} يومًا</b></span>`).join("")}
+              ${Object.entries({vocabulary:"المفردات",grammar:"القواعد",reading:"القراءة",listening:"الاستماع",speaking:"النطق",writing:"الكتابة",quiz:"المراجعة"}).map(([key,label])=>`<span>${label}: <b>${stationDayCounts[key]} درسًا</b></span>`).join("")}
             </div>
             <small>يُسجّل الحضور عند بدء نشاط تعليمي داخل الدرس، وليس بمجرد فتح صفحة تسجيل الدخول. وعدد الأيام لا يعني إكمال الدرس أو إتقانه.</small>
           </section>
