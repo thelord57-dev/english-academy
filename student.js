@@ -213,8 +213,10 @@ async function renderLearningPlan(studentId, uid, parentUid) {
         if (completedStation) payload.stationCompleted = arrayUnion(stationKind);
       }
       await setDoc(activityRef, payload, {merge:true});
+      return true;
     } catch (error) {
       console.warn("Daily learning activity could not be recorded:", error);
+      return false;
     }
   }
   let activityWriteReady = Promise.resolve();
@@ -241,10 +243,14 @@ async function renderLearningPlan(studentId, uid, parentUid) {
     }
   }
   async function markStationCompleted(lesson, stationKind) {
-    completedStations.add(stationKind);
     await activityWriteReady;
-    await updateLearningActivity(lesson, stationKind, true);
-    updateCompletionGate(lesson);
+    const saved = await updateLearningActivity(lesson, stationKind, true);
+    if (saved) {
+      completedStations.add(stationKind);
+      updateCompletionGate(lesson);
+    } else {
+      stationStatus.textContent = "تعذر حفظ إكمال هذه المحطة. تحقق من الاتصال ثم أعد المحاولة.";
+    }
   }
 
   function buildDailyQuestions(lesson) {
