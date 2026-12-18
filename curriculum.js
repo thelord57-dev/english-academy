@@ -97,6 +97,14 @@ export const learningPlans = {
             {prompt:"What colour is the speaker's bag?",options:["Blue","Red","Green"],answer:"Blue"},
             {prompt:"What does the teacher have?",options:["A computer","A ruler","A football"],answer:"A computer"},
             {prompt:"What is orange?",options:["The pencil case","The school bag","The book"],answer:"The pencil case"}
+          ],
+          reviewQuestions:[
+            {prompt:"I have ___ pencil.",options:["a","an","the"],answer:"a"},
+            {prompt:"This is ___ eraser.",options:["a","an","the"],answer:"an"},
+            {prompt:"Choose the correct sentence.",options:["She has an book.","She has a book.","She has a apple."],answer:"She has a book."},
+            {prompt:"There is ___ orange in my bag.",options:["a","an","the"],answer:"an"},
+            {prompt:"Choose the correct sentence.",options:["It is an ruler.","It is a ruler.","It is an book."],answer:"It is a ruler."},
+            {prompt:"Which sentence uses a/an correctly?",options:["This is an apple.","This is a apple.","This is an pencil."],answer:"This is an apple."}
           ]},
         {title:"Family and possessive adjectives",words:"father (أب) · mother (أم) · brother (أخ) · sister (أخت)",grammar:"my, your, his, her, our, their قبل الاسم: my brother.",reading:"This is my family. My father is kind. My mother likes reading. I have one brother and one sister. Our home is in Dammam.",listening:"Her name is Sara. His name is Ali. Their children are students.",listeningQuestions:[{"prompt":"What is the girl's name?","options":["Sara","Maha","Noura"],"answer":"Sara"},{"prompt":"Who are Ali and Sara?","options":["Parents of students","Teachers at school","Their children are students"],"answer":"Their children are students"}],speak:"تحدث عن شخصين من أسرتك بجمل بسيطة.",task:"اكتب 5 جمل مستخدمًا my/his/her/our.",check:"Ali has a sister. ___ sister is ten. (His / Her)."},
         {title:"Daily routines and present simple",words:"wake up (يستيقظ) · go (يذهب) · study (يدرس) · sleep (ينام)",grammar:"المضارع البسيط للعادات. أضف s مع he/she/it: He plays.",reading:"I wake up at six. I go to school in the morning. I study English after lunch. I play with my friends and sleep at nine.",listening:"Amer gets up early. He eats breakfast and goes to school. He studies in the afternoon.",listeningQuestions:[{"prompt":"When does Amer get up?","options":["Early","Late at night","At lunchtime"],"answer":"Early"},{"prompt":"What does Amer do after breakfast?","options":["He goes to school","He plays football","He watches TV"],"answer":"He goes to school"}],speak:"صف يومك باستخدام 5 أفعال.",task:"اكتب 5 جمل عن روتينك اليومي.",check:"She ___ to school every day. (go / goes)."},
