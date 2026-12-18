@@ -205,8 +205,12 @@ async function renderLearningPlan(studentId, uid, parentUid) {
       if (!existing.exists()) {
         payload.firstAccessAt = serverTimestamp();
         payload.stationCompleted = completedStation ? [stationKind] : [];
-      } else if (completedStation) {
-        payload.stationCompleted = arrayUnion(stationKind);
+      } else {
+        // Older activity documents may predate the completion field.
+        payload.stationCompleted = Array.isArray(existing.data().stationCompleted)
+          ? existing.data().stationCompleted
+          : [];
+        if (completedStation) payload.stationCompleted = arrayUnion(stationKind);
       }
       await setDoc(activityRef, payload, {merge:true});
     } catch (error) {
