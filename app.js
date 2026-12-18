@@ -163,26 +163,32 @@ async function loadStudentProfiles(user) {
       let activityDays = 0;
       let activityToday = false;
       let lastActiveAt = null;
+      const activeCalendarDays = new Set();
       const stationDayCounts = {vocabulary:0,grammar:0,reading:0,listening:0,speaking:0,writing:0,quiz:0};
       try {
-        const activitySnapshot = await getDocs(
-          collection(db, "parents", user.uid, "students", student.id, "learningPlanVersions", "foundation-v2", "activity")
-        );
-        activityDays = activitySnapshot.size;
-        const now = new Date();
-        const todayKey = [now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");
-        activitySnapshot.docs.forEach(activityDoc => {
-          const activity = activityDoc.data();
-          const activeDate = activity.lastActiveAt?.toDate?.();
-          if (activeDate) {
-            if (!lastActiveAt || activeDate > lastActiveAt) lastActiveAt = activeDate;
-            const activeKey = [activeDate.getFullYear(),String(activeDate.getMonth()+1).padStart(2,"0"),String(activeDate.getDate()).padStart(2,"0")].join("-");
-            if (activeKey === todayKey) activityToday = true;
-          }
-          (activity.stationVisits || []).forEach(kind => {
-            if (Object.prototype.hasOwnProperty.call(stationDayCounts,kind)) stationDayCounts[kind] += 1;
+        try {
+          const activitySnapshot = await getDocs(
+            collection(db, "parents", user.uid, "students", student.id, "learningPlanVersions", "foundation-v2", "activity")
+          );
+          const now = new Date();
+          const todayKey = [now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");
+          activitySnapshot.docs.forEach(activityDoc => {
+            const activity = activityDoc.data();
+            const activeDate = activity.lastActiveAt?.toDate?.();
+            if (activeDate) {
+              if (!lastActiveAt || activeDate > lastActiveAt) lastActiveAt = activeDate;
+              const activeKey = [activeDate.getFullYear(),String(activeDate.getMonth()+1).padStart(2,"0"),String(activeDate.getDate()).padStart(2,"0")].join("-");
+              activeCalendarDays.add(activeKey);
+              if (activeKey === todayKey) activityToday = true;
+            }
+            (activity.stationVisits || []).forEach(kind => {
+              if (Object.prototype.hasOwnProperty.call(stationDayCounts,kind)) stationDayCounts[kind] += 1;
+            });
           });
-        });
+          activityDays = activeCalendarDays.size;
+        } catch (activityError) {
+          console.warn("Daily attendance is not readable yet; publish the activity rules:", activityError);
+        }
         const progressSnapshot = await getDocs(
           collection(db, "parents", user.uid, "students", student.id, "learningPlanVersions", "foundation-v2", "progress")
         );
