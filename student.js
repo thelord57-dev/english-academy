@@ -136,6 +136,8 @@ async function renderLearningPlan(studentId, uid, parentUid) {
   let writingCompletedSentences = [];
   let grammarAnswered = false;
   let assessmentPassed = false;
+  let completedStations = new Set();
+  let visitedStations = new Set();
   let assessmentSummaries = {};
 
 
@@ -216,9 +218,29 @@ async function renderLearningPlan(studentId, uid, parentUid) {
     activityWriteReady = updateLearningActivity(lesson, stationKind, false);
     return activityWriteReady;
   }
+  function updateCompletionGate(lesson) {
+    const required = ["vocabulary","grammar","reading","listening","speaking","writing","quiz"];
+    const missing = required.filter(kind => !completedStations.has(kind));
+    const ready = assessmentPassed && missing.length === 0;
+    completeButton.disabled = currentIndex !== completed || completed >= 28 || !ready;
+    if (currentIndex < completed) {
+      stationStatus.textContent = "هذا اليوم مكتمل ومحفوظ سابقًا.";
+      return;
+    }
+    if (!ready) {
+      const labels = {vocabulary:"المفردات",grammar:"القواعد",reading:"القراءة",listening:"الاستماع",speaking:"النطق",writing:"الكتابة",quiz:"اختبار المراجعة"};
+      const remaining = missing.map(kind=>labels[kind]);
+      if (!assessmentPassed) remaining.push("اجتياز اختبار المراجعة");
+      stationStatus.textContent = "اليوم غير مكتمل بعد. المتبقي: " + remaining.join("، ") + ".";
+    } else {
+      stationStatus.textContent = "أكملت جميع المحطات واجتزت الاختبار. يمكنك تسجيل إنجاز اليوم.";
+    }
+  }
   async function markStationCompleted(lesson, stationKind) {
+    completedStations.add(stationKind);
     await activityWriteReady;
-    return updateLearningActivity(lesson, stationKind, true);
+    await updateLearningActivity(lesson, stationKind, true);
+    updateCompletionGate(lesson);
   }
 
   function buildDailyQuestions(lesson) {
@@ -236,7 +258,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
         <div class="station-menu-intro"><span class="grammar-kicker">YOUR DAILY LEARNING JOURNEY</span><h3>اختر محطتك التعليمية</h3><p>تنقّل بحرية بين المحطات، ويمكنك العودة إلى أي محطة في أي وقت.</p></div>
         <div class="station-menu-grid">${stations.map((item,i)=>`
           <button type="button" class="station-menu-card" data-station-index="${i}">
-            <span class="station-menu-icon">${item.icon}</span><strong dir="ltr">${item.name}</strong><span>${item.label}</span><small>${item.time}</small>
+            <span class="station-menu-icon">${item.icon}</span><strong dir="ltr">${item.name}</strong><span>${item.label}</span><small class="station-card-status">${completedStations.has(item.kind)?"مكتملة ✓":visitedStations.has(item.kind)?"بدأت · لم تكتمل":"لم تبدأ بعد"}</small><small>${item.time}</small>
           </button>`).join("")}</div>
         <p class="station-menu-footnote">إكمال المحطة لا يعني إتقانها؛ يظهر الإتقان بعد التدريب والتقييم المعتمد.</p>`;
       stationHost.querySelectorAll("[data-station-index]").forEach(button=>button.addEventListener("click",()=>{
@@ -248,6 +270,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
       return;
     }
     const station = stations[stationIndex];
+    visitedStations.add(station.kind);
     recordLearningActivity(lesson, station.kind);
     const words = parseWords(lesson);
     if (!words.length) {
@@ -380,7 +403,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
     } else if (station.kind === "quiz") {
       activeQuestions = Array.isArray(lesson.reviewQuestions) ? lesson.reviewQuestions : [];
       body = activeQuestions.length ? `<div class="station-quiz"><p>اختبار مراجعة مبني على محتوى هذا الدرس ومفاتيح إجابة معتمدة. تحتاج إلى 80% على الأقل لاجتيازه.</p>${activeQuestions.map((q,i)=>`
-        <fieldset class="station-question"><legend>${i+1}. ${escapeHtml(q.prompt)}</legend>${q.options.map(option=>`<label><input type="radio" name="station-q-${i}" value="${escapeHtml(option)}"> ${escapeHtml(option)}</label>`).join("")}</fieldset>`).join("")}<button type="button" id="station-submit-quiz" class="learning-complete">تصحيح الاختبار</button><p id="station-quiz-result" aria-live="polite"></p></div>` : `<div class="station-content"><h3>اختبار المراجعة قيد الإعداد</h3><p>لم تُعتمد أسئلة هذا اليوم ومفاتيحها بعد. لن نضع اختبارًا تخمينيًا أو نسجل إتقانًا دون تحقق علمي.</p></div>`;
+        <fieldset class="station-question"><legend>${i+1}. ${escapeHtml(q.prompt)}</legend>${q.options.map(option=>`<label><input type="radio" name="station-q-${i}" value="${escapeHtml(option)}"> ${escapeHtml(option)}</label>`).join("")}</fieldset>`).join("")}<button type="button" id="station-submit-quiz" class="learning-complete">تصحيح الاختبار</button><div id="station-quiz-result" class="station-quiz-result" aria-live="polite"></div></div>` : `<div class="station-content"><h3>اختبار المراجعة قيد الإعداد</h3><p>لم تُعتمد أسئلة هذا اليوم ومفاتيحها بعد. لن نضع اختبارًا تخمينيًا أو نسجل إتقانًا دون تحقق علمي.</p></div>`;
     } else {
       const customContent = lesson.stationContent?.[station.kind] || {};
       body = `<div class="station-content"><h3>${escapeHtml(station.label || station.name)}</h3><p>${escapeHtml(customContent.description || station.description || "هذه محطة إضافية قابلة للتخصيص. سيُضاف محتواها وأنشطتها بعد اعتماد أهدافها التعليمية.")}</p></div>`;
@@ -529,7 +552,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
       const answers=activeQuestions.map((q,i)=>stationHost.querySelector('input[name="station-q-'+i+'"]:checked')?.value||"");
       const score=activeQuestions.filter((q,i)=>answers[i]===q.answer).length;
       const percent=Math.round(score/activeQuestions.length*100);
-      result.textContent=`نتيجتك: ${score} من ${activeQuestions.length} — ${percent}%.`;
+      result.innerHTML=`<div class="quiz-score-panel"><strong>${score}<span> / ${activeQuestions.length}</span></strong><b>${percent}%</b><small>نتيجة الاختبار</small></div>`;
       const lessonId="day-"+String(currentIndex+1).padStart(2,"0");
       const attemptId="attempt-"+Date.now();
       try{
@@ -541,7 +564,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
           passed:percent>=80,createdAt:serverTimestamp()
         });
         if(percent<80){
-          result.textContent+=" لم تصل بعد إلى 80%. حُفظت إجاباتك لتراجعها، ثم أعد المحاولة.";
+          result.insertAdjacentHTML("beforeend",'<p class="quiz-result-message quiz-result-retry">لم تصل بعد إلى 80%. حُفظت إجاباتك لتراجعها، ثم أعد المحاولة.</p>');
           return;
         }
         const previousSummary = assessmentSummaries[lessonId] || {};
@@ -555,9 +578,8 @@ async function renderLearningPlan(studentId, uid, parentUid) {
         assessmentSummaries[lessonId] = summary;
         assessmentPassed=true;
         markStationCompleted(lesson,"quiz");
-        completeButton.disabled=currentIndex!==completed||completed>=28;
-        result.textContent+= " أحسنت! اجتزت الاختبار وحُفظت محاولتك.";
-        stationStatus.textContent="اجتزت اختبار الإتقان بنسبة "+percent+"%. يمكنك الآن تسجيل إنجاز اليوم.";
+        result.insertAdjacentHTML("beforeend",'<p class="quiz-result-message quiz-result-pass">أحسنت! اجتزت الاختبار وحُفظت محاولتك.</p>');
+        updateCompletionGate(lesson);
       }catch(error){console.error("Assessment save failed:",error);result.textContent+=" تعذر حفظ المحاولة؛ حاول مرة أخرى.";}
     });
   }
@@ -572,11 +594,20 @@ async function renderLearningPlan(studentId, uid, parentUid) {
     dayLabel.textContent = "اليوم " + (currentIndex + 1) + " من 28";
     lessonTitle.textContent = lesson.title;
     lessonGoal.textContent = week.focus;
-    stationIndex = 0; stationMenuOpen = true; vocabIndex = 0; vocabPassedIndices = new Set(); readingIndex = -1; listeningQuestionIndex = 0; listeningReady = false; grammarDrillIndex = 0; grammarSlideIndex = 0; grammarAnswered = false; writingTaskIndex = 0; writingCompletedSentences = [];
+    stationIndex = 0; stationMenuOpen = true; vocabIndex = 0; vocabStage = 0; vocabPassedIndices = new Set(); readingIndex = -1; listeningQuestionIndex = 0; listeningReady = false; grammarDrillIndex = 0; grammarSlideIndex = 0; grammarAnswered = false; writingTaskIndex = 0; writingCompletedSentences = []; completedStations = new Set(); visitedStations = new Set();
     const selectedLessonId = "day-" + String(currentIndex + 1).padStart(2, "0");
     assessmentPassed = currentIndex < completed || assessmentSummaries[selectedLessonId]?.passed === true;
     stationStatus.textContent = assessmentPassed ? "هذا اليوم مسجل ضمن إنجازاتك السابقة." : "أكمل المحطات ثم اجتز الاختبار بنسبة 80% على الأقل.";
     renderStation(lesson);
+    getDoc(doc(activityCollection, selectedLessonId)).then(snapshot=>{
+      if(currentIndex!==Number(selectedLessonId.slice(4))-1)return;
+      const data=snapshot.exists()?snapshot.data():{};
+      completedStations=new Set(data.stationCompleted||[]);
+      visitedStations=new Set(data.stationVisits||[]);
+      updateCompletionGate(lesson);
+      if(stationMenuOpen)renderStation(lesson);
+    }).catch(error=>console.warn("Station completion summary unavailable:",error));
+    updateCompletionGate(lesson);
     progress.value = Math.min(completed, 28);
     progressText.textContent = completed + " من 28 يومًا مكتملًا — محفوظ في حسابك";
     if (rewardPoints) rewardPoints.textContent = String(completed * 10);
@@ -601,7 +632,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
     previous.disabled = currentIndex === 0;
     next.disabled = currentIndex === lessons.length - 1;
     completeButton.textContent = currentIndex < completed ? "أُنجز هذا اليوم ✓" : currentIndex > completed ? "أكمل الأيام السابقة أولًا" : "تسجيل إنجاز اليوم";
-    completeButton.disabled = currentIndex !== completed || completed >= 28 || !assessmentPassed;
+    updateCompletionGate(lesson);
   }
 
   weekSelect.addEventListener("change", () => {
