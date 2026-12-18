@@ -130,6 +130,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
   let listeningReady = false;
   let grammarDrillIndex = 0;
   let writingTaskIndex = 0;
+  let writingCompletedSentences = [];
   let grammarAnswered = false;
   let assessmentPassed = false;
   let assessmentSummaries = {};
@@ -446,12 +447,17 @@ async function renderLearningPlan(studentId, uid, parentUid) {
     stationHost.querySelectorAll(".vocab-choice").forEach(choiceButton=>choiceButton.addEventListener("click",()=>{
       const feedback=document.getElementById("vocab-feedback");
       const correct=choiceButton.dataset.choice===vocabItem.meaning;
-      stationHost.querySelectorAll(".vocab-choice").forEach(b=>{b.disabled=true;b.classList.toggle("correct",b.dataset.choice===vocabItem.meaning);});
-      feedback.textContent=correct?"ممتاز! تذكرت المعنى بشكل صحيح 🌟":"لا بأس، الإجابة الصحيحة هي: "+vocabItem.meaning+" — استمع للكلمة مرة أخرى.";
+      if(correct){
+        stationHost.querySelectorAll(".vocab-choice").forEach(b=>{b.disabled=true;b.classList.toggle("correct",b.dataset.choice===vocabItem.meaning);});
+      } else {
+        choiceButton.disabled=true;
+        choiceButton.classList.add("incorrect");
+      }
+      feedback.textContent=correct?"ممتاز! تذكرت المعنى بشكل صحيح 🌟":"ليست هذه المرة. استمع مجددًا وحاول اختيار معنى آخر.";
       feedback.className=correct?"vocab-correct":"vocab-try-again";
       const next=document.getElementById("station-word-next");
       if(correct) vocabPassedIndices.add(vocabIndex);
-      if(next) next.disabled=false;
+      if(next) next.disabled=!correct;
       if(correct && vocabPassedIndices.size>=words.length) markStationCompleted(lesson,"vocabulary");
     }));
     const wordNext=document.getElementById("station-word-next");
@@ -530,9 +536,10 @@ async function renderLearningPlan(studentId, uid, parentUid) {
       if(!writingZone)return;
       writingZone.innerHTML=orderedWritingWords.length?orderedWritingWords.map(word=>`<span class="ordered-word" dir="ltr">${escapeHtml(word)}</span>`).join(""):'<span>اسحب الكلمات إلى هنا أو انقر عليها بالترتيب</span>';
       const sentence=orderedWritingWords.join(" ").replace(/\s+([.,!?])/g,"$1");
-      if(writingAnswerField)writingAnswerField.value=sentence;
       const complete=sentence===writingTaskAnswer;
       if(complete){
+        writingCompletedSentences[writingTaskIndex]=sentence;
+        if(writingAnswerField)writingAnswerField.value=writingCompletedSentences.filter(Boolean).join(" ");
         writingFeedback.textContent="أحسنت! رتبت الكلمات لتكوين جملة صحيحة. 🌟";
         writingFeedback.className="grammar-correct";
         const next=document.getElementById("writing-next-task");if(next)next.hidden=false;
@@ -640,7 +647,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
     dayLabel.textContent = "اليوم " + (currentIndex + 1) + " من 28";
     lessonTitle.textContent = lesson.title;
     lessonGoal.textContent = week.focus;
-    stationIndex = 0; stationMenuOpen = true; vocabIndex = 0; vocabPassedIndices = new Set(); readingIndex = 0; listeningReady = false; grammarDrillIndex = 0; grammarAnswered = false; writingTaskIndex = 0;
+    stationIndex = 0; stationMenuOpen = true; vocabIndex = 0; vocabPassedIndices = new Set(); readingIndex = 0; listeningReady = false; grammarDrillIndex = 0; grammarAnswered = false; writingTaskIndex = 0; writingCompletedSentences = [];
     const selectedLessonId = "day-" + String(currentIndex + 1).padStart(2, "0");
     assessmentPassed = currentIndex < completed || assessmentSummaries[selectedLessonId]?.passed === true;
     stationStatus.textContent = assessmentPassed ? "هذا اليوم مسجل ضمن إنجازاتك السابقة." : "أكمل المحطات ثم اجتز الاختبار بنسبة 80% على الأقل.";
