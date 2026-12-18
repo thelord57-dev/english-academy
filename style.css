@@ -169,3 +169,19 @@ main{max-width:1180px;margin:auto;padding:0 30px}.hero{min-height:475px;display:
 .parent-work-item p{margin:8px 13px;line-height:1.8;overflow-wrap:anywhere}
 .parent-work-response{padding:12px;border-radius:9px;background:#f5f8fa;white-space:pre-wrap}
 .parent-work-empty{margin:12px 0;color:#728591;font-size:13px}
+
+
+/* Parent dashboard: daily attendance and station engagement */
+.parent-activity-panel{margin-top:16px;padding:16px;border:1px solid #dce7ec;border-radius:14px;background:#f8fbfc}
+.parent-activity-panel h6{margin:0 0 12px;color:#173d52;font-size:14px}
+.parent-activity-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.parent-activity-metrics>div{display:flex;flex-direction:column;gap:5px;padding:11px;border-radius:10px;background:#fff}
+.parent-activity-metrics span,.parent-activity-panel small{color:#728591;font-size:10px;line-height:1.7}
+.parent-activity-metrics strong{color:#173d52;font-size:13px}
+.parent-activity-metrics .activity-present{color:#16805f}
+.parent-activity-metrics .activity-absent{color:#a45b2a}
+.parent-activity-panel>p{margin:12px 0;color:#496475;font-size:12px}
+.parent-station-coverage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}
+.parent-station-coverage span{padding:8px;border-radius:8px;background:#fff;color:#496475;font-size:11px}
+.parent-station-coverage b{color:#173d52}
+@media(max-width:560px){.parent-activity-metrics{grid-template-columns:1fr}.parent-station-coverage{grid-template-columns:1fr}}
