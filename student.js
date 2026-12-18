@@ -345,7 +345,10 @@ async function renderLearningPlan(studentId, uid, parentUid) {
       body = `<div class="station-content listening-station"><div class="listening-instructions"><strong>🎧 استمع ثم أجب</strong><p>استمع إلى المقطع أولًا دون قراءة النص. ستظهر أسئلة الفهم بعد تشغيل المقطع.</p></div><div class="vocab-audio-actions"><button type="button" id="station-listen" class="learning-listen">🔊 استمع بالسرعة الطبيعية</button><button type="button" id="station-listen-slow" class="learning-secondary">🐢 استمع ببطء</button></div><div id="listening-comprehension" ${listeningReady?"":"hidden"}>${questions.length ? `<h4>أسئلة الفهم السماعي · ${questions.length} أسئلة</h4>${questions.map((q,i)=>`<fieldset class="station-question"><legend>${i+1}. ${escapeHtml(q.prompt)}</legend>${q.options.map(option=>`<label><input type="radio" name="listening-q-${i}" value="${escapeHtml(option)}"> ${escapeHtml(option)}</label>`).join("")}</fieldset>`).join("")}<button type="button" id="listening-check" class="learning-complete">تحقق من إجاباتي</button><p id="listening-feedback" aria-live="polite"></p>` : `<p class="station-tip">أسئلة الفهم السماعي لهذا الدرس قيد المراجعة العلمية.</p>`}</div><details class="listening-transcript"><summary>أظهر النص بعد المحاولة</summary><p class="learning-english" dir="ltr">${escapeHtml(lesson.listening || "")}</p></details></div>`;
       var listeningQuestionsActive = questions;
     } else if (station.kind === "speaking") {
-      body = `<div class="station-content production-station"><p>${escapeHtml(lesson.speak)}</p><div class="production-prompt">🎙️ تحدث بصوت مسموع لمدة 30–60 ثانية. بعد التحدث، دوّن الكلمات أو الجمل التي استخدمتها لتراجعها لاحقًا.</div><label for="station-speaking-notes">ملاحظاتي بعد التحدث</label><textarea id="station-speaking-notes" rows="3" maxlength="5000" placeholder="اكتب ملخصًا قصيرًا لما قلته..."></textarea><button type="button" id="station-save-speaking" class="learning-complete">حفظ ملاحظات التحدث</button><p id="station-speaking-feedback" aria-live="polite"></p><p class="station-tip">هذا حفظ للتأمل الذاتي وليس تسجيلًا صوتيًا أو تقييمًا آليًا للنطق.</p></div>`;
+      const repeatLines = plan.level === "A1"
+        ? ["I am a student.","I live in Dammam.","I enjoy playing football."]
+        : ["I have recently started listening to English podcasts.","I have practised twice a week since joining the group.","I am still working towards my goal."];
+      body = `<div class="station-content production-station"><p>${escapeHtml(lesson.speak)}</p><div class="production-prompt">استمع إلى كل جملة، ثم كررها بصوت واضح. حاول تقليد النطق والإيقاع.</div><div class="pronunciation-lines">${repeatLines.map((line,i)=>`<div class="pronunciation-line"><p dir="ltr">${escapeHtml(line)}</p><button type="button" class="learning-listen" data-speak-line="${i}">🔊 استمع</button><label><input type="checkbox"> كررتها بصوتي</label></div>`).join("")}</div><p class="station-tip">هذا تدريب نطق وتكرار صوتي باستخدام صوت الجهاز. لا نسجل صوت الطالب ولا ندّعي تقييم نطقه آليًا.</p></div>`;
     } else if (station.kind === "writing") {
       if (plan.level === "A1" && lesson.title === "Introducing yourself") {
         const tasks = [
@@ -373,7 +376,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
       <h4 class="station-title">${station.label}</h4>
       ${body}
       <div class="station-navigation">
-        <button type="button" id="station-back" class="learning-secondary">المحطة السابقة</button>
+        <button type="button" id="station-back" class="learning-secondary">العودة إلى المحطات</button>
         <button type="button" id="station-next" class="learning-complete">محطة أخرى ←</button>
       </div>`;
     const say = (text, rate=0.82, language="en-US") => {
@@ -384,6 +387,10 @@ async function renderLearningPlan(studentId, uid, parentUid) {
       utterance.rate = rate;
       window.speechSynthesis.speak(utterance);
     };
+    const repeatLines = plan.level === "A1"
+      ? ["I am a student.","I live in Dammam.","I enjoy playing football."]
+      : ["I have recently started listening to English podcasts.","I have practised twice a week since joining the group.","I am still working towards my goal."];
+    stationHost.querySelectorAll("[data-speak-line]").forEach(button=>button.addEventListener("click",()=>say(repeatLines[Number(button.dataset.speakLine)]||"",0.78,"en-US")));
     const grammarSay=document.getElementById("grammar-say-example");
     if(grammarSay) grammarSay.addEventListener("click",()=>say((typeof grammarExampleToRead!=="undefined"?grammarExampleToRead:""),0.82,"en-US"));
     stationHost.querySelectorAll(".grammar-option").forEach(option=>option.addEventListener("click",()=>{
