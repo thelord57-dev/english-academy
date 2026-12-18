@@ -129,6 +129,8 @@ async function renderLearningPlan(studentId, uid, parentUid) {
   let readingIndex = 0;
   let listeningReady = false;
   let grammarDrillIndex = 0;
+  let grammarSlideIndex = 0;
+  let vocabStage = 0;
   let writingTaskIndex = 0;
   let writingCompletedSentences = [];
   let grammarAnswered = false;
@@ -303,59 +305,44 @@ async function renderLearningPlan(studentId, uid, parentUid) {
         <button type="button" id="station-word-next" class="learning-complete" disabled>${vocabIndex >= words.length-1 ? "أنهيت المفردات ✓" : "الكلمة التالية ←"}</button>
       </div>`;
     } else if (station.kind === "grammar") {
-      const grammarSets = {
-        "Introducing yourself": {
-          example:"I am a student.",
-          translation:"أنا طالب.",
-          ruleRows:[["I","am"],["He / She / It","is"],["You / We / They","are"],["My name","is"]],
-          drills:[
-            {prompt:"My name ___ Amer.",options:["am","is","are"],answer:"is",why:"الفاعل My name مفرد، لذلك نستخدم is."},
-            {prompt:"She ___ twelve years old.",options:["am","is","are"],answer:"is",why:"نستخدم is مع She."},
-            {prompt:"They ___ students.",options:["am","is","are"],answer:"are",why:"نستخدم are مع They."},
-            {prompt:"I ___ from Saudi Arabia.",options:["am","is","are"],answer:"am",why:"نستخدم am مع الضمير I."},
-            {prompt:"We ___ ready.",options:["am","is","are"],answer:"are",why:"نستخدم are مع We."},
-            {prompt:"He ___ my brother.",options:["am","is","are"],answer:"is",why:"نستخدم is مع He."}
-          ]
-        },
-        "Present perfect vs. past simple": {
-          example:"I have visited London.",
-          translation:"سبق أن زرت لندن (دون تحديد وقت ماضٍ منتهٍ).",
-          ruleRows:[["Present perfect","have / has + V3"],["Past simple","V2"],["Finished past time","past simple"]],
-          drills:[
-            {prompt:"I ___ my English book yesterday.",options:["read","have read"],answer:"read",why:"وجود yesterday يحدد وقتًا ماضيًا منتهيًا؛ نستخدم past simple."},
-            {prompt:"She ___ finished her homework.",options:["has","have"],answer:"has",why:"نستخدم has مع She."},
-            {prompt:"We have ___ this film before.",options:["see","seen"],answer:"seen",why:"بعد have نستخدم التصريف الثالث V3: seen."},
-            {prompt:"They ___ to London in 2022.",options:["went","have gone"],answer:"went",why:"in 2022 وقت ماضٍ محدد ومنتهٍ؛ نستخدم past simple."},
-            {prompt:"I have lived here ___ 2021.",options:["since","yesterday"],answer:"since",why:"since تحدد نقطة بداية زمنية مستمرة حتى الآن."},
-            {prompt:"He has not called me ___.",options:["yet","last week"],answer:"yet",why:"yet شائعة في النفي والسؤال مع present perfect بمعنى حتى الآن."}
-          ]
-        }
+      const sets={
+        "Introducing yourself":{title:"Verb to be: am, is, are",slides:[
+          ["ما الفعل؟","الفعل كلمة تعبّر عن فعل أو حدث أو حالة. أمثلة: <b dir='ltr'>eat</b> = يأكل، <b dir='ltr'>play</b> = يلعب، <b dir='ltr'>sleep</b> = ينام. وهناك أفعال تربط الاسم أو الضمير بمعلومة تصفه."],
+          ["ما وظيفة الفعل Be؟","نستخدم <b dir='ltr'>be</b> للتعريف بالشخص وذكر صفته أو حالته أو مكانه. في المضارع يتغير شكله إلى <b dir='ltr'>am</b> و<b dir='ltr'>is</b> و<b dir='ltr'>are</b>. اختيار الفعل يعتمد على الفاعل."],
+          ["متى نستخدم AM؟","نستخدم <b dir='ltr'>am</b> مع <b dir='ltr'>I</b> فقط، للتعريف بالنفس أو وصف الحالة أو المكان.<div class='grammar-example'><p dir='ltr'>I am a student.</p><small>أنا طالب.</small></div><div class='grammar-example'><p dir='ltr'>I am happy.</p><small>أنا سعيد.</small></div><div class='grammar-example'><p dir='ltr'>I am in Dammam.</p><small>أنا في الدمام.</small></div>"],
+          ["متى نستخدم IS؟","نستخدم <b dir='ltr'>is</b> مع <b dir='ltr'>he</b> و<b dir='ltr'>she</b> و<b dir='ltr'>it</b>، وكذلك مع اسم شخص واحد أو شيء واحد.<div class='grammar-example'><p dir='ltr'>He is tall.</p><small>هو طويل.</small></div><div class='grammar-example'><p dir='ltr'>She is a teacher.</p><small>هي معلمة.</small></div><div class='grammar-example'><p dir='ltr'>The book is new.</p><small>الكتاب جديد.</small></div>"],
+          ["متى نستخدم ARE؟","نستخدم <b dir='ltr'>are</b> مع <b dir='ltr'>you</b> و<b dir='ltr'>we</b> و<b dir='ltr'>they</b>، ومع الأسماء التي تدل على أكثر من واحد.<div class='grammar-example'><p dir='ltr'>You are kind.</p><small>أنت لطيف.</small></div><div class='grammar-example'><p dir='ltr'>We are friends.</p><small>نحن أصدقاء.</small></div><div class='grammar-example'><p dir='ltr'>The boys are happy.</p><small>الأولاد سعداء.</small></div>"],
+          ["قارن وتذكّر","<div class='grammar-rule-grid'><div class='grammar-rule-row'><b dir='ltr'>I</b><span dir='ltr'>am</span></div><div class='grammar-rule-row'><b dir='ltr'>He / She / It</b><span dir='ltr'>is</span></div><div class='grammar-rule-row'><b dir='ltr'>You / We / They</b><span dir='ltr'>are</span></div><div class='grammar-rule-row'><b dir='ltr'>One name / thing</b><span dir='ltr'>is</span></div><div class='grammar-rule-row'><b dir='ltr'>Plural nouns</b><span dir='ltr'>are</span></div></div><p>حدّد الفاعل أولًا، ثم اختر الفعل الذي يناسبه.</p>"],
+          ["مثال محلول","<h3 dir='ltr'>My name ___ Amer.</h3><p>الإجابة: <b dir='ltr'>is</b>.</p><p>السبب: <b dir='ltr'>My name</b> مفرد؛ لذلك نستخدم <b dir='ltr'>is</b>.</p><div class='grammar-example'><p dir='ltr'>My name is Amer.</p><small>اسمي عامر.</small></div>","My name is Amer."]
+        ],drills:[
+          ["I ___ from Saudi Arabia.",["am","is","are"],"am","نستخدم am مع I فقط."],
+          ["My sister ___ twelve years old.",["am","is","are"],"is","My sister اسم مفرد، ولذلك نستخدم is."],
+          ["You ___ a good student.",["am","is","are"],"are","نستخدم are مع you."],
+          ["The cats ___ hungry.",["am","is","are"],"are","Cats جمع، ولذلك نستخدم are."],
+          ["Ahmed and I ___ friends.",["am","is","are"],"are","Ahmed and I تعني we؛ لذلك نستخدم are."],
+          ["The classroom ___ clean.",["am","is","are"],"is","The classroom مفرد؛ لذلك نستخدم is."]
+        ]},
+        "Present perfect vs. past simple":{title:"Present perfect and past simple",slides:[
+          ["لماذا نحتاج إلى زمنين؟","قد نتحدث عن تجربة حدثت في حياتنا دون ذكر وقتها، وقد نتحدث عن حدث وقع في وقت محدد وانتهى. نميّز بين الحالتين باستخدام <b dir='ltr'>present perfect</b> و<b dir='ltr'>past simple</b>."],
+          ["Present perfect: الصيغة","يتكون من <b dir='ltr'>have / has + past participle (V3)</b>. نستخدم <b dir='ltr'>have</b> مع I وyou وwe وthey، و<b dir='ltr'>has</b> مع he وshe وit.<div class='grammar-example'><p dir='ltr'>I have finished.</p><small>لقد انتهيت.</small></div><div class='grammar-example'><p dir='ltr'>She has finished.</p><small>لقد انتهت.</small></div>"],
+          ["متى نستخدم Present perfect؟","للتحدث عن تجربة أو نتيجة لها صلة بالحاضر، أو شيء بدأ في الماضي وما زال مستمرًا. لا نحدد معه عادةً وقتًا ماضيًا منتهيًا مثل yesterday أو in 2022.<div class='grammar-example'><p dir='ltr'>I have visited London.</p><small>سبق أن زرت لندن.</small></div><div class='grammar-example'><p dir='ltr'>She has lived here since 2021.</p><small>هي تعيش هنا منذ 2021 وما زالت.</small></div>"],
+          ["Past simple: الصيغة","نستخدم التصريف الثاني <b dir='ltr'>V2</b>. الأفعال المنتظمة غالبًا نضيف لها <b dir='ltr'>-ed</b>، وغير المنتظمة لها أشكال خاصة مثل <b dir='ltr'>go → went</b> و<b dir='ltr'>see → saw</b>.<div class='grammar-example'><p dir='ltr'>I visited London.</p><small>زرت لندن.</small></div>"],
+          ["متى نستخدم Past simple؟","لحدث وقع في الماضي وانتهى، خصوصًا عندما نحدد وقتًا مثل <b dir='ltr'>yesterday</b> أو <b dir='ltr'>last week</b> أو <b dir='ltr'>in 2022</b>.<div class='grammar-example'><p dir='ltr'>I visited London in 2022.</p><small>زرت لندن في عام 2022.</small></div>"],
+          ["قارن بين الزمنين","<div class='grammar-example'><p dir='ltr'>I have read this book.</p><small>قرأت هذا الكتاب من قبل؛ التجربة مهمة الآن ولا نحدد وقتًا منتهيًا.</small></div><div class='grammar-example'><p dir='ltr'>I read this book last week.</p><small>قرأت هذا الكتاب الأسبوع الماضي؛ الوقت محدد ومنتهٍ.</small></div><p><b dir='ltr'>since / for / already / yet</b> شائعة مع present perfect، بينما yesterday وlast week وin 2022 تشير غالبًا إلى past simple.</p>"],
+          ["مثال محلول","<h3 dir='ltr'>I ___ my English book yesterday.</h3><p>الإجابة: <b dir='ltr'>read</b> (past simple).</p><p>السبب: <b dir='ltr'>yesterday</b> تحدد وقتًا ماضيًا انتهى.</p><div class='grammar-example'><p dir='ltr'>I read my English book yesterday.</p><small>قرأت كتابي الإنجليزي أمس.</small></div>","I read my English book yesterday."]
+        ],drills:[
+          ["She ___ finished her homework.",["has","have"],"has","نستخدم has مع She."],
+          ["We have ___ this film before.",["see","seen"],"seen","بعد have نستخدم التصريف الثالث V3؛ والتصريف الثالث من see هو seen."],
+          ["They ___ to London in 2022.",["went","have gone"],"went","in 2022 وقت ماضٍ محدد ومنتهٍ."],
+          ["I have lived here ___ 2021.",["since","yesterday"],"since","since تحدد نقطة بداية زمنية مستمرة حتى الآن."],
+          ["He has not called me ___.",["yet","last week"],"yet","yet شائعة في النفي مع present perfect وتعني حتى الآن."],
+          ["Which sentence describes a finished time?",["I have visited London.","I visited London last year."],"I visited London last year.","last year وقت ماضٍ محدد ومنتهٍ؛ نستخدم past simple."]
+        ]}
       };
-      const set = grammarSets[lesson.title];
-      if (set) {
-        const drill = set.drills[grammarDrillIndex];
-        const ruleRows = set.ruleRows.map(row=>`<div class="grammar-rule-row"><b dir="ltr">${escapeHtml(row[0])}</b><span dir="ltr">${escapeHtml(row[1])}</span></div>`).join("");
-        body = `<div class="grammar-learning-card">
-          <section class="grammar-discovery"><span class="grammar-kicker">1 · مثال محلول</span><h3 dir="ltr">${escapeHtml(set.example)}</h3><p class="grammar-question-hint">${escapeHtml(set.translation)}</p></section>
-          <section class="grammar-rule"><span class="grammar-kicker">2 · تذكير بصري بالقاعدة</span><div class="grammar-rule-grid">${ruleRows}</div></section>
-          <section class="grammar-practice"><span class="grammar-kicker">3 · تدرب بنفسك · مثال ${grammarDrillIndex+1} من ${set.drills.length}</span><div class="grammar-drill-progress"><i style="width:${(grammarDrillIndex/set.drills.length)*100}%"></i></div><h3 dir="ltr">${escapeHtml(drill.prompt)}</h3>
-            <div class="grammar-options">${drill.options.map(option=>`<button type="button" class="grammar-option" data-answer="${escapeHtml(option)}">${escapeHtml(option)}</button>`).join("")}</div>
-            <div id="grammar-feedback" aria-live="polite"></div>
-            <button type="button" id="grammar-drill-next" class="learning-complete" hidden>${grammarDrillIndex===set.drills.length-1?"أنهيت تدريبات القاعدة ✓":"السؤال التالي ←"}</button>
-          </section>
-          <div class="grammar-audio"><button type="button" id="grammar-say-example" class="learning-listen">🔊 استمع إلى المثال المحلول</button></div>
-        </div>`;
-        var grammarCorrectAnswer = drill.answer;
-        var grammarExplanation = drill.why;
-        var grammarExampleToRead = set.example;
-        var grammarDrillCount = set.drills.length;
-      } else {
-        body = `<div class="grammar-learning-card"><section class="grammar-discovery"><span class="grammar-kicker">افهم القاعدة</span><p>${escapeHtml(lesson.grammar)}</p></section><section class="grammar-practice"><p class="grammar-question-hint">لم تُجهّز لهذه القاعدة بعد تدريبات متعددة بمفاتيح إجابة مدققة. لن نعرض سؤالًا تخمينيًا أو نصحح إجابة دون مفتاح معتمد.</p></section></div>`;
-        var grammarCorrectAnswer = null;
-        var grammarExampleToRead = "";
-        var grammarExplanation = "";
-        var grammarDrillCount = 0;
-      }
+      const set=sets[lesson.title];
+      if(set){const n=set.slides.length,di=grammarSlideIndex-n,isDrill=di>=0,d=isDrill?set.drills[di]:null,total=n+set.drills.length,slide=isDrill?null:set.slides[grammarSlideIndex];var grammarCorrectAnswer=isDrill?d[2]:null,grammarExplanation=isDrill?d[3]:"",grammarExampleToRead=slide?.[2]||"",grammarTotalSlides=total;
+        body=`<div class="grammar-learning-card grammar-slide-card"><div class="grammar-slide-meta"><span>الشريحة ${grammarSlideIndex+1} من ${total}</span><span>${isDrill?"تدرب بنفسك":"افهم القاعدة"}</span></div><div class="grammar-slide-progress"><i style="width:${((grammarSlideIndex+1)/total)*100}%"></i></div><section class="grammar-slide-content">${isDrill?`<span class="grammar-kicker">تدريب ${di+1} من ${set.drills.length}</span><h3 dir="ltr">${escapeHtml(d[0])}</h3><div class="grammar-options">${d[1].map(o=>`<button type="button" class="grammar-option" data-answer="${escapeHtml(o)}">${escapeHtml(o)}</button>`).join("")}</div><div id="grammar-feedback" aria-live="polite"></div>`:`<span class="grammar-kicker">${escapeHtml(set.title)}</span><h3>${escapeHtml(slide[0])}</h3><div class="grammar-slide-explanation">${slide[1]}</div>${slide[2]?`<button type="button" id="grammar-say-example" class="learning-listen">🔊 استمع إلى المثال</button>`:""}`}</section><div class="grammar-slide-controls"><button type="button" id="grammar-slide-prev" class="learning-secondary" ${grammarSlideIndex===0?"disabled":""}>السابق</button><button type="button" id="grammar-slide-next" class="learning-complete" ${isDrill?"disabled":""}>${grammarSlideIndex===total-1?"إنهاء القاعدة ✓":"التالي ←"}</button></div></div>`;
+      }else{body=`<div class="grammar-learning-card"><p>${escapeHtml(lesson.grammar)}</p><p class="station-tip">لم تُجهز هذه القاعدة بعد بشرائح وأمثلة وتدريبات معتمدة؛ لذلك لن تُحتسب مكتملة.</p></div>`;var grammarCorrectAnswer=null,grammarExplanation="",grammarExampleToRead="",grammarTotalSlides=0;}
     } else if (station.kind === "reading") {
       const questions = lesson.readingQuestions || [];
       body = `<div class="station-content comprehension-station"><div class="comprehension-passage"><span>اقرأ النص كاملًا</span><p class="learning-english station-reading" dir="ltr">${escapeHtml(lesson.reading || "")}</p></div>${questions.length ? `<div class="comprehension-questions"><h4>أسئلة الفهم القرائي · ${questions.length} أسئلة</h4>${questions.map((q,i)=>`<fieldset class="station-question"><legend>${i+1}. ${escapeHtml(q.prompt)}</legend>${q.options.map(option=>`<label><input type="radio" name="reading-q-${i}" value="${escapeHtml(option)}"> ${escapeHtml(option)}</label>`).join("")}</fieldset>`).join("")}<button type="button" id="reading-check" class="learning-complete">تحقق من إجاباتي</button><p id="reading-feedback" aria-live="polite"></p></div>` : `<p class="station-tip">أسئلة الفهم القرائي لهذا الدرس قيد المراجعة العلمية. لن نعرض أسئلة غير معتمدة أو نحتسبها تقييمًا.</p>`}</div>`;
@@ -370,19 +357,11 @@ async function renderLearningPlan(studentId, uid, parentUid) {
         : ["I have recently started listening to English podcasts.","I have practised twice a week since joining the group.","I am still working towards my goal."];
       body = `<div class="station-content production-station"><p>${escapeHtml(lesson.speak)}</p><div class="production-prompt">استمع إلى كل جملة، ثم كررها بصوت واضح. حاول تقليد النطق والإيقاع.</div><div class="pronunciation-lines">${repeatLines.map((line,i)=>`<div class="pronunciation-line"><p dir="ltr">${escapeHtml(line)}</p><button type="button" class="learning-listen" data-speak-line="${i}">🔊 استمع</button><label><input type="checkbox"> كررتها بصوتي</label></div>`).join("")}</div><p class="station-tip">هذا تدريب نطق وتكرار صوتي باستخدام صوت الجهاز. لا نسجل صوت الطالب ولا ندّعي تقييم نطقه آليًا.</p></div>`;
     } else if (station.kind === "writing") {
-      if (plan.level === "A1" && lesson.title === "Introducing yourself") {
-        const tasks = [
-          {words:["name","My","is","Amer","."],answer:"My name is Amer.",translation:"اسمي عامر."},
-          {words:["live","I","in","Dammam","."],answer:"I live in Dammam.",translation:"أنا أعيش في الدمام."},
-          {words:["student","a","am","I","."],answer:"I am a student.",translation:"أنا طالب."}
-        ];
-        const task = tasks[writingTaskIndex];
-        body = `<div class="station-content production-station"><span class="grammar-kicker">رتّب الكلمات لتكوين جملة · ${writingTaskIndex+1} من ${tasks.length}</span><p>${escapeHtml(task.translation)}</p><div class="word-bank" id="writing-word-bank">${task.words.slice().sort(()=>0.5-Math.random()).map((word,i)=>`<button type="button" draggable="true" class="draggable-word" data-word="${escapeHtml(word)}">${escapeHtml(word)}</button>`).join("")}</div><div class="word-drop-zone" id="writing-drop-zone" aria-label="منطقة ترتيب الكلمات"><span>اسحب الكلمات إلى هنا أو انقر عليها بالترتيب</span></div><p id="writing-order-feedback" aria-live="polite"></p><textarea id="station-writing-answer" hidden maxlength="5000"></textarea><button type="button" id="writing-next-task" class="learning-complete" hidden>${writingTaskIndex===tasks.length-1?"أنهيت التمرين ✓":"الجملة التالية ←"}</button><button type="button" id="station-save-writing" class="learning-secondary" disabled>حفظ عملي لولي الأمر</button><p id="station-writing-feedback" aria-live="polite"></p><p class="station-tip">يمكنك ترتيب الكلمات بالسحب والإفلات أو بالنقر، وهذا النشاط مناسب للتأسيس قبل الكتابة الحرة.</p></div>`;
-        var writingTaskAnswer = task.answer;
-      } else {
-        body = `<div class="station-content production-station"><p>${escapeHtml(lesson.task)}</p><label for="station-writing-answer">مساحة الكتابة</label><textarea id="station-writing-answer" rows="6" maxlength="5000" placeholder="اكتب إجابتك هنا..."></textarea><button type="button" id="station-save-writing" class="learning-complete">حفظ كتابتي لولي الأمر</button><p id="station-writing-feedback" aria-live="polite"></p><p class="station-tip">ستظهر آخر نسخة محفوظة في لوحة ولي الأمر.</p></div>`;
-        var writingTaskAnswer = null;
-      }
+      let tasks=[];
+      if(plan.level==="A1"&&lesson.title==="Introducing yourself")tasks=[{words:["name","My","is","Amer","."],answer:"My name is Amer.",translation:"اسمي عامر."},{words:["live","I","in","Dammam","."],answer:"I live in Dammam.",translation:"أنا أعيش في الدمام."},{words:["student","a","am","I","."],answer:"I am a student.",translation:"أنا طالب."}];
+      else if(plan.level==="B1"&&lesson.title==="Present perfect vs. past simple")tasks=[{words:["have","I","a","new","method","tried","."],answer:"I have tried a new method.",translation:"تحدث عن تجربة دون تحديد وقت ماضٍ منتهٍ."},{words:["yesterday","started","I","a","new","routine","."],answer:"I started a new routine yesterday.",translation:"استخدم الماضي البسيط مع وقت ماضٍ محدد."},{words:["since","has","She","September","practised","."],answer:"She has practised since September.",translation:"استخدم since لنقطة بداية استمر أثرها حتى الآن."},{words:["yet","hasn't","She","reached","her","goal","."],answer:"She hasn't reached her goal yet.",translation:"اكتب جملة منفية باستخدام present perfect وyet."}];
+      if(tasks.length){const task=tasks[writingTaskIndex];body=`<div class="station-content production-station writing-order-station"><span class="grammar-kicker">رتّب الكلمات · ${writingTaskIndex+1} من ${tasks.length}</span><p>${escapeHtml(task.translation)}</p><div class="writing-order-help">اضغط على الكلمة في الأعلى لتنزل إلى الإجابة. وللتراجع أو التعديل، اضغط على الكلمة في الأسفل فترجع إلى الأعلى.</div><div class="word-bank" id="writing-word-bank">${task.words.map((word,i)=>`<button type="button" class="draggable-word" data-token-id="${i}" data-word="${escapeHtml(word)}">${escapeHtml(word)}</button>`).join("")}</div><div class="word-drop-zone" id="writing-drop-zone"><span>ستظهر الكلمات التي اخترتها هنا</span></div><p id="writing-order-feedback" aria-live="polite"></p><textarea id="station-writing-answer" hidden maxlength="5000"></textarea><button type="button" id="writing-next-task" class="learning-complete" hidden>${writingTaskIndex===tasks.length-1?"أنهيت التمرين ✓":"الجملة التالية ←"}</button><button type="button" id="station-save-writing" class="learning-secondary" disabled>حفظ عملي لولي الأمر</button><p id="station-writing-feedback" aria-live="polite"></p><p class="station-tip">يمكنك التراجع وتعديل ترتيبك في أي وقت قبل الانتقال للجملة التالية.</p></div>`;var writingTaskAnswer=task.answer,writingTaskCount=tasks.length;}
+      else{body=`<div class="station-content production-station"><p>${escapeHtml(lesson.task)}</p><p class="station-tip">سيُجهز لهذا المستوى نشاط كتابة متدرج مناسب للجوال قبل اعتماده.</p></div>`;var writingTaskAnswer=null,writingTaskCount=0;}
     } else if (station.kind === "quiz") {
       activeQuestions = Array.isArray(lesson.reviewQuestions) ? lesson.reviewQuestions : [];
       body = activeQuestions.length ? `<div class="station-quiz"><p>اختبار مراجعة مبني على محتوى هذا الدرس ومفاتيح إجابة معتمدة. تحتاج إلى 80% على الأقل لاجتيازه.</p>${activeQuestions.map((q,i)=>`
@@ -419,61 +398,17 @@ async function renderLearningPlan(studentId, uid, parentUid) {
     if(speakingChecks.length) speakingChecks.forEach(check=>check.addEventListener("change",()=>{
       if([...speakingChecks].every(item=>item.checked)) markStationCompleted(lesson,"speaking");
     }));
-    const grammarSay=document.getElementById("grammar-say-example");
-    if(grammarSay) grammarSay.addEventListener("click",()=>say((typeof grammarExampleToRead!=="undefined"?grammarExampleToRead:""),0.82,"en-US"));
-    stationHost.querySelectorAll(".grammar-option").forEach(option=>option.addEventListener("click",()=>{
-      const feedback=document.getElementById("grammar-feedback");
-      if(!feedback || !grammarCorrectAnswer) return;
-      const correct=option.dataset.answer===grammarCorrectAnswer;
-      if(correct){
-        stationHost.querySelectorAll(".grammar-option").forEach(button=>{button.disabled=true;button.classList.toggle("correct",button===option);});
-        feedback.innerHTML='<p class="grammar-correct">إجابة صحيحة! أحسنت.</p><p>طبّقت القاعدة بشكل سليم.</p>';
-        grammarAnswered=true;
-        const next=document.getElementById("grammar-drill-next");
-        if(next) next.hidden=false;
-        if(grammarDrillIndex === (grammarDrillCount||0)-1) markStationCompleted(lesson,"grammar");
-        const stationNext=document.getElementById("station-next");
-        if(stationNext && !document.getElementById("grammar-drill-next")) stationNext.disabled=false;
-      }else{
-        feedback.innerHTML='<div class="grammar-error-reminder"><strong>تذكير بالقاعدة التي تحتاج إليها</strong>'+escapeHtml(grammarExplanation||"راجع القاعدة والمثال المحلول، ثم حاول مرة أخرى.")+'</div>';
-        feedback.className="grammar-try-again";
-        option.classList.add("incorrect");
-      }
-    }));
-    const grammarDrillNext=document.getElementById("grammar-drill-next");
-    if(grammarDrillNext) grammarDrillNext.addEventListener("click",()=>{
-      if(grammarDrillIndex < (grammarDrillCount||0)-1){grammarDrillIndex++;grammarAnswered=false;renderStation(lesson);}
-      else {stationMenuOpen=true;renderStation(lesson);}
-    });
-    const sayWord=document.getElementById("vocab-say-word");
-    if(sayWord) sayWord.addEventListener("click",()=>say(vocabItem.word,0.82));
-    const saySlow=document.getElementById("vocab-say-slow");
-    if(saySlow) saySlow.addEventListener("click",()=>say(vocabItem.word,0.58));
-    const saySentenceEn=document.getElementById("vocab-say-sentence-en");
-    if(saySentenceEn) saySentenceEn.addEventListener("click",()=>say(vocabExample[0],0.82,"en-US"));
-    const saySentenceAr=document.getElementById("vocab-say-sentence-ar");
-    if(saySentenceAr) saySentenceAr.addEventListener("click",()=>say(vocabExample[1],0.86,"ar-SA"));
-    stationHost.querySelectorAll(".vocab-choice").forEach(choiceButton=>choiceButton.addEventListener("click",()=>{
-      const feedback=document.getElementById("vocab-feedback");
-      const correct=choiceButton.dataset.choice===vocabItem.meaning;
-      if(correct){
-        stationHost.querySelectorAll(".vocab-choice").forEach(b=>{b.disabled=true;b.classList.toggle("correct",b.dataset.choice===vocabItem.meaning);});
-      } else {
-        choiceButton.disabled=true;
-        choiceButton.classList.add("incorrect");
-      }
-      feedback.textContent=correct?"ممتاز! تذكرت المعنى بشكل صحيح 🌟":"ليست هذه المرة. استمع مجددًا وحاول اختيار معنى آخر.";
-      feedback.className=correct?"vocab-correct":"vocab-try-again";
-      const next=document.getElementById("station-word-next");
-      if(correct) vocabPassedIndices.add(vocabIndex);
-      if(next) next.disabled=!correct;
-      if(correct && vocabPassedIndices.size>=words.length) markStationCompleted(lesson,"vocabulary");
-    }));
-    const wordNext=document.getElementById("station-word-next");
-    if(wordNext) wordNext.addEventListener("click",()=>{
-      if(vocabIndex < words.length-1){vocabIndex++;renderStation(lesson);}
-      else { stationMenuOpen=true; renderStation(lesson); }
-    });
+    const grammarSay=document.getElementById("grammar-say-example");if(grammarSay)grammarSay.addEventListener("click",()=>say(grammarExampleToRead||"",0.82,"en-US"));
+    stationHost.querySelectorAll(".grammar-option").forEach(option=>option.addEventListener("click",()=>{const feedback=document.getElementById("grammar-feedback");if(!feedback||!grammarCorrectAnswer)return;if(option.dataset.answer===grammarCorrectAnswer){stationHost.querySelectorAll(".grammar-option").forEach(btn=>{btn.disabled=true;btn.classList.toggle("correct",btn===option);});feedback.innerHTML='<p class="grammar-correct">إجابة صحيحة! أحسنت.</p><p>'+escapeHtml(grammarExplanation)+'</p>';grammarAnswered=true;const n=document.getElementById("grammar-slide-next");if(n)n.disabled=false;if(grammarSlideIndex===(grammarTotalSlides||0)-1)markStationCompleted(lesson,"grammar");}else{feedback.innerHTML='<div class="grammar-error-reminder"><strong>راجع القاعدة ثم حاول مجددًا</strong>'+escapeHtml(grammarExplanation)+'</div>';option.classList.add("incorrect");}}));
+    const gp=document.getElementById("grammar-slide-prev");if(gp)gp.addEventListener("click",()=>{grammarSlideIndex=Math.max(0,grammarSlideIndex-1);renderStation(lesson);});
+    const gn=document.getElementById("grammar-slide-next");if(gn)gn.addEventListener("click",()=>{if(grammarSlideIndex<(grammarTotalSlides||0)-1&&(!document.querySelector(".grammar-option")||grammarAnswered)){grammarSlideIndex++;grammarAnswered=false;renderStation(lesson);}else if(grammarSlideIndex===(grammarTotalSlides||0)-1&&grammarAnswered){stationMenuOpen=true;renderStation(lesson);}});
+    const sayWord=document.getElementById("vocab-say-word");if(sayWord)sayWord.addEventListener("click",()=>say(vocabItem.word,0.82));
+    const saySlow=document.getElementById("vocab-say-slow");if(saySlow)saySlow.addEventListener("click",()=>say(vocabItem.word,0.58));
+    const saySentenceEn=document.getElementById("vocab-say-sentence-en");if(saySentenceEn)saySentenceEn.addEventListener("click",()=>say(vocabExample[0],0.82,"en-US"));
+    const saySentenceAr=document.getElementById("vocab-say-sentence-ar");if(saySentenceAr)saySentenceAr.addEventListener("click",()=>say(vocabExample[1],0.86,"ar-SA"));
+    stationHost.querySelectorAll(".vocab-choice").forEach(choice=>choice.addEventListener("click",()=>{const correct=choice.dataset.choice===vocabItem.meaning,feedback=document.getElementById("vocab-feedback");if(correct){stationHost.querySelectorAll(".vocab-choice").forEach(btn=>{btn.disabled=true;btn.classList.toggle("correct",btn.dataset.choice===vocabItem.meaning);});feedback.textContent="ممتاز! تذكرت المعنى بشكل صحيح 🌟";feedback.className="vocab-correct";const n=document.getElementById("station-word-next");if(n)n.disabled=false;}else{choice.disabled=true;choice.classList.add("incorrect");feedback.textContent="ليست هذه المرة. حاول مرة أخرى.";feedback.className="vocab-try-again";}}));
+    const vn=document.getElementById("station-word-next");if(vn)vn.addEventListener("click",()=>{if(vocabStage<2){vocabStage++;renderStation(lesson);}else if(document.querySelector(".vocab-choice.correct")){if(vocabIndex<words.length-1){vocabIndex++;vocabStage=0;renderStation(lesson);}else{markStationCompleted(lesson,"vocabulary");stationMenuOpen=true;renderStation(lesson);}}});
+    const vp=document.getElementById("vocab-slide-prev");if(vp)vp.addEventListener("click",()=>{vocabStage=Math.max(0,vocabStage-1);renderStation(lesson);});
     const exitStation=document.getElementById("station-exit");
     if(exitStation) exitStation.addEventListener("click",()=>{stationMenuOpen=true;renderStation(lesson);});
     stationHost.querySelectorAll("[data-jump-station]").forEach(button=>button.addEventListener("click",()=>{
@@ -535,48 +470,13 @@ async function renderLearningPlan(studentId, uid, parentUid) {
         saveButton.textContent = isWriting ? "حفظ كتابتي لولي الأمر" : "حفظ ملاحظات التحدث";
       }
     }
-    const writingBank=document.getElementById("writing-word-bank");
-    const writingZone=document.getElementById("writing-drop-zone");
-    const writingFeedback=document.getElementById("writing-order-feedback");
-    const writingAnswerField=document.getElementById("station-writing-answer");
-    const writingSave=document.getElementById("station-save-writing");
+    const writingBank=document.getElementById("writing-word-bank"),writingZone=document.getElementById("writing-drop-zone"),writingFeedback=document.getElementById("writing-order-feedback"),writingAnswerField=document.getElementById("station-writing-answer"),writingSave=document.getElementById("station-save-writing");
     let orderedWritingWords=[];
-    function updateWritingOrder(){
-      if(!writingZone)return;
-      writingZone.innerHTML=orderedWritingWords.length?orderedWritingWords.map(word=>`<span class="ordered-word" dir="ltr">${escapeHtml(word)}</span>`).join(""):'<span>اسحب الكلمات إلى هنا أو انقر عليها بالترتيب</span>';
-      const sentence=orderedWritingWords.join(" ").replace(/\s+([.,!?])/g,"$1");
-      const complete=sentence===writingTaskAnswer;
-      if(complete){
-        writingCompletedSentences[writingTaskIndex]=sentence;
-        if(writingAnswerField)writingAnswerField.value=writingCompletedSentences.filter(Boolean).join(" ");
-        writingFeedback.textContent="أحسنت! رتبت الكلمات لتكوين جملة صحيحة. 🌟";
-        writingFeedback.className="grammar-correct";
-        const next=document.getElementById("writing-next-task");if(next)next.hidden=false;
-        if(writingSave)writingSave.disabled=false;
-        if(writingTaskIndex===2) markStationCompleted(lesson,"writing");
-      }else{
-        writingFeedback.textContent=orderedWritingWords.length?"واصل ترتيب الكلمات.":"";
-        writingFeedback.className="grammar-try-again";
-      }
-    }
-    if(writingBank && writingZone){
-      writingBank.querySelectorAll(".draggable-word").forEach(wordButton=>{
-        wordButton.addEventListener("click",()=>{
-          if(wordButton.disabled)return;
-          orderedWritingWords.push(wordButton.dataset.word);wordButton.disabled=true;updateWritingOrder();
-        });
-        wordButton.addEventListener("dragstart",event=>event.dataTransfer.setData("text/plain",wordButton.dataset.word));
-      });
-      writingZone.addEventListener("dragover",event=>event.preventDefault());
-      writingZone.addEventListener("drop",event=>{
-        event.preventDefault();const word=event.dataTransfer.getData("text/plain");
-        const source=[...writingBank.querySelectorAll(".draggable-word")].find(button=>button.dataset.word===word&&!button.disabled);
-        if(source){orderedWritingWords.push(word);source.disabled=true;updateWritingOrder();}
-      });
-    }
+    function updateWritingOrder(){if(!writingBank||!writingZone)return;writingBank.querySelectorAll(".draggable-word").forEach(token=>token.hidden=orderedWritingWords.some(item=>item.id===token.dataset.tokenId));writingZone.innerHTML=orderedWritingWords.length?orderedWritingWords.map(item=>`<button type="button" class="ordered-word" data-return-token="${item.id}" dir="ltr">${escapeHtml(item.word)}</button>`).join(""):'<span>ستظهر الكلمات التي اخترتها هنا</span>';const sentence=orderedWritingWords.map(item=>item.word).join(" ").replace(/\s+([.,!?])/g,"$1"),correct=sentence===writingTaskAnswer;if(correct){writingCompletedSentences[writingTaskIndex]=sentence;if(writingAnswerField)writingAnswerField.value=writingCompletedSentences.filter(Boolean).join("\n");writingFeedback.textContent="أحسنت! رتبت الكلمات لتكوين جملة صحيحة. 🌟";writingFeedback.className="grammar-correct";const n=document.getElementById("writing-next-task");if(n)n.hidden=false;if(writingSave)writingSave.disabled=writingCompletedSentences.filter(Boolean).length!==(writingTaskCount||0);if(writingTaskIndex===(writingTaskCount||0)-1)markStationCompleted(lesson,"writing");}else{writingFeedback.textContent=orderedWritingWords.length?"يمكنك متابعة الترتيب أو الضغط على كلمة في الأسفل لإعادتها.":"";writingFeedback.className="grammar-try-again";const n=document.getElementById("writing-next-task");if(n)n.hidden=true;if(writingSave)writingSave.disabled=true;}writingZone.querySelectorAll("[data-return-token]").forEach(btn=>btn.addEventListener("click",()=>{orderedWritingWords=orderedWritingWords.filter(item=>item.id!==btn.dataset.returnToken);updateWritingOrder();}));}
+    if(writingBank&&writingZone){writingBank.querySelectorAll(".draggable-word").forEach(token=>token.addEventListener("click",()=>{const id=token.dataset.tokenId;if(!orderedWritingWords.some(item=>item.id===id)){orderedWritingWords.push({id,word:token.dataset.word});updateWritingOrder();}}));updateWritingOrder();}
     const writingNextTask=document.getElementById("writing-next-task");
     if(writingNextTask)writingNextTask.addEventListener("click",()=>{
-      if(writingTaskIndex<2){writingTaskIndex++;renderStation(lesson);}
+      if(writingTaskIndex<(writingTaskCount||0)-1){writingTaskIndex++;renderStation(lesson);}
       else {stationMenuOpen=true;renderStation(lesson);}
     });
     const saveWriting = document.getElementById("station-save-writing");
@@ -656,7 +556,7 @@ async function renderLearningPlan(studentId, uid, parentUid) {
     dayLabel.textContent = "اليوم " + (currentIndex + 1) + " من 28";
     lessonTitle.textContent = lesson.title;
     lessonGoal.textContent = week.focus;
-    stationIndex = 0; stationMenuOpen = true; vocabIndex = 0; vocabPassedIndices = new Set(); readingIndex = 0; listeningReady = false; grammarDrillIndex = 0; grammarAnswered = false; writingTaskIndex = 0; writingCompletedSentences = [];
+    stationIndex = 0; stationMenuOpen = true; vocabIndex = 0; vocabPassedIndices = new Set(); readingIndex = 0; listeningReady = false; grammarDrillIndex = 0; grammarSlideIndex = 0; grammarAnswered = false; writingTaskIndex = 0; writingCompletedSentences = [];
     const selectedLessonId = "day-" + String(currentIndex + 1).padStart(2, "0");
     assessmentPassed = currentIndex < completed || assessmentSummaries[selectedLessonId]?.passed === true;
     stationStatus.textContent = assessmentPassed ? "هذا اليوم مسجل ضمن إنجازاتك السابقة." : "أكمل المحطات ثم اجتز الاختبار بنسبة 80% على الأقل.";
