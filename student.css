@@ -218,3 +218,20 @@
 .pronunciation-line p{margin:0;font:700 15px/1.6 Inter,sans-serif;color:#173d52;text-align:left}
 .pronunciation-line label{display:flex;align-items:center;gap:5px;color:#607887;font-size:11px;white-space:nowrap}
 @media(max-width:560px){.pronunciation-line{grid-template-columns:1fr auto}.pronunciation-line label{grid-column:1/-1}}
+
+.grammar-slide-card,.vocab-slide{width:min(100%,760px);margin:12px auto;padding:clamp(16px,4vw,26px);border:1px solid #dce8ed;border-radius:19px;background:#fff;box-shadow:0 8px 24px rgba(16,42,67,.05)}
+.grammar-slide-meta{display:flex;justify-content:space-between;gap:12px;color:#607887;font-size:12px;font-weight:700}
+.grammar-slide-progress,.vocab-slide-progress{height:6px;margin:12px 0 20px;border-radius:99px;background:#e9eff2;overflow:hidden}
+.grammar-slide-progress i,.vocab-slide-progress i{display:block;height:100%;border-radius:99px;background:#287b75}
+.grammar-slide-content{min-height:210px;line-height:2;text-align:right}.grammar-slide-content h3{margin:8px 0 14px;color:#173d52;font-size:22px}
+.grammar-slide-explanation{font-size:16px;line-height:2.05;color:#294b5c}.grammar-slide-explanation b{color:#176b5c}
+.grammar-slide-explanation .grammar-example{margin:12px 0;padding:12px 14px;border-radius:12px;background:#f2f7f8}
+.grammar-slide-explanation .grammar-example p{margin:0;text-align:left;font-weight:800;font-size:18px;color:#173d52}.grammar-slide-explanation .grammar-example small{display:block;margin-top:4px;color:#617987;text-align:right}
+.grammar-slide-controls,.vocab-slide-controls{display:flex;justify-content:space-between;gap:10px;margin-top:20px}.grammar-slide-controls button,.vocab-slide-controls button{min-width:112px}
+.vocab-slide{min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px}.vocab-context-sentence{font-size:clamp(20px,5vw,27px);font-weight:800;line-height:1.8;color:#173d52}
+.writing-order-help{margin:12px 0;padding:12px 14px;border-radius:12px;background:#eff7f5;color:#27594f;font-size:13px;line-height:1.8}
+.word-bank,.word-drop-zone{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:9px;min-height:62px;padding:12px;border-radius:14px}
+.word-bank{border:1px solid #dce8ed;background:#f7fafb}.word-drop-zone{margin-top:12px;border:2px dashed #9ebbb5;background:#f2f8f6}
+.draggable-word,.ordered-word{padding:10px 14px;border:1px solid #b9ccd5;border-radius:11px;background:#fff;color:#173d52;font:700 17px Inter,Cairo,sans-serif;cursor:pointer}
+.ordered-word{border-color:#77aaa0;background:#eaf5f2}.draggable-word[hidden]{display:none}
+@media(max-width:560px){.grammar-slide-content{min-height:0}.grammar-slide-controls button,.vocab-slide-controls button{flex:1}.vocab-slide{min-height:270px}}
