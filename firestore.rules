@@ -255,11 +255,11 @@ service cloud.firestore {
               return versionId == 'foundation-v2'
                 && request.resource.data.keys().hasAll([
                   'studentId','lessonId','lessonTitle','planLevel',
-                  'firstAccessAt','lastActiveAt','stationVisits'
+                  'firstAccessAt','lastActiveAt','stationVisits','stationCompleted'
                 ])
                 && request.resource.data.keys().hasOnly([
                   'studentId','lessonId','lessonTitle','planLevel',
-                  'firstAccessAt','lastActiveAt','stationVisits'
+                  'firstAccessAt','lastActiveAt','stationVisits','stationCompleted'
                 ])
                 && request.resource.data.studentId == studentId
                 && request.resource.data.lessonId == lessonId
@@ -271,6 +271,11 @@ service cloud.firestore {
                 && request.resource.data.stationVisits is list
                 && request.resource.data.stationVisits.size() <= 7
                 && request.resource.data.stationVisits.toSet().hasOnly([
+                  'vocabulary','grammar','reading','listening','speaking','writing','quiz'
+                ])
+                && request.resource.data.stationCompleted is list
+                && request.resource.data.stationCompleted.size() <= 7
+                && request.resource.data.stationCompleted.toSet().hasOnly([
                   'vocabulary','grammar','reading','listening','speaking','writing','quiz'
                 ]);
             }
