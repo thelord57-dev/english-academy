@@ -261,6 +261,21 @@ async function renderLearningPlan(planId, studentId, uid, parentUid) {
   function renderStation(lesson) {
     if (!stationHost) return;
     const stations = buildStations(lesson);
+    // Stable per-question option order: prevents answer-position patterns while
+    // keeping the same order during re-renders and preserving answer-key matching.
+    const shuffledOptions = (options, seed) => {
+      const hash = value => {
+        let result = 2166136261;
+        for (let i = 0; i < value.length; i++) {
+          result ^= value.charCodeAt(i);
+          result = Math.imul(result, 16777619);
+        }
+        return result >>> 0;
+      };
+      return [...options].sort((a, b) =>
+        hash(seed + "|" + a) - hash(seed + "|" + b) || a.localeCompare(b)
+      );
+    };
     if (stationMenuOpen) {
       stationHost.classList.add("station-fullscreen");
       stationHost.innerHTML = `
@@ -369,7 +384,7 @@ async function renderLearningPlan(planId, studentId, uid, parentUid) {
         body=`<div class="station-content comprehension-station"><h3 class="grammar-correct">أكملت الفهم القرائي ✓</h3><p>أجبت عن جميع أسئلة النص.</p><button type="button" id="reading-finish" class="learning-complete">العودة إلى المحطات</button></div>`;
       }else{
         const q=questions[readingIndex];
-        body=`<div class="station-content comprehension-station"><div class="comprehension-passage"><span>النص المرجعي</span><p class="learning-english station-reading" dir="ltr">${escapeHtml(lesson.reading||"")}</p></div><div class="comprehension-questions"><div class="grammar-slide-meta"><span>سؤال ${readingIndex+1} من ${questions.length}</span><span>الفهم القرائي</span></div><h3>${escapeHtml(q.prompt)}</h3><div class="comprehension-choice-list">${q.options.map(option=>`<button type="button" class="comprehension-choice" data-reading-answer="${escapeHtml(option)}">${escapeHtml(option)}</button>`).join("")}</div><p id="reading-feedback" aria-live="polite"></p><button type="button" id="reading-question-next" class="learning-complete" hidden>السؤال التالي ←</button></div></div>`;
+        body=`<div class="station-content comprehension-station"><div class="comprehension-passage"><span>النص المرجعي</span><p class="learning-english station-reading" dir="ltr">${escapeHtml(lesson.reading||"")}</p></div><div class="comprehension-questions"><div class="grammar-slide-meta"><span>سؤال ${readingIndex+1} من ${questions.length}</span><span>الفهم القرائي</span></div><h3>${escapeHtml(q.prompt)}</h3><div class="comprehension-choice-list">${shuffledOptions(q.options, lesson.title + "|reading|" + readingIndex).map(option=>`<button type="button" class="comprehension-choice" data-reading-answer="${escapeHtml(option)}">${escapeHtml(option)}</button>`).join("")}</div><p id="reading-feedback" aria-live="polite"></p><button type="button" id="reading-question-next" class="learning-complete" hidden>السؤال التالي ←</button></div></div>`;
       }
     } else if (station.kind === "listening") {
       const questions=Array.isArray(lesson.listeningQuestions)?lesson.listeningQuestions:[];
@@ -381,7 +396,7 @@ async function renderLearningPlan(planId, studentId, uid, parentUid) {
         body=`<div class="station-content"><h3 class="grammar-correct">أكملت الفهم السماعي ✓</h3><p>استمعت إلى المقطع وأجبت عن جميع الأسئلة.</p><button type="button" id="listening-finish" class="learning-complete">العودة إلى المحطات</button><details class="listening-transcript"><summary>راجع نص الاستماع</summary><p class="learning-english" dir="ltr">${escapeHtml(lesson.listening||"")}</p></details></div>`;
       }else{
         const q=questions[listeningQuestionIndex];
-        body=`<div class="station-content listening-station"><div class="listening-instructions"><strong>🎧 سؤال الفهم السماعي</strong><p>استمع إلى المقطع ثم أجب اعتمادًا على ما سمعت.</p><button type="button" id="station-listen-again" class="learning-secondary">🔊 أعد الاستماع</button></div><div class="comprehension-questions"><div class="grammar-slide-meta"><span>سؤال ${listeningQuestionIndex+1} من ${questions.length}</span><span>Listening</span></div><h3>${escapeHtml(q.prompt)}</h3><div class="comprehension-choice-list">${q.options.map(option=>`<button type="button" class="comprehension-choice" data-listening-answer="${escapeHtml(option)}">${escapeHtml(option)}</button>`).join("")}</div><p id="listening-feedback" aria-live="polite"></p><button type="button" id="listening-question-next" class="learning-complete" hidden>السؤال التالي ←</button></div><details class="listening-transcript"><summary>أظهر النص بعد المحاولة</summary><p class="learning-english" dir="ltr">${escapeHtml(lesson.listening||"")}</p></details></div>`;
+        body=`<div class="station-content listening-station"><div class="listening-instructions"><strong>🎧 سؤال الفهم السماعي</strong><p>استمع إلى المقطع ثم أجب اعتمادًا على ما سمعت.</p><button type="button" id="station-listen-again" class="learning-secondary">🔊 أعد الاستماع</button></div><div class="comprehension-questions"><div class="grammar-slide-meta"><span>سؤال ${listeningQuestionIndex+1} من ${questions.length}</span><span>Listening</span></div><h3>${escapeHtml(q.prompt)}</h3><div class="comprehension-choice-list">${shuffledOptions(q.options, lesson.title + "|listening|" + listeningQuestionIndex).map(option=>`<button type="button" class="comprehension-choice" data-listening-answer="${escapeHtml(option)}">${escapeHtml(option)}</button>`).join("")}</div><p id="listening-feedback" aria-live="polite"></p><button type="button" id="listening-question-next" class="learning-complete" hidden>السؤال التالي ←</button></div><details class="listening-transcript"><summary>أظهر النص بعد المحاولة</summary><p class="learning-english" dir="ltr">${escapeHtml(lesson.listening||"")}</p></details></div>`;
       }
     } else if (station.kind === "speaking") {
       const repeatLines = plan.level === "A1"
@@ -397,7 +412,7 @@ async function renderLearningPlan(planId, studentId, uid, parentUid) {
     } else if (station.kind === "quiz") {
       activeQuestions = Array.isArray(lesson.reviewQuestions) ? lesson.reviewQuestions : [];
       body = activeQuestions.length ? `<div class="station-quiz"><p>اختبار مراجعة مبني على محتوى هذا الدرس ومفاتيح إجابة معتمدة. تحتاج إلى 80% على الأقل لاجتيازه.</p>${activeQuestions.map((q,i)=>`
-        <fieldset class="station-question"><legend>${i+1}. ${escapeHtml(q.prompt)}</legend>${q.options.map(option=>`<label><input type="radio" name="station-q-${i}" value="${escapeHtml(option)}"> ${escapeHtml(option)}</label>`).join("")}</fieldset>`).join("")}<button type="button" id="station-submit-quiz" class="learning-complete">تصحيح الاختبار</button><div id="station-quiz-result" class="station-quiz-result" aria-live="polite"></div></div>` : `<div class="station-content"><h3>اختبار المراجعة قيد الإعداد</h3><p>لم تُعتمد أسئلة هذا اليوم ومفاتيحها بعد. لن نضع اختبارًا تخمينيًا أو نسجل إتقانًا دون تحقق علمي.</p></div>`;
+        <fieldset class="station-question"><legend>${i+1}. ${escapeHtml(q.prompt)}</legend>${shuffledOptions(q.options, lesson.title + "|review|" + i).map(option=>`<label><input type="radio" name="station-q-${i}" value="${escapeHtml(option)}"> ${escapeHtml(option)}</label>`).join("")}</fieldset>`).join("")}<button type="button" id="station-submit-quiz" class="learning-complete">تصحيح الاختبار</button><div id="station-quiz-result" class="station-quiz-result" aria-live="polite"></div></div>` : `<div class="station-content"><h3>اختبار المراجعة قيد الإعداد</h3><p>لم تُعتمد أسئلة هذا اليوم ومفاتيحها بعد. لن نضع اختبارًا تخمينيًا أو نسجل إتقانًا دون تحقق علمي.</p></div>`;
     } else {
       const customContent = lesson.stationContent?.[station.kind] || {};
       body = `<div class="station-content"><h3>${escapeHtml(station.label || station.name)}</h3><p>${escapeHtml(customContent.description || station.description || "هذه محطة إضافية قابلة للتخصيص. سيُضاف محتواها وأنشطتها بعد اعتماد أهدافها التعليمية.")}</p></div>`;
