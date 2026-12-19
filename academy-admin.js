@@ -63,7 +63,8 @@ async function createLearner(event) {
     guardianEmail:form.guardianEmail.value.trim().toLowerCase(),
     guardianPassword:form.guardianPassword.value,
     studentUsername:form.studentUsername.value.trim().toLowerCase(),
-    studentPassword:form.studentPassword.value
+    studentPassword:form.studentPassword.value,
+    planLevel:form.planLevel.value
   };
   if(!data.learnerName || !data.grade || !data.guardianName || !data.guardianEmail
     || data.guardianPassword.length<6 || !/^[a-z0-9._-]{3,32}$/.test(data.studentUsername)
@@ -100,7 +101,7 @@ async function createLearner(event) {
     const batch=writeBatch(db);
     batch.set(learnerRef,{
       name:data.learnerName, grade:data.grade, guardianName:data.guardianName,
-      guardianPhone:data.guardianPhone, studentUsername:data.studentUsername,
+      guardianPhone:data.guardianPhone, studentUsername:data.studentUsername, planLevel:data.planLevel,
       status:"active", createdBy:auth.currentUser.uid, createdAt:serverTimestamp()
     });
     batch.set(parentRef,{
@@ -108,11 +109,12 @@ async function createLearner(event) {
     });
     batch.set(studentProfileRef,{
       name:data.learnerName, grade:data.grade, gradeCode:data.grade,
-      cefrLevel:null, placementTestStatus:"not_started",
+      cefrLevel:null, assignedPlanLevel:data.planLevel, placementTestStatus:"not_started",
       learningStatus:"ready_for_placement", createdAt:serverTimestamp()
     });
     batch.set(doc(db,"studentAccounts",studentUid),{
       parentUid, studentId:learnerRef.id, username:data.studentUsername,
+      planId:data.planLevel==="B1" ? "mohammed" : "amer", planLevel:data.planLevel,
       status:"active", createdAt:serverTimestamp()
     });
     batch.set(doc(db,"parentLearnerLinks",parentUid,"learners",learnerRef.id),{
@@ -125,7 +127,7 @@ async function createLearner(event) {
     const text=`السلام عليكم ورحمة الله وبركاته،
 تم إنشاء حسابي English Academy وربطهما بنجاح.
 
-بيانات الطالب: ${data.learnerName} — ${data.grade}
+بيانات الطالب: ${data.learnerName} — ${data.grade} — المسار ${data.planLevel}
 اسم مستخدم الطالب: ${data.studentUsername}
 كلمة مرور الطالب: ${data.studentPassword}
 رابط دخول الطالب: ${new URL("student.html",location.href).href}
