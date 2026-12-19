@@ -109,18 +109,28 @@ service cloud.firestore {
 
     match /studentAccounts/{uid} {
       allow read: if signedIn() && request.auth.uid == uid;
-      allow write: if false;
+      // Only the academy administrator may create the immutable student-to-parent mapping.
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasAll(['parentUid','studentId','username','status','createdAt'])
+        && request.resource.data.keys().hasOnly(['parentUid','studentId','username','status','createdAt'])
+        && request.resource.data.parentUid is string
+        && request.resource.data.studentId is string
+        && request.resource.data.username is string
+        && request.resource.data.status == 'active'
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
     }
 
     // المسارات الحالية للأبناء محفوظة دون تغيير.
     match /parents/{parentId} {
-      allow read, write: if isParent(parentId);
+      allow read, update, delete: if isParent(parentId);
+      allow create: if isParent(parentId) || isAdmin();
 
       match /students/{studentId} {
         allow read: if isParent(parentId)
           || studentBelongsTo(parentId, studentId);
 
-        allow create, delete: if isParent(parentId);
+        allow create, delete: if isParent(parentId) || isAdmin();
 
         allow update: if isParent(parentId)
           || (
