@@ -65,9 +65,9 @@ function setLoading(isLoading) {
 }
 
 
-async function renderLearningPlan(studentId, uid, parentUid) {
+async function renderLearningPlan(planId, studentId, uid, parentUid) {
   const host = document.getElementById("student-learning-plan");
-  const plan = learningPlans[studentId];
+  const plan = learningPlans[planId];
   if (!host || !plan) {
     if (host) host.hidden = true;
     return;
@@ -720,7 +720,7 @@ async function loadStudentSpace(user) {
     }
 
     const profile = profileSnap.data();
-    await renderLearningPlan(account.studentId, user.uid, account.parentUid);
+    await renderLearningPlan(account.planId || account.studentId, account.studentId, user.uid, account.parentUid);
 
     document.getElementById("student-greeting").textContent =
       "مرحبًا يا " + (profile.name || "طالبنا المبدع");
@@ -729,7 +729,7 @@ async function loadStudentSpace(user) {
       profile.grade || "—";
 
     document.getElementById("student-level").textContent =
-      profile.cefrLevel || "لم يحدد بعد";
+      profile.cefrLevel || account.planLevel || "لم يحدد بعد";
 
     document.getElementById("student-status").textContent =
       profile.placementTestStatus === "completed"
