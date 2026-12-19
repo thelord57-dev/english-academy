@@ -111,11 +111,13 @@ service cloud.firestore {
       allow read: if signedIn() && request.auth.uid == uid;
       // Only the academy administrator may create the immutable student-to-parent mapping.
       allow create: if isAdmin()
-        && request.resource.data.keys().hasAll(['parentUid','studentId','username','status','createdAt'])
+        && request.resource.data.keys().hasAll(['parentUid','studentId','username','planId','planLevel','status','createdAt'])
         && request.resource.data.keys().hasOnly(['parentUid','studentId','username','status','createdAt'])
         && request.resource.data.parentUid is string
         && request.resource.data.studentId is string
         && request.resource.data.username is string
+        && request.resource.data.planId in ['amer','mohammed']
+        && request.resource.data.planLevel in ['A1','B1']
         && request.resource.data.status == 'active'
         && request.resource.data.createdAt == request.time;
       allow update, delete: if false;
