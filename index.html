@@ -102,6 +102,11 @@
                 <input id="learner-name" name="learnerName" required maxlength="100" placeholder="الاسم الكامل">
                 <label for="learner-grade">الصف الدراسي</label>
                 <input id="learner-grade" name="grade" required maxlength="60" placeholder="مثال: ثاني متوسط">
+                <label for="learner-plan-level">المسار التعليمي المبدئي</label>
+                <select id="learner-plan-level" name="planLevel" required>
+                  <option value="A1">تأسيسي A1 — مسار المبتدئين</option>
+                  <option value="B1">متوسط B1 — مسار ما قبل المتقدم</option>
+                </select>
                 <label for="guardian-name">اسم ولي الأمر</label>
                 <input id="guardian-name" name="guardianName" required maxlength="100" placeholder="اسم ولي الأمر">
                 <label for="student-username">اسم مستخدم الطالب</label>
@@ -114,7 +119,7 @@
                 <input id="guardian-password" name="guardianPassword" type="password" minlength="6" autocomplete="new-password" required placeholder="6 أحرف على الأقل">
                 <label for="guardian-phone">رقم جوال ولي الأمر</label>
                 <input id="guardian-phone" name="guardianPhone" type="tel" maxlength="25" placeholder="اختياري للتواصل">
-                <p class="portal-help">سيُنشأ حساب مستقل للطالب باسم المستخدم، وحساب مستقل لولي الأمر بالبريد الإلكتروني. لا تُحفظ كلمات المرور في قاعدة البيانات.</p>
+                <p class="portal-help">اختر المسار التعليمي المتاح حاليًا (A1 أو B1)، وسيُنشأ حساب مستقل للطالب وحساب مستقل لولي الأمر. لا تُحفظ كلمات المرور في قاعدة البيانات.</p>
                 <button class="login-submit" id="create-learner-button" type="submit">إنشاء حساب الطالب وولي الأمر وربطهما</button>
               </form>
               <div id="admin-status" class="portal-message" role="status" aria-live="polite" hidden></div>
