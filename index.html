@@ -96,7 +96,7 @@
             <div class="community-intro"><span class="community-icon">✦</span><div><h4>المتعلمون الآخرون</h4><p>مساحة لإدارة المتعلمين الذين تشرف عليهم في الأكاديمية، مع إمكانية ربط ولي أمر كل متعلم ومشاركة بياناته بعد موافقته.</p></div></div>
             <section id="academy-admin-panel" class="community-empty" hidden>
               <h4>إدارة الأكاديمية</h4>
-              <p>إنشاء ملف متعلم وإصدار دعوة خاصة لولي أمره. ستنسخ الرسالة وترسلها بنفسك عبر واتساب.</p>
+              <p>أنشئ حسابًا مستقلًا للطالب وحسابًا لولي أمره، وسيرتبط الملفان تلقائيًا.</p>
               <form id="new-learner-form" class="login-form">
                 <label for="learner-name">اسم المتعلم</label>
                 <input id="learner-name" name="learnerName" required maxlength="100" placeholder="الاسم الكامل">
@@ -104,14 +104,18 @@
                 <input id="learner-grade" name="grade" required maxlength="60" placeholder="مثال: ثاني متوسط">
                 <label for="guardian-name">اسم ولي الأمر</label>
                 <input id="guardian-name" name="guardianName" required maxlength="100" placeholder="اسم ولي الأمر">
-                <label for="guardian-email">اسم المستخدم (البريد الإلكتروني)</label>
+                <label for="student-username">اسم مستخدم الطالب</label>
+                <input id="student-username" name="studentUsername" type="text" required minlength="3" maxlength="32" pattern="[A-Za-z0-9._-]+" autocomplete="off" placeholder="مثال: ahmed123">
+                <label for="student-password">كلمة مرور الطالب</label>
+                <input id="student-password" name="studentPassword" type="password" minlength="6" autocomplete="new-password" required placeholder="6 أحرف على الأقل">
+                <label for="guardian-email">البريد الإلكتروني لولي الأمر</label>
                 <input id="guardian-email" name="guardianEmail" type="email" autocomplete="off" required placeholder="parent@example.com">
-                <label for="guardian-password">كلمة المرور المؤقتة</label>
+                <label for="guardian-password">كلمة مرور ولي الأمر</label>
                 <input id="guardian-password" name="guardianPassword" type="password" minlength="6" autocomplete="new-password" required placeholder="6 أحرف على الأقل">
                 <label for="guardian-phone">رقم جوال ولي الأمر</label>
                 <input id="guardian-phone" name="guardianPhone" type="tel" maxlength="25" placeholder="اختياري للتواصل">
-                <p class="portal-help">سيُنشأ الحساب ويُربط بالمتعلم مباشرة. لا تُحفظ كلمة المرور في قاعدة البيانات.</p>
-                <button class="login-submit" id="create-learner-button" type="submit">إنشاء حساب ولي الأمر وربطه</button>
+                <p class="portal-help">سيُنشأ حساب مستقل للطالب باسم المستخدم، وحساب مستقل لولي الأمر بالبريد الإلكتروني. لا تُحفظ كلمات المرور في قاعدة البيانات.</p>
+                <button class="login-submit" id="create-learner-button" type="submit">إنشاء حساب الطالب وولي الأمر وربطهما</button>
               </form>
               <div id="admin-status" class="portal-message" role="status" aria-live="polite" hidden></div>
               <div id="invitation-result" hidden></div>
@@ -157,6 +161,6 @@
 
   <footer><span>English Academy</span><span>Learn Today. Lead Tomorrow.</span></footer>
   <script type="module" src="app.js?v=attendance-dashboard-v3"></script>
-  <script type="module" src="academy-admin.js?v=parent-managed-accounts-v1"></script>
+  <script type="module" src="academy-admin.js?v=student-parent-accounts-v2"></script>
 </body>
 </html>
