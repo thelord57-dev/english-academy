@@ -1,5 +1,5 @@
 import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import {
   getFirestore, doc, collection, getDoc, getDocs, setDoc, updateDoc, writeBatch,
   serverTimestamp, Timestamp
@@ -16,6 +16,10 @@ const firebaseConfig = {
 const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+// Use a secondary Firebase Auth instance so creating a parent account never signs out the administrator.
+const parentCreatorApp = getApps().find(item => item.name === "parent-account-creator")
+  || initializeApp(firebaseConfig, "parent-account-creator");
+const parentCreatorAuth = getAuth(parentCreatorApp);
 const ADMIN_UID = "9QhtNcRsynQnHWTzi6hMbBLFp8f2";
 const $ = id => document.getElementById(id);
 const adminPanel = $("academy-admin-panel");
@@ -52,49 +56,81 @@ async function createLearner(event) {
     learnerName:form.learnerName.value.trim(),
     grade:form.grade.value.trim(),
     guardianName:form.guardianName.value.trim(),
-    guardianPhone:form.guardianPhone.value.trim()
+    guardianPhone:form.guardianPhone.value.trim(),
+    guardianEmail:form.guardianEmail.value.trim().toLowerCase(),
+    guardianPassword:form.guardianPassword.value
   };
-  if(!data.learnerName || !data.grade || !data.guardianName) return;
-  button.disabled=true; button.textContent="جارٍ إنشاء الملف والدعوة...";
+  if(!data.learnerName || !data.grade || !data.guardianName || !data.guardianEmail || data.guardianPassword.length<6) {
+    message("admin-status","أكمل بيانات المتعلم وولي الأمر، واجعل كلمة المرور 6 أحرف على الأقل.",true);
+    return;
+  }
+  if(auth.currentUser?.uid!==ADMIN_UID) {
+    message("admin-status","هذه العملية متاحة للمشرف فقط.",true);
+    return;
+  }
+  button.disabled=true; button.textContent="جارٍ إنشاء الحساب وربطه...";
   $("invitation-result").hidden=true;
+  let createdParentUid=null;
   try {
+    // Account creation occurs in a separate Auth instance; the admin session stays intact.
+    if(parentCreatorAuth.currentUser) await signOut(parentCreatorAuth);
+    const credential=await createUserWithEmailAndPassword(
+      parentCreatorAuth,data.guardianEmail,data.guardianPassword
+    );
+    createdParentUid=credential.user.uid;
+    await signOut(parentCreatorAuth);
+
     const learnerRef=doc(collection(db,"learners"));
-    const token=randomToken();
-    const expiresAt=Timestamp.fromDate(new Date(Date.now()+7*24*60*60*1000));
     const batch=writeBatch(db);
     batch.set(learnerRef,{
       name:data.learnerName, grade:data.grade, guardianName:data.guardianName,
       guardianPhone:data.guardianPhone, status:"active",
       createdBy:auth.currentUser.uid, createdAt:serverTimestamp()
     });
-    batch.set(doc(db,"invitations",token),{
-      learnerId:learnerRef.id, learnerName:data.learnerName, grade:data.grade,
-      guardianName:data.guardianName, guardianPhone:data.guardianPhone,
-      status:"pending", createdBy:auth.currentUser.uid,
-      createdAt:serverTimestamp(), expiresAt
+    batch.set(doc(db,"parentLearnerLinks",createdParentUid,"learners",learnerRef.id),{
+      learnerId:learnerRef.id, status:"active", approvedBy:auth.currentUser.uid,
+      approvedAt:serverTimestamp()
     });
     await batch.commit();
-    const url=new URL("index.html",location.href); url.searchParams.set("invite",token);
-    const text=invitationMessage(data,url.href);
+
+    const text=`السلام عليكم ورحمة الله وبركاته،
+تم إنشاء حسابكم في English Academy وربطه بملف المتعلم ${data.learnerName}.
+
+اسم المستخدم: ${data.guardianEmail}
+كلمة المرور المؤقتة: ${data.guardianPassword}
+
+رابط الدخول: ${new URL("index.html",location.href).href}
+
+يرجى تسجيل الدخول وتغيير كلمة المرور بعد أول دخول.`;
     $("invitation-result").innerHTML=`
       <article class="technical-test-card">
-        <h4>تم إنشاء ملف المتعلم والدعوة</h4>
-        <p><strong>${safe(data.learnerName)}</strong> — ${safe(data.grade)}</p>
-        <p><a href="${safe(url.href)}" target="_blank" rel="noopener">فتح رابط الدعوة</a></p>
-        <textarea id="invitation-message-copy" rows="7" readonly style="width:100%">${safe(text)}</textarea>
-        <button type="button" class="login-submit" id="copy-invitation-message">نسخ رسالة واتساب</button>
+        <h4>تم إنشاء حساب ولي الأمر وربطه بالمتعلم</h4>
+        <p><strong>${safe(data.guardianName)}</strong></p>
+        <p>المتعلم: ${safe(data.learnerName)} — ${safe(data.grade)}</p>
+        <p>اسم المستخدم: <strong>${safe(data.guardianEmail)}</strong></p>
+        <textarea id="invitation-message-copy" rows="8" readonly style="width:100%">${safe(text)}</textarea>
+        <button type="button" class="login-submit" id="copy-invitation-message">نسخ بيانات الدخول لواتساب</button>
       </article>`;
     $("invitation-result").hidden=false;
     $("copy-invitation-message").addEventListener("click",async()=>{
       await navigator.clipboard.writeText(text);
       $("copy-invitation-message").textContent="تم نسخ الرسالة";
     });
-    form.reset(); message("admin-status","تم إنشاء الملف وإعداد دعوة صالحة لمدة 7 أيام.");
+    form.reset();
+    message("admin-status","تم إنشاء الحساب وربطه مباشرة بالمتعلم. أرسل بيانات الدخول لولي الأمر.");
     await loadAdminData();
   } catch(error) {
-    console.error("Create learner/invitation failed:",error);
-    message("admin-status","تعذر الإنشاء. قد تحتاج قواعد Firestore إلى تحديث قبل تفعيل هذه الوظيفة.",true);
-  } finally { button.disabled=false; button.textContent="إنشاء الملف وتجهيز الدعوة"; }
+    console.error("Create parent account and learner failed:",error);
+    if(createdParentUid) {
+      message("admin-status","أُنشئ حساب الدخول، لكن تعذر إكمال ربطه بالمتعلم. لا تعِد إنشاء الحساب؛ راجع سجل الأخطاء أو أرسل رسالة الخطأ للمطور.",true);
+    } else {
+      const detail=error.code==="auth/email-already-in-use" ? "هذا البريد مستخدم في حساب سابق."
+        : error.code==="auth/invalid-email" ? "صيغة البريد الإلكتروني غير صحيحة."
+        : error.code==="auth/weak-password" ? "كلمة المرور يجب أن تكون 6 أحرف على الأقل."
+        : "تعذر إنشاء الحساب. تحقق من تفعيل Email/Password في Firebase Authentication.";
+      message("admin-status",detail,true);
+    }
+  } finally { button.disabled=false; button.textContent="إنشاء حساب ولي الأمر وربطه"; }
 }
 
 async function loadAdminData() {
