@@ -1,5 +1,5 @@
 import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, deleteUser } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import {
   getFirestore, doc, collection, getDoc, getDocs, setDoc, updateDoc, writeBatch,
   serverTimestamp, Timestamp
@@ -16,10 +16,13 @@ const firebaseConfig = {
 const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-// Use a secondary Firebase Auth instance so creating a parent account never signs out the administrator.
+// Separate secondary Auth sessions create parent and student accounts without signing out the administrator.
 const parentCreatorApp = getApps().find(item => item.name === "parent-account-creator")
   || initializeApp(firebaseConfig, "parent-account-creator");
 const parentCreatorAuth = getAuth(parentCreatorApp);
+const studentCreatorApp = getApps().find(item => item.name === "student-account-creator")
+  || initializeApp(firebaseConfig, "student-account-creator");
+const studentCreatorAuth = getAuth(studentCreatorApp);
 const ADMIN_UID = "9QhtNcRsynQnHWTzi6hMbBLFp8f2";
 const $ = id => document.getElementById(id);
 const adminPanel = $("academy-admin-panel");
@@ -58,79 +61,120 @@ async function createLearner(event) {
     guardianName:form.guardianName.value.trim(),
     guardianPhone:form.guardianPhone.value.trim(),
     guardianEmail:form.guardianEmail.value.trim().toLowerCase(),
-    guardianPassword:form.guardianPassword.value
+    guardianPassword:form.guardianPassword.value,
+    studentUsername:form.studentUsername.value.trim().toLowerCase(),
+    studentPassword:form.studentPassword.value
   };
-  if(!data.learnerName || !data.grade || !data.guardianName || !data.guardianEmail || data.guardianPassword.length<6) {
-    message("admin-status","أكمل بيانات المتعلم وولي الأمر، واجعل كلمة المرور 6 أحرف على الأقل.",true);
+  if(!data.learnerName || !data.grade || !data.guardianName || !data.guardianEmail
+    || data.guardianPassword.length<6 || !/^[a-z0-9._-]{3,32}$/.test(data.studentUsername)
+    || data.studentPassword.length<6) {
+    message("admin-status","أكمل بيانات الطالب وولي الأمر. اسم المستخدم للطالب من 3 إلى 32 حرفًا إنجليزيًا أو رقمًا، وكلمتا المرور 6 أحرف على الأقل.",true);
     return;
   }
   if(auth.currentUser?.uid!==ADMIN_UID) {
     message("admin-status","هذه العملية متاحة للمشرف فقط.",true);
     return;
   }
-  button.disabled=true; button.textContent="جارٍ إنشاء الحساب وربطه...";
+  button.disabled=true; button.textContent="جارٍ إنشاء حسابي الطالب وولي الأمر...";
   $("invitation-result").hidden=true;
-  let createdParentUid=null;
+  let createdParent=false, createdStudent=false, parentUid=null, studentUid=null, committed=false;
   try {
-    // Account creation occurs in a separate Auth instance; the admin session stays intact.
+    // Clear only the two secondary sessions; the administrator remains signed in.
     if(parentCreatorAuth.currentUser) await signOut(parentCreatorAuth);
-    const credential=await createUserWithEmailAndPassword(
+    if(studentCreatorAuth.currentUser) await signOut(studentCreatorAuth);
+
+    const parentCredential=await createUserWithEmailAndPassword(
       parentCreatorAuth,data.guardianEmail,data.guardianPassword
     );
-    createdParentUid=credential.user.uid;
-    await signOut(parentCreatorAuth);
+    createdParent=true; parentUid=parentCredential.user.uid;
+
+    const studentInternalEmail=data.studentUsername+"@students.english-academy.invalid";
+    const studentCredential=await createUserWithEmailAndPassword(
+      studentCreatorAuth,studentInternalEmail,data.studentPassword
+    );
+    createdStudent=true; studentUid=studentCredential.user.uid;
 
     const learnerRef=doc(collection(db,"learners"));
+    const parentRef=doc(db,"parents",parentUid);
+    const studentProfileRef=doc(db,"parents",parentUid,"students",learnerRef.id);
     const batch=writeBatch(db);
     batch.set(learnerRef,{
       name:data.learnerName, grade:data.grade, guardianName:data.guardianName,
-      guardianPhone:data.guardianPhone, status:"active",
-      createdBy:auth.currentUser.uid, createdAt:serverTimestamp()
+      guardianPhone:data.guardianPhone, studentUsername:data.studentUsername,
+      status:"active", createdBy:auth.currentUser.uid, createdAt:serverTimestamp()
     });
-    batch.set(doc(db,"parentLearnerLinks",createdParentUid,"learners",learnerRef.id),{
+    batch.set(parentRef,{
+      email:data.guardianEmail, name:data.guardianName, role:"parent", createdAt:serverTimestamp()
+    });
+    batch.set(studentProfileRef,{
+      name:data.learnerName, grade:data.grade, gradeCode:data.grade,
+      cefrLevel:null, placementTestStatus:"not_started",
+      learningStatus:"ready_for_placement", createdAt:serverTimestamp()
+    });
+    batch.set(doc(db,"studentAccounts",studentUid),{
+      parentUid, studentId:learnerRef.id, username:data.studentUsername,
+      status:"active", createdAt:serverTimestamp()
+    });
+    batch.set(doc(db,"parentLearnerLinks",parentUid,"learners",learnerRef.id),{
       learnerId:learnerRef.id, status:"active", approvedBy:auth.currentUser.uid,
       approvedAt:serverTimestamp()
     });
     await batch.commit();
+    committed=true;
 
     const text=`السلام عليكم ورحمة الله وبركاته،
-تم إنشاء حسابكم في English Academy وربطه بملف المتعلم ${data.learnerName}.
+تم إنشاء حسابي English Academy وربطهما بنجاح.
 
-اسم المستخدم: ${data.guardianEmail}
-كلمة المرور المؤقتة: ${data.guardianPassword}
+بيانات الطالب: ${data.learnerName} — ${data.grade}
+اسم مستخدم الطالب: ${data.studentUsername}
+كلمة مرور الطالب: ${data.studentPassword}
+رابط دخول الطالب: ${new URL("student.html",location.href).href}
 
-رابط الدخول: ${new URL("index.html",location.href).href}
+بيانات ولي الأمر: ${data.guardianName}
+البريد الإلكتروني: ${data.guardianEmail}
+كلمة مرور ولي الأمر: ${data.guardianPassword}
+رابط دخول ولي الأمر: ${new URL("index.html",location.href).href}
 
-يرجى تسجيل الدخول وتغيير كلمة المرور بعد أول دخول.`;
+يرجى الاحتفاظ ببيانات الدخول وعدم مشاركتها مع الآخرين.`;
     $("invitation-result").innerHTML=`
       <article class="technical-test-card">
-        <h4>تم إنشاء حساب ولي الأمر وربطه بالمتعلم</h4>
-        <p><strong>${safe(data.guardianName)}</strong></p>
-        <p>المتعلم: ${safe(data.learnerName)} — ${safe(data.grade)}</p>
-        <p>اسم المستخدم: <strong>${safe(data.guardianEmail)}</strong></p>
-        <textarea id="invitation-message-copy" rows="8" readonly style="width:100%">${safe(text)}</textarea>
-        <button type="button" class="login-submit" id="copy-invitation-message">نسخ بيانات الدخول لواتساب</button>
+        <h4>تم إنشاء حساب الطالب وحساب ولي الأمر وربطهما</h4>
+        <p><strong>${safe(data.learnerName)}</strong> — ${safe(data.grade)}</p>
+        <p>دخول الطالب: <strong>${safe(data.studentUsername)}</strong></p>
+        <p>دخول ولي الأمر: <strong>${safe(data.guardianEmail)}</strong></p>
+        <p>تم ربط ملف الطالب بحساب ولي الأمر.</p>
+        <textarea id="invitation-message-copy" rows="12" readonly style="width:100%">${safe(text)}</textarea>
+        <button type="button" class="login-submit" id="copy-invitation-message">نسخ بيانات الحسابين</button>
       </article>`;
     $("invitation-result").hidden=false;
     $("copy-invitation-message").addEventListener("click",async()=>{
       await navigator.clipboard.writeText(text);
-      $("copy-invitation-message").textContent="تم نسخ الرسالة";
+      $("copy-invitation-message").textContent="تم نسخ بيانات الحسابين";
     });
     form.reset();
-    message("admin-status","تم إنشاء الحساب وربطه مباشرة بالمتعلم. أرسل بيانات الدخول لولي الأمر.");
+    message("admin-status","تم إنشاء حساب الطالب وحساب ولي الأمر وربطهما بنجاح. انسخ بيانات الدخول وأرسل كل حساب لصاحبه.");
     await loadAdminData();
   } catch(error) {
-    console.error("Create parent account and learner failed:",error);
-    if(createdParentUid) {
-      message("admin-status","أُنشئ حساب الدخول، لكن تعذر إكمال ربطه بالمتعلم. لا تعِد إنشاء الحساب؛ راجع سجل الأخطاء أو أرسل رسالة الخطأ للمطور.",true);
-    } else {
-      const detail=error.code==="auth/email-already-in-use" ? "هذا البريد مستخدم في حساب سابق."
-        : error.code==="auth/invalid-email" ? "صيغة البريد الإلكتروني غير صحيحة."
-        : error.code==="auth/weak-password" ? "كلمة المرور يجب أن تكون 6 أحرف على الأقل."
-        : "تعذر إنشاء الحساب. تحقق من تفعيل Email/Password في Firebase Authentication.";
-      message("admin-status",detail,true);
+    console.error("Create linked parent/student accounts failed:",error);
+    if(!committed) {
+      // Remove any newly created Auth users if the Firestore records could not be committed.
+      const cleanup=[];
+      if(createdStudent && studentCreatorAuth.currentUser?.uid===studentUid) cleanup.push(deleteUser(studentCreatorAuth.currentUser).catch(()=>null));
+      if(createdParent && parentCreatorAuth.currentUser?.uid===parentUid) cleanup.push(deleteUser(parentCreatorAuth.currentUser).catch(()=>null));
+      await Promise.all(cleanup);
     }
-  } finally { button.disabled=false; button.textContent="إنشاء حساب ولي الأمر وربطه"; }
+    const detail=error.code==="auth/email-already-in-use"
+      ? (createdParent ? "اسم المستخدم الذي اخترته للطالب مستخدم مسبقًا." : "بريد ولي الأمر مستخدم مسبقًا. استخدم الحساب الموجود أو بريدًا آخر.")
+      : error.code==="auth/invalid-email" ? "صيغة بريد ولي الأمر غير صحيحة."
+      : error.code==="auth/weak-password" ? "إحدى كلمتي المرور أقصر من 6 أحرف."
+      : error.code==="permission-denied" ? "تم إنشاء بيانات الدخول لكن رفضت قواعد Firestore حفظ الربط. أرسل هذه الرسالة للمشرف ولا تعِد المحاولة قبل مراجعة القواعد."
+      : "تعذر إكمال إنشاء الحسابين. راجع رسالة الخطأ في سجل المتصفح قبل إعادة المحاولة.";
+    message("admin-status",detail,true);
+  } finally {
+    if(parentCreatorAuth.currentUser) await signOut(parentCreatorAuth).catch(()=>{});
+    if(studentCreatorAuth.currentUser) await signOut(studentCreatorAuth).catch(()=>{});
+    button.disabled=false; button.textContent="إنشاء حساب الطالب وولي الأمر وربطهما";
+  }
 }
 
 async function loadAdminData() {
@@ -141,7 +185,7 @@ async function loadAdminData() {
     ]);
     $("academy-learners").innerHTML=learners.empty
       ? "<p>لا يوجد متعلمون بعد.</p>"
-      : learners.docs.map(s=>{const d=s.data();return `<article class="technical-test-card"><strong>${safe(d.name)}</strong><p>${safe(d.grade)} · ${safe(d.guardianName)}</p><small>معرّف الملف: ${safe(s.id)}</small></article>`;}).join("");
+      : learners.docs.map(s=>{const d=s.data();return `<article class="technical-test-card"><strong>${safe(d.name)}</strong><p>${safe(d.grade)} · ${safe(d.guardianName)}</p><p>اسم مستخدم الطالب: ${safe(d.studentUsername || "غير مسجل")}</p><small>معرّف الملف: ${safe(s.id)}</small></article>`;}).join("");
     const pending=acceptances.docs.filter(s=>s.data().status==="pending");
     $("invitation-acceptances").innerHTML=pending.length
       ? pending.map(s=>{const d=s.data();return `<article class="technical-test-card"><strong>طلب ربط: ${safe(d.learnerName || d.learnerId)}</strong><p>ولي الأمر: ${safe(d.parentEmail || d.parentUid)}</p><button type="button" class="login-submit" data-approve="${safe(s.id)}">اعتماد الربط</button></article>`;}).join("")
