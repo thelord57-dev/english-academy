@@ -64,7 +64,7 @@ async function createLearner(event) {
     guardianPassword:form.guardianPassword.value,
     studentUsername:form.studentUsername.value.trim().toLowerCase(),
     studentPassword:form.studentPassword.value,
-    planLevel:form.planLevel.value
+    // No level is assigned until the placement test is reviewed.
   };
   if(!data.learnerName || !data.grade || !data.guardianName || !data.guardianEmail
     || data.guardianPassword.length<6 || !/^[a-z0-9._-]{3,32}$/.test(data.studentUsername)
@@ -101,7 +101,7 @@ async function createLearner(event) {
     const batch=writeBatch(db);
     batch.set(learnerRef,{
       name:data.learnerName, grade:data.grade, guardianName:data.guardianName,
-      guardianPhone:data.guardianPhone, studentUsername:data.studentUsername, planLevel:data.planLevel,
+      guardianPhone:data.guardianPhone, studentUsername:data.studentUsername, planLevel:null,
       status:"active", createdBy:auth.currentUser.uid, createdAt:serverTimestamp()
     });
     batch.set(parentRef,{
@@ -109,12 +109,12 @@ async function createLearner(event) {
     });
     batch.set(studentProfileRef,{
       name:data.learnerName, grade:data.grade, gradeCode:data.grade,
-      cefrLevel:null, assignedPlanLevel:data.planLevel, placementTestStatus:"not_started",
+      cefrLevel:null, assignedPlanLevel:null, placementTestStatus:"not_started",
       learningStatus:"ready_for_placement", createdAt:serverTimestamp()
     });
     batch.set(doc(db,"studentAccounts",studentUid),{
       parentUid, studentId:learnerRef.id, username:data.studentUsername,
-      planId:data.planLevel==="B1" ? "mohammed" : "amer", planLevel:data.planLevel,
+      planId:null, planLevel:null, placementStatus:"not_started",
       status:"active", createdAt:serverTimestamp()
     });
     batch.set(doc(db,"parentLearnerLinks",parentUid,"learners",learnerRef.id),{
@@ -127,7 +127,7 @@ async function createLearner(event) {
     const text=`السلام عليكم ورحمة الله وبركاته،
 تم إنشاء حسابي English Academy وربطهما بنجاح.
 
-بيانات الطالب: ${data.learnerName} — ${data.grade} — المسار ${data.planLevel}
+بيانات الطالب: ${data.learnerName} — ${data.grade}\nالمستوى: غير محدد — بانتظار اختبار تحديد المستوى ومراجعة النتيجة
 اسم مستخدم الطالب: ${data.studentUsername}
 كلمة مرور الطالب: ${data.studentPassword}
 رابط دخول الطالب: ${new URL("student.html",location.href).href}
@@ -144,7 +144,7 @@ async function createLearner(event) {
         <p><strong>${safe(data.learnerName)}</strong> — ${safe(data.grade)}</p>
         <p>دخول الطالب: <strong>${safe(data.studentUsername)}</strong></p>
         <p>دخول ولي الأمر: <strong>${safe(data.guardianEmail)}</strong></p>
-        <p>تم ربط ملف الطالب بحساب ولي الأمر.</p>
+        <p>لم يُحدد مستوى الطالب بعد؛ سيؤدي اختبار تحديد المستوى أولًا ثم تُعتمد خطته التعليمية بعد مراجعة النتيجة.</p>
         <textarea id="invitation-message-copy" rows="12" readonly style="width:100%">${safe(text)}</textarea>
         <button type="button" class="login-submit" id="copy-invitation-message">نسخ بيانات الحسابين</button>
       </article>`;
@@ -187,7 +187,7 @@ async function loadAdminData() {
     ]);
     $("academy-learners").innerHTML=learners.empty
       ? "<p>لا يوجد متعلمون بعد.</p>"
-      : learners.docs.map(s=>{const d=s.data();return `<article class="technical-test-card"><strong>${safe(d.name)}</strong><p>${safe(d.grade)} · ${safe(d.guardianName)}</p><p>اسم مستخدم الطالب: ${safe(d.studentUsername || "غير مسجل")}</p><small>معرّف الملف: ${safe(s.id)}</small></article>`;}).join("");
+      : learners.docs.map(s=>{const d=s.data();return `<article class="technical-test-card"><strong>${safe(d.name)}</strong><p>${safe(d.grade)} · ${safe(d.guardianName)}</p><p>المستوى: ${safe(d.planLevel || "بانتظار تحديد المستوى")}</p><p>اسم مستخدم الطالب: ${safe(d.studentUsername || "غير مسجل")}</p><small>معرّف الملف: ${safe(s.id)}</small></article>`;}).join("");
     const pending=acceptances.docs.filter(s=>s.data().status==="pending");
     $("invitation-acceptances").innerHTML=pending.length
       ? pending.map(s=>{const d=s.data();return `<article class="technical-test-card"><strong>طلب ربط: ${safe(d.learnerName || d.learnerId)}</strong><p>ولي الأمر: ${safe(d.parentEmail || d.parentUid)}</p><button type="button" class="login-submit" data-approve="${safe(s.id)}">اعتماد الربط</button></article>`;}).join("")
