@@ -843,8 +843,9 @@ async function loadStudentSpace(user) {
     const profile = profileSnap.data();
     const resolvedLevel = String(profile.cefrLevel || account.planLevel || "").toUpperCase();
     const selectedPlanId = resolvedLevel === "B2" ? "ahmed" : (account.planId || account.studentId);
-    await renderLearningPlan(selectedPlanId, account.studentId, user.uid, account.parentUid);
 
+    // Show the authenticated student's home page as soon as the profile is ready.
+    // Loading saved lesson progress must not keep the entire portal on its auth spinner.
     document.getElementById("student-greeting").textContent =
       "مرحبًا يا " + (profile.name || "طالبنا المبدع");
 
@@ -869,6 +870,15 @@ async function loadStudentSpace(user) {
 
     message.hidden = true;
     currentLoadedUid = user.uid;
+
+    // Load the learning plan in the background after the portal is visible.
+    // A slow/offline Firestore progress query can no longer trap the student on the loading screen.
+    void renderLearningPlan(selectedPlanId, account.studentId, user.uid, account.parentUid)
+      .catch(planError => {
+        console.error("Learning plan could not be rendered:", planError);
+        const planHost = document.getElementById("student-learning-plan");
+        if (planHost) planHost.hidden = true;
+      });
 
   } catch (error) {
 
