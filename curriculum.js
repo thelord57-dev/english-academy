@@ -504,9 +504,9 @@ export const learningPlans = {
             {
               "prompt": "Why did nobody panic?",
               "options": [
-                "The staff had prepared a plan",
-                "In the entrance hall",
-                "The sound system"
+                "The staff had prepared an emergency plan",
+                "The visitors had left the museum",
+                "The technician had repaired the lights"
               ],
               "answer": "The staff had prepared a plan"
             }
@@ -970,13 +970,13 @@ export const learningPlans = {
               "answer": "A larger sorting area"
             },
             {
-              "prompt": "What makes the programme more effective?",
+              "prompt": "What did students do before the school introduced the programme?",
               "options": [
-                "Regular participation",
-                "Students suggested ways to reduce waste",
-                "Less rubbish goes to landfill"
+                "They suggested ways to reduce waste",
+                "They built a larger sorting area",
+                "They sent rubbish to landfill"
               ],
-              "answer": "Regular participation"
+              "answer": "They suggested ways to reduce waste"
             }
           ],
           "listeningQuestions": [
@@ -1204,13 +1204,13 @@ export const learningPlans = {
               "answer": "Her phone is on the desk"
             },
             {
-              "prompt": "What is one possible reason the library is quiet?",
+              "prompt": "What suggests that the manager may have left in a hurry?",
               "options": [
-                "An exam or workshop",
-                "The laptop is still running and the office is empty",
-                "The meeting room"
+                "The laptop is still running",
+                "The office has been cleaned",
+                "The meeting has been cancelled"
               ],
-              "answer": "An exam or workshop"
+              "answer": "The laptop is still running"
             }
           ],
           "listeningQuestions": [
@@ -1438,13 +1438,13 @@ export const learningPlans = {
               "answer": "The old buildings"
             },
             {
-              "prompt": "When is the bridge expected to open?",
+              "prompt": "Who is restoring the old buildings?",
               "options": [
-                "Next spring",
-                "Its traditional markets",
-                "More than a century ago"
+                "The municipality",
+                "Visitors to the market",
+                "A regional engineer"
               ],
-              "answer": "Next spring"
+              "answer": "The municipality"
             }
           ],
           "listeningQuestions": [
@@ -1672,13 +1672,13 @@ export const learningPlans = {
               "answer": "The room's equipment"
             },
             {
-              "prompt": "What makes the entrance accessible?",
+              "prompt": "Where can learners read?",
               "options": [
-                "Ramps",
-                "Last year",
-                "Residents who want practical skills"
+                "In a quiet area",
+                "In the equipment room",
+                "At the traditional market"
               ],
-              "answer": "Ramps"
+              "answer": "In a quiet area"
             }
           ],
           "listeningQuestions": [
