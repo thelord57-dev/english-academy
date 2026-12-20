@@ -998,26 +998,46 @@ document.getElementById("student-logout")
 // استعادة جلسة الطالب وإظهار الشاشة المناسبة بعد التحقق
 
 onAuthStateChanged(auth, async (user) => {
-
   loadingScreen.hidden = false;
   loginCard.hidden = true;
   homeCard.hidden = true;
+  window.__studentAuthResolved = false;
 
-  if (user) {
-
-    await loadStudentSpace(user);
-
-    if (homeCard.hidden) {
+  let timedOut = false;
+  const authWork = (async () => {
+    if (user) {
+      await loadStudentSpace(user);
+      if (homeCard.hidden) loginCard.hidden = false;
+    } else {
+      currentLoadedUid = null;
       loginCard.hidden = false;
     }
+  })();
 
-  } else {
+  const timeoutWork = new Promise(resolve => {
+    window.setTimeout(() => {
+      timedOut = true;
+      resolve();
+    }, 12000);
+  });
 
-    currentLoadedUid = null;
+  try {
+    await Promise.race([authWork, timeoutWork]);
+    if (timedOut) {
+      loginCard.hidden = false;
+      homeCard.hidden = true;
+      showMessage(
+        "استغرق التحقق من حسابك وقتًا أطول من المعتاد. تحقق من الاتصال ثم أعد تحميل الصفحة. إذا تكررت المشكلة، أرسل هذه الرسالة للمشرف.",
+        true
+      );
+    }
+  } catch (error) {
+    console.error("Student authentication initialization failed:", error);
     loginCard.hidden = false;
-
+    homeCard.hidden = true;
+    showMessage("تعذر تهيئة حساب الطالب. أعد تحميل الصفحة، وإذا تكررت المشكلة أرسل للمشرف صورة الشاشة.", true);
+  } finally {
+    loadingScreen.hidden = true;
+    window.__studentAuthResolved = true;
   }
-
-  loadingScreen.hidden = true;
-
 });
