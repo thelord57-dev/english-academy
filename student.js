@@ -321,6 +321,77 @@ async function renderLearningPlan(planId, studentId, uid, parentUid) {
       body=`<div class="vocab-learning-card"><div class="vocab-slide-progress"><i style="width:${((vocabStage+1)/3)*100}%"></i></div>${content}<div class="vocab-slide-controls"><button type="button" id="vocab-slide-prev" class="learning-secondary" ${vocabStage===0?"disabled":""}>السابق</button><button type="button" id="station-word-next" class="learning-complete" ${vocabStage===2?"disabled":""}>التالي ←</button></div></div>`;
     } else if (station.kind === "grammar") {
       const sets={
+        "Modals: obligation and advice":{title:"Modals: obligation, prohibition and advice",slides:[
+          ["القاعدة أولًا","نستخدم <b dir='ltr'>must / have to</b> للإلزام، و<b dir='ltr'>mustn't</b> للمنع، و<b dir='ltr'>don't have to</b> لعدم الضرورة، و<b dir='ltr'>should</b> للنصيحة."],
+          ["الإلزام: Must وHave to","<div class='grammar-example'><p dir='ltr'>Students must wear their ID cards.</p><small>يجب على الطلاب ارتداء بطاقاتهم.</small></div><div class='grammar-example'><p dir='ltr'>I have to finish my project.</p><small>يجب علي إنهاء مشروعي.</small></div>"],
+          ["المنع وعدم الإلزام","<b dir='ltr'>mustn't</b> تعني ممنوع: <b dir='ltr'>You mustn't copy.</b><br><b dir='ltr'>don't have to</b> تعني ليس ضروريًا: <b dir='ltr'>You don't have to print it.</b>"],
+          ["النصيحة: Should","نستخدم <b dir='ltr'>should + base verb</b> للنصيحة، ولا نضيف s بعد should.<div class='grammar-example'><p dir='ltr'>You should check your sources.</p><small>ينبغي أن تتحقق من مصادرك.</small></div>"],
+          ["مثال محلول","<h3 dir='ltr'>It is optional. You ___ attend.</h3><p>الإجابة: <b dir='ltr'>don't have to</b>؛ لأن الحضور اختياري وليس ممنوعًا.</p>"]
+        ],drills:[
+          ["You ___ copy another student's work.",["mustn't","don't have to"],"mustn't","mustn't تعبر عن المنع."],
+          ["It is optional. You ___ attend.",["don't have to","mustn't"],"don't have to","عدم الإلزام لا يعني المنع."],
+          ["You ___ organise your study time.",["should","mustn't"],"should","should تقدم نصيحة."],
+          ["Students ___ submit the project by Sunday.",["must","mustn't"],"must","must تعبر عن الإلزام."],
+          ["Which sentence gives advice?",["You should check your answers.","You mustn't check your answers."],"You should check your answers.","should تستخدم للنصيحة."],
+          ["After should, use ___.",["the base verb","verb + s"],"the base verb","لا نضيف s ولا to بعد should."]
+        ]},
+        "Articles and countability":{title:"Countable and uncountable nouns",slides:[
+          ["القاعدة أولًا","الاسم المعدود يمكن عده وله مفرد وجمع: <b dir='ltr'>a book / two books</b>. الاسم غير المعدود لا نعده مباشرة عادة: <b dir='ltr'>information, advice, equipment</b>."],
+          ["A وAn مع المعدود المفرد","نستخدم <b dir='ltr'>a/an</b> مع اسم مفرد معدود: <b dir='ltr'>a book</b> و<b dir='ltr'>an apple</b>. لا نستخدمهما مع information أو advice."],
+          ["Some وMuch وMany","<b dir='ltr'>some</b> مع الجمع المعدود وغير المعدود، <b dir='ltr'>many</b> مع الجمع المعدود، و<b dir='ltr'>much</b> مع غير المعدود غالبًا في السؤال والنفي."],
+          ["عبّر عن الكمية","مع غير المعدود نستخدم وحدة قياس: <b dir='ltr'>a piece of advice</b> و<b dir='ltr'>a piece of information</b>. ولا نقول عادة advices أو informations."],
+          ["مثال محلول","<h3 dir='ltr'>I need ___ useful information.</h3><p>الإجابة: <b dir='ltr'>some</b>؛ لأن information اسم غير معدود.</p>"]
+        ],drills:[
+          ["Choose: ___ information",["some","an"],"some","information غير معدود."],
+          ["Choose: ___ book",["a","much"],"a","book اسم مفرد معدود."],
+          ["How ___ students are there?",["many","much"],"many","students جمع معدود."],
+          ["How ___ water do you need?",["much","many"],"much","water غير معدود."],
+          ["Choose the correct phrase.",["a piece of advice","an advice"],"a piece of advice","نستخدم piece of مع advice."],
+          ["Choose the correct sentence.",["The equipment is ready.","The equipments are ready."],"The equipment is ready.","equipment غير معدود ويعامل كمفرد."]
+        ]},
+        "Linking ideas clearly":{title:"Linkers: contrast, reason and result",slides:[
+          ["القاعدة أولًا","تربط أدوات الربط الأفكار وتوضح العلاقة بينها: سبب، نتيجة، أو تباين. اختر الأداة حسب معنى الجملتين."],
+          ["التباين: Although وHowever","<b dir='ltr'>although</b> تدخل على جملة: <b dir='ltr'>Although it was late, we continued.</b> أما <b dir='ltr'>however</b> فتربط جملتين غالبًا بعد نقطة أو فاصلة منقوطة."],
+          ["النتيجة: Therefore","نستخدم <b dir='ltr'>therefore</b> لتقديم نتيجة: <b dir='ltr'>It was raining; therefore, we stayed inside.</b>"],
+          ["المقارنة: Whereas","نستخدم <b dir='ltr'>whereas</b> للمقارنة بين حقيقتين متباينتين: <b dir='ltr'>Ali likes reading, whereas Omar prefers sport.</b>"],
+          ["مثال محلول","<h3 dir='ltr'>___ she was tired, she finished the task.</h3><p>الإجابة: <b dir='ltr'>Although</b>؛ لأن الجملة تعرض تباينًا.</p>"]
+        ],drills:[
+          ["___ it was late, we continued.",["Although","Therefore"],"Although","الجملة تعرض تباينًا."],
+          ["It was raining; ___, we stayed inside.",["therefore","whereas"],"therefore","الجملة الثانية نتيجة للأولى."],
+          ["Mona likes tea, ___ Sara prefers coffee.",["whereas","therefore"],"whereas","نقارن بين تفضيلين مختلفين."],
+          ["Which linker introduces contrast?",["however","therefore"],"however","however تعني مع ذلك."],
+          ["Choose the correct sentence.",["Although he was ill, he attended.","Although he was ill, but he attended."],"Although he was ill, he attended.","لا نجمع although وbut في التركيب نفسه."],
+          ["The bus was late; ___, we missed the start.",["therefore","although"],"therefore","therefore تقدم النتيجة."]
+        ]},
+        "Numbers, time and days":{title:"Telling the time and using at",slides:[
+          ["القاعدة أولًا","نستخدم <b dir='ltr'>o'clock</b> للساعة تمامًا، و<b dir='ltr'>half past</b> للنصف بعد الساعة. ونستخدم حرف الجر <b dir='ltr'>at</b> قبل وقت محدد."],
+          ["الساعة تمامًا","<b dir='ltr'>4:00 = four o'clock</b>. مثال: <b dir='ltr'>My lesson starts at four o'clock.</b>"],
+          ["النصف والربع","<b dir='ltr'>4:30 = half past four</b>، و<b dir='ltr'>4:15 = quarter past four</b>، و<b dir='ltr'>4:45 = quarter to five</b>."],
+          ["أيام الأسبوع","تبدأ أسماء الأيام بحرف كبير: Monday, Tuesday, Friday. نستخدم <b dir='ltr'>on</b> مع اليوم: <b dir='ltr'>on Monday</b>، و<b dir='ltr'>at</b> مع الساعة."],
+          ["مثال محلول","<h3 dir='ltr'>The class starts ___ 4:30.</h3><p>الإجابة: <b dir='ltr'>at</b>؛ لأنها ساعة محددة.</p>"]
+        ],drills:[
+          ["4:30 means ___.",["half past four","quarter past four"],"half past four","30 دقيقة بعد الرابعة تعني النصف."],
+          ["I wake up ___ six o'clock.",["at","on"],"at","نستخدم at مع الساعة."],
+          ["We have English ___ Monday.",["on","at"],"on","نستخدم on مع أيام الأسبوع."],
+          ["5:15 means ___.",["quarter past five","quarter to five"],"quarter past five","15 دقيقة بعد الخامسة."],
+          ["Which is written correctly?",["Wednesday","wednesday"],"Wednesday","أسماء الأيام تبدأ بحرف كبير."],
+          ["7:45 means ___.",["quarter to eight","quarter past seven"],"quarter to eight","بقي ربع ساعة على الثامنة."]
+        ]},
+        "Likes and dislikes":{title:"Expressing likes and dislikes",slides:[
+          ["القاعدة أولًا","للتعبير عن الإعجاب نستخدم <b dir='ltr'>like, love, enjoy</b>، ولعدم الإعجاب نستخدم <b dir='ltr'>don't like</b> أو <b dir='ltr'>dislike</b>."],
+          ["الفعل بعد Like وLove","يمكن أن يأتي اسم أو فعل ينتهي بـ<b dir='ltr'>-ing</b>: <b dir='ltr'>I like football.</b> و<b dir='ltr'>I like reading.</b>"],
+          ["Enjoy يتبعه -ing","بعد <b dir='ltr'>enjoy</b> نستخدم الفعل مع <b dir='ltr'>-ing</b>: <b dir='ltr'>I enjoy reading stories.</b> ولا نقول enjoy to read."],
+          ["إضافة السبب باستخدام Because","نستخدم <b dir='ltr'>because</b> لذكر السبب: <b dir='ltr'>I like English because it is useful.</b>"],
+          ["مثال محلول","<h3 dir='ltr'>She enjoys ___ stories.</h3><p>الإجابة: <b dir='ltr'>reading</b>؛ لأن enjoy يتبعها فعل ing.</p>"]
+        ],drills:[
+          ["I enjoy ___ books.",["reading","read"],"reading","enjoy يتبعها فعل ing."],
+          ["She ___ playing tennis.",["likes","like"],"likes","She مفرد؛ نضيف s للفعل."],
+          ["I like ___ football.",["playing","play"],"playing","بعد like يمكن استخدام فعل ing."],
+          ["I study quietly ___ I can focus.",["because","whereas"],"because","because تقدم السبب."],
+          ["Choose the negative sentence.",["I don't like noise.","I like noise."],"I don't like noise.","don't like تعبر عن عدم الإعجاب."],
+          ["Which sentence is correct?",["He enjoys drawing.","He enjoy draw."],"He enjoys drawing.","مع He نضيف s إلى enjoys، وبعدها drawing."]
+        ]}
+      };
         "Introducing yourself":{title:"Verb to be: am, is, are",slides:[
           ["ما الفعل؟","الفعل كلمة تعبّر عن فعل أو حدث أو حالة. أمثلة: <b dir='ltr'>eat</b> = يأكل، <b dir='ltr'>play</b> = يلعب، <b dir='ltr'>sleep</b> = ينام. وهناك أفعال تربط الاسم أو الضمير بمعلومة تصفه."],
           ["ما وظيفة الفعل Be؟","نستخدم <b dir='ltr'>be</b> للتعريف بالشخص وذكر صفته أو حالته أو مكانه. في المضارع يتغير شكله إلى <b dir='ltr'>am</b> و<b dir='ltr'>is</b> و<b dir='ltr'>are</b>. اختيار الفعل يعتمد على الفاعل."],
