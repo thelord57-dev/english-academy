@@ -478,8 +478,8 @@ export const learningPlans = {
               "prompt": "Where had the visitors gathered?",
               "options": [
                 "In the entrance hall",
-                "The sound system",
-                "They went out"
+                "In the museum café",
+                "Outside the main gate"
               ],
               "answer": "In the entrance hall"
             },
@@ -487,8 +487,8 @@ export const learningPlans = {
               "prompt": "What was the technician checking?",
               "options": [
                 "The sound system",
-                "In the entrance hall",
-                "They went out"
+                "The emergency lights",
+                "The visitor register"
               ],
               "answer": "The sound system"
             },
@@ -545,8 +545,8 @@ export const learningPlans = {
               "prompt": "مراجعة قراءة 1: Where had the visitors gathered?",
               "options": [
                 "In the entrance hall",
-                "The sound system",
-                "They went out"
+                "In the museum café",
+                "Outside the main gate"
               ],
               "answer": "In the entrance hall"
             },
@@ -554,8 +554,8 @@ export const learningPlans = {
               "prompt": "مراجعة قراءة 2: What was the technician checking?",
               "options": [
                 "The sound system",
-                "In the entrance hall",
-                "They went out"
+                "The emergency lights",
+                "The visitor register"
               ],
               "answer": "The sound system"
             },
