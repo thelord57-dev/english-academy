@@ -855,14 +855,18 @@ async function loadStudentSpace(user) {
       profile.cefrLevel || account.planLevel || "لم يحدد بعد";
 
     document.getElementById("student-status").textContent =
-      profile.placementTestStatus === "completed"
-        ? "الاختبار مكتمل — بانتظار المراجعة"
-        : "بانتظار تحديد المستوى";
+      profile.placementTestStatus === "reviewed"
+        ? "تم اعتماد مستواك — " + (profile.cefrLevel || resolvedLevel)
+        : profile.placementTestStatus === "completed"
+          ? "الاختبار مكتمل — بانتظار اعتماد المشرف"
+          : "بانتظار تحديد المستوى";
 
     document.getElementById("student-next-step").textContent =
-      profile.placementTestStatus === "completed"
-        ? "أحسنت! اكتمل الاختبار التشخيصي. ستُراجع النتيجة قبل اعتماد مستواك وبناء مسارك التعليمي."
-        : "خطوتك التالية هي إكمال اختبار تحديد المستوى.";
+      profile.placementTestStatus === "reviewed" && resolvedLevel === "B2"
+        ? "أهلًا بك في مسار B2. ابدأ درسك الأول وتقدم خطوة بخطوة."
+        : profile.placementTestStatus === "completed"
+          ? "أحسنت! اكتمل الاختبار التشخيصي. النتيجة بانتظار اعتماد المشرف."
+          : "خطوتك التالية هي إكمال اختبار تحديد المستوى.";
 
     loginCard.hidden = true;
     homeCard.hidden = false;
