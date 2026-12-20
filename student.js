@@ -538,10 +538,11 @@ async function renderLearningPlan(planId, studentId, uid, parentUid) {
       utterance.rate = rate;
       window.speechSynthesis.speak(utterance);
     };
-    const repeatLines = plan.level === "A1"
-      ? ["I am a student.","I live in Dammam.","I enjoy playing football."]
-      : ["I have recently started listening to English podcasts.","I have practised twice a week since joining the group.","I am still working towards my goal."];
-    stationHost.querySelectorAll("[data-speak-line]").forEach(button=>button.addEventListener("click",()=>say(repeatLines[Number(button.dataset.speakLine)]||"",0.78,"en-US")));
+    const repeatLines = Array.isArray(lesson.speakingLines) ? lesson.speakingLines : [];
+    stationHost.querySelectorAll("[data-speak-line]").forEach(button=>button.addEventListener("click",()=>{
+      const line = repeatLines[Number(button.dataset.speakLine)];
+      if (line) say(line,0.78,"en-US");
+    }));
     const speakingChecks=stationHost.querySelectorAll(".pronunciation-line input[type=checkbox]");
     speakingChecks.forEach(()=>{});
     if(speakingChecks.length) speakingChecks.forEach(check=>check.addEventListener("change",()=>{
