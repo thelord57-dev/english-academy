@@ -174,7 +174,7 @@ export const learningPlans = {
         {title:"Monthly review and next level check",words:"راجع أهم 40 كلمة تعلمتها",grammar:"راجع be، المضارع، الماضي، المستقبل، الأسئلة، المكان والضمائر.",reading:"Learning English takes time. A little practice every day can help. Read short texts, listen carefully, learn new words, and speak without fear of making mistakes.",listening:"I practise English for thirty minutes every day. I review old words and learn a few new words. I feel more confident now.",listeningQuestions:[{"prompt":"How long does the speaker practise English every day?","options":["Thirty minutes","Fifteen minutes","One hour"],"answer":"Thirty minutes"},{"prompt":"What does the speaker review?","options":["Old words","Only new grammar","Maths exercises"],"answer":"Old words"}],speak:"قدم نفسك وتحدث عن يومك وأمس وخطط الغد.",task:"اختبار ختامي: مفردات 10، قواعد 10، قراءة 5، استماع 5، وتسجيل حديث دقيقة.",check:"اكتب جملة عن اليوم، وجملة عن أمس، وجملة عن الغد."}
       ]}
     ]
-  }
+  },
   ahmed: {
   "level": "B2",
   "target": "مسار B2 مستقل لمدة 28 يومًا: تطوير الدقة والطلاقة والقراءة التحليلية والاستماع والكتابة الأكاديمية والتواصل.",
