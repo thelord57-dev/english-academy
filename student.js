@@ -1,5 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { learningPlans } from "./curriculum.js?v=amer-speaking-lines-20261220";
+import { learningPlans } from "./curriculum.js?v=week1-content-complete-20261220";
 
 // Isolate all new learning records from the archived curriculum.
 const PLAN_VERSION = "foundation-v2";
