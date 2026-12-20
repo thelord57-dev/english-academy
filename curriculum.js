@@ -175,7 +175,7 @@ export const learningPlans = {
       ]}
     ]
   }
-  ahmed:   ahmed: {
+  ahmed: {
     "level": "B2",
     "target": "مسار B2 مستقل لمدة 28 يومًا: تطوير الدقة والطلاقة والقراءة التحليلية والاستماع والكتابة الأكاديمية والتواصل.",
     "weeks": [
@@ -5633,6 +5633,207 @@ export const learningPlans = {
             "words": "synthesise (يلخص ويربط) · evaluate (يقيّم) · justify (يبرر) · coherent (مترابط) · refine (يحسّن)",
             "grammar": "ادمج التراكيب التي تعلمتها خلال المسار: الأزمنة المتقدمة، الشرط، المبني للمجهول، الجمل الموصولة، أدوات الربط، الأفعال الناقصة، والتعبير عن الرأي. اختر التركيب وفق المعنى والسياق، وراجع الدقة والاتساق.",
             "reading": "A regional education centre introduced a mentoring programme to help adult learners improve their digital skills. During the first six months, participants attended practical workshops and received individual feedback. Although some learners initially lacked confidence, most became more independent after completing real-world tasks. The evaluation found that regular support was more effective than occasional lectures. The centre now plans to expand the programme, provided that sufficient funding is available. Its next priority is to measure long-term outcomes rather than relying only on attendance figures.",
+            "listening": "The speaker introduces b2 final integrated challenge. One point highlighted is Adult learners' digital skills. The speaker also refers to Regular practical support and feedback. Another detail is Long-term outcomes. The discussion concludes with Sufficient funding.",
+            "speakingLines": [
+              "The strongest evidence comes from the evaluation results.",
+              "Although the programme was effective, further measurement is needed.",
+              "I would recommend expanding it if sufficient funding were available."
+            ],
+            "speak": "قدّم عرضًا شفهيًا من دقيقتين إلى ثلاث دقائق: لخّص المشكلة، قيّم الحل، اذكر دليلًا، اعرض قيدًا أو وجهة نظر مخالفة، ثم قدم توصية مبررة.",
+            "task": "اكتب مقالًا من 180–220 كلمة تقيّم فيه برنامجًا تعليميًا أو مبادرة مجتمعية. استخدم مقدمة واضحة، حجتين مدعومتين، وجهة نظر مخالفة، وخاتمة متوازنة.",
+            "check": "راجع فقرتك وحدد مثالًا واحدًا على تركيب متقدم، وأداة ربط، وجملة تعبر عن احتمال أو نتيجة.",
+            "readingQuestions": [
+              {
+                "prompt": "What was the programme designed to improve?",
+                "options": [
+                  "Adult learners' digital skills",
+                  "Children's sports performance",
+                  "The centre's transport system"
+                ],
+                "answer": "Adult learners' digital skills"
+              },
+              {
+                "prompt": "What helped learners become more independent?",
+                "options": [
+                  "Regular practical support and feedback",
+                  "Occasional lectures only",
+                  "Attendance without activities"
+                ],
+                "answer": "Regular practical support and feedback"
+              },
+              {
+                "prompt": "What does the centre want to measure next?",
+                "options": [
+                  "Long-term outcomes",
+                  "The number of posters",
+                  "The length of each workshop"
+                ],
+                "answer": "Long-term outcomes"
+              },
+              {
+                "prompt": "What condition is attached to expanding the programme?",
+                "options": [
+                  "Sufficient funding",
+                  "A new building in another city",
+                  "Fewer participants"
+                ],
+                "answer": "Sufficient funding"
+              }
+            ],
+            "listeningQuestions": [
+              {
+                "prompt": "What topic does the speaker introduce?",
+                "options": [
+                  "B2 final integrated challenge",
+                  "A sports result",
+                  "A travel advertisement"
+                ],
+                "answer": "B2 final integrated challenge"
+              },
+              {
+                "prompt": "Which point does the speaker highlight?",
+                "options": [
+                  "Adult learners' digital skills",
+                  "An unrelated event",
+                  "A different subject"
+                ],
+                "answer": "Adult learners' digital skills"
+              },
+              {
+                "prompt": "Which detail is mentioned later in the recording?",
+                "options": [
+                  "Long-term outcomes",
+                  "A weather forecast",
+                  "A personal address"
+                ],
+                "answer": "Long-term outcomes"
+              }
+            ],
+            "grammarQuestions": [
+              {
+                "prompt": "Which grammar focus is being practised in this lesson?",
+                "options": [
+                  "ادمج التراكيب التي تعلمتها خلال المسار: الأزمنة المتقدمة، الشرط، المبني للمجهول، الجمل الموصولة، أدوات الربط، الأفعال الناقصة، والتعبير عن الرأي. اختر التركيب وفق المعنى والسياق، وراجع الدقة والاتساق.",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
+                ],
+                "answer": "ادمج التراكيب التي تعلمتها خلال المسار: الأزمنة المتقدمة، الشرط، المبني للمجهول، الجمل الموصولة، أدوات الربط، الأفعال الناقصة، والتعبير عن الرأي. اختر التركيب وفق المعنى والسياق، وراجع الدقة والاتساق.",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
+              },
+              {
+                "prompt": "What should guide your choice of this structure?",
+                "options": [
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
+                ],
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
+              },
+              {
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
+                "options": [
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
+                ],
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
+              },
+              {
+                "prompt": "How can you demonstrate independent control of today's grammar?",
+                "options": [
+                  "Write an original sentence using it correctly",
+                  "Copy a sentence without understanding it",
+                  "Avoid using the structure"
+                ],
+                "answer": "Write an original sentence using it correctly",
+                "explanation": "إنشاء مثال جديد يختبر قدرتك على استخدام القاعدة."
+              }
+            ],
+            "reviewQuestions": [
+              {
+                "prompt": "What was the programme designed to improve?",
+                "options": [
+                  "Adult learners' digital skills",
+                  "Children's sports performance",
+                  "The centre's transport system"
+                ],
+                "answer": "Adult learners' digital skills"
+              },
+              {
+                "prompt": "What helped learners become more independent?",
+                "options": [
+                  "Regular practical support and feedback",
+                  "Occasional lectures only",
+                  "Attendance without activities"
+                ],
+                "answer": "Regular practical support and feedback"
+              },
+              {
+                "prompt": "What does the centre want to measure next?",
+                "options": [
+                  "Long-term outcomes",
+                  "The number of posters",
+                  "The length of each workshop"
+                ],
+                "answer": "Long-term outcomes"
+              },
+              {
+                "prompt": "What topic does the speaker introduce?",
+                "options": [
+                  "B2 final integrated challenge",
+                  "A sports result",
+                  "A travel advertisement"
+                ],
+                "answer": "B2 final integrated challenge"
+              },
+              {
+                "prompt": "Which point does the speaker highlight?",
+                "options": [
+                  "Adult learners' digital skills",
+                  "An unrelated event",
+                  "A different subject"
+                ],
+                "answer": "Adult learners' digital skills"
+              },
+              {
+                "prompt": "Which grammar focus is being practised in this lesson?",
+                "options": [
+                  "ادمج التراكيب التي تعلمتها خلال المسار: الأزمنة المتقدمة، الشرط، المبني للمجهول، الجمل الموصولة، أدوات الربط، الأفعال الناقصة، والتعبير عن الرأي. اختر التركيب وفق المعنى والسياق، وراجع الدقة والاتساق.",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
+                ],
+                "answer": "ادمج التراكيب التي تعلمتها خلال المسار: الأزمنة المتقدمة، الشرط، المبني للمجهول، الجمل الموصولة، أدوات الربط، الأفعال الناقصة، والتعبير عن الرأي. اختر التركيب وفق المعنى والسياق، وراجع الدقة والاتساق.",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
+              },
+              {
+                "prompt": "What should guide your choice of this structure?",
+                "options": [
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
+                ],
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
+              },
+              {
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
+                "options": [
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
+                ],
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
+              }
+            ]
+          },
+          {
+            "title": "B2 final integrated challenge",
+            "words": "synthesise (يلخص ويربط) · evaluate (يقيّم) · justify (يبرر) · coherent (مترابط) · refine (يحسّن)",
+            "grammar": "ادمج التراكيب التي تعلمتها خلال المسار: الأزمنة المتقدمة، الشرط، المبني للمجهول، الجمل الموصولة، أدوات الربط، الأفعال الناقصة، والتعبير عن الرأي. اختر التركيب وفق المعنى والسياق، وراجع الدقة والاتساق.",
+            "reading": "A regional education centre introduced a mentoring programme to help adult learners improve their digital skills. During the first six months, participants attended practical workshops and received individual feedback. Although some learners initially lacked confidence, most became more independent after completing real-world tasks. The evaluation found that regular support was more effective than occasional lectures. The centre now plans to expand the programme, provided that sufficient funding is available. Its next priority is to measure long-term outcomes rather than relying only on attendance figures.",
             "listening": "The centre reviewed its mentoring programme after six months. The evaluation suggested that practical workshops and individual feedback had helped learners become more independent. However, the team noted that attendance alone could not demonstrate long-term success. They recommended tracking how confidently participants use digital tools in everyday situations.",
             "speakingLines": [
               "The strongest evidence comes from the evaluation results.",
@@ -5749,83 +5950,6 @@ export const learningPlans = {
                 ],
                 "answer": "I would recommend expanding it.",
                 "explanation": "I would recommend صيغة مهذبة لتقديم توصية."
-              }
-            ],
-            "reviewQuestions": [
-              {
-                "prompt": "What was the programme designed to improve?",
-                "options": [
-                  "Adult learners' digital skills",
-                  "Children's sports performance",
-                  "The centre's transport system"
-                ],
-                "answer": "Adult learners' digital skills"
-              },
-              {
-                "prompt": "What helped learners become more independent?",
-                "options": [
-                  "Regular practical support and feedback",
-                  "Occasional lectures only",
-                  "Attendance without activities"
-                ],
-                "answer": "Regular practical support and feedback"
-              },
-              {
-                "prompt": "What does the centre want to measure next?",
-                "options": [
-                  "Long-term outcomes",
-                  "The number of posters",
-                  "The length of each workshop"
-                ],
-                "answer": "Long-term outcomes"
-              },
-              {
-                "prompt": "What did the team review?",
-                "options": [
-                  "The mentoring programme",
-                  "A sports competition",
-                  "A transport service"
-                ],
-                "answer": "The mentoring programme"
-              },
-              {
-                "prompt": "What could not demonstrate long-term success on its own?",
-                "options": [
-                  "Attendance figures",
-                  "Individual feedback",
-                  "Practical workshops"
-                ],
-                "answer": "Attendance figures"
-              },
-              {
-                "prompt": "Which sentence expresses a condition for a future plan?",
-                "options": [
-                  "The centre will expand if funding is available.",
-                  "The centre expanded yesterday.",
-                  "The centre is larger than before."
-                ],
-                "answer": "The centre will expand if funding is available.",
-                "explanation": "نستخدم الشرط الأول لشرط محتمل في المستقبل."
-              },
-              {
-                "prompt": "Which phrase introduces a contrast?",
-                "options": [
-                  "Although the programme was effective",
-                  "Because the programme was effective",
-                  "For example the programme"
-                ],
-                "answer": "Although the programme was effective",
-                "explanation": "Although تقدم جملة تنازلية تبين التباين."
-              },
-              {
-                "prompt": "Which sentence uses the passive voice?",
-                "options": [
-                  "The programme was evaluated after six months.",
-                  "The team evaluates the programme.",
-                  "Learners attend workshops."
-                ],
-                "answer": "The programme was evaluated after six months.",
-                "explanation": "was evaluated مبني للمجهول."
               }
             ]
           }
