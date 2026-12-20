@@ -590,6 +590,12 @@ service cloud.firestore {
       allow update, delete: if isAdmin();
     }
 
+    // Collection-group queries for placementAttempts require a recursive rule.
+    // Read-only access is restricted to the academy administrator.
+    match /{path=**}/placementAttempts/{attemptId} {
+      allow read: if isAdmin();
+    }
+
     // منع الوصول إلى أي مسار آخر غير مصرح به.
     match /{document=**} {
       allow read, write: if false;
