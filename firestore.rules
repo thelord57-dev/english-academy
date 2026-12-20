@@ -74,6 +74,33 @@ service cloud.firestore {
         && request.resource.data.status == 'submitted_for_review';
     }
 
+    function validAdminPlacementProfileUpdate() {
+      return isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'cefrLevel','assignedPlanLevel','placementTestStatus','learningStatus',
+          'placementReviewedLevel','placementReviewedAt','placementReviewedBy'
+        ])
+        && request.resource.data.cefrLevel == 'B2'
+        && request.resource.data.assignedPlanLevel == 'B2'
+        && request.resource.data.placementTestStatus == 'reviewed'
+        && request.resource.data.learningStatus == 'active'
+        && request.resource.data.placementReviewedLevel == 'B2'
+        && request.resource.data.placementReviewedAt == request.time
+        && request.resource.data.placementReviewedBy == request.auth.uid;
+    }
+
+    function validAdminPlacementAttemptReview() {
+      return isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'status','reviewedLevel','reviewedAt','reviewedBy'
+        ])
+        && resource.data.status == 'submitted_for_review'
+        && request.resource.data.status == 'reviewed'
+        && request.resource.data.reviewedLevel == 'B2'
+        && request.resource.data.reviewedAt == request.time
+        && request.resource.data.reviewedBy == request.auth.uid;
+    }
+
     function validStudentResultUpdate() {
       return request.resource.data.diff(resource.data)
         .affectedKeys().hasOnly([
@@ -132,7 +159,8 @@ service cloud.firestore {
 
       match /students/{studentId} {
         allow read: if isParent(parentId)
-          || studentBelongsTo(parentId, studentId);
+          || studentBelongsTo(parentId, studentId)
+          || isAdmin();
 
         allow create, delete: if isParent(parentId) || isAdmin();
 
@@ -140,16 +168,19 @@ service cloud.firestore {
           || (
             studentBelongsTo(parentId, studentId)
             && validStudentResultUpdate()
-          );
+          )
+          || validAdminPlacementProfileUpdate();
 
         match /placementAttempts/{attemptId} {
           allow read: if isParent(parentId)
-            || studentBelongsTo(parentId, studentId);
+            || studentBelongsTo(parentId, studentId)
+            || isAdmin();
 
           allow create: if isParent(parentId)
             || validStudentAttempt(parentId, studentId);
 
-          allow update, delete: if isParent(parentId);
+          allow update: if isParent(parentId) || validAdminPlacementAttemptReview();
+          allow delete: if isParent(parentId);
         }
 
         // إنجازات المنهج اليومي: الطالب يكتب سجله، وولي الأمر يقرأه.
