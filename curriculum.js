@@ -508,7 +508,7 @@ export const learningPlans = {
                 "The visitors had left the museum",
                 "The technician had repaired the lights"
               ],
-              "answer": "The staff had prepared a plan"
+              "answer": "The staff had prepared an emergency plan"
             }
           ],
           "listeningQuestions": [
@@ -1912,13 +1912,13 @@ export const learningPlans = {
               "answer": "Local artists"
             },
             {
-              "prompt": "What did the speaker decide to do?",
+              "prompt": "What did the volunteers decide to do with the event?",
               "options": [
-                "Practise with a partner",
-                "A weekend event",
-                "Until the weather improved"
+                "Postpone it until the weather improved",
+                "Cancel it permanently",
+                "Move it to another town"
               ],
-              "answer": "Practise with a partner"
+              "answer": "Postpone it until the weather improved"
             }
           ],
           "listeningQuestions": [
@@ -2380,13 +2380,13 @@ export const learningPlans = {
               "answer": "The clear timetable"
             },
             {
-              "prompt": "Who suggested a simpler method?",
+              "prompt": "What did the team review after receiving mixed feedback?",
               "options": [
-                "The speaker's colleague",
-                "The quality of communication",
-                "The number of meetings"
+                "The project",
+                "The number of meetings",
+                "The clear timetable"
               ],
-              "answer": "The speaker's colleague"
+              "answer": "The project"
             }
           ],
           "listeningQuestions": [
@@ -2614,13 +2614,13 @@ export const learningPlans = {
               "answer": "That customer data had been affected"
             },
             {
-              "prompt": "What did the teacher remind students to do?",
+              "prompt": "What did the company advise users to do?",
               "options": [
-                "Submit the assignment by Thursday",
-                "On Monday",
-                "The fault"
+                "Update the application",
+                "Wait until Friday",
+                "Contact the spokesperson"
               ],
-              "answer": "Submit the assignment by Thursday"
+              "answer": "Update the application"
             }
           ],
           "listeningQuestions": [
@@ -2839,22 +2839,22 @@ export const learningPlans = {
               "answer": "Greater flexibility"
             },
             {
-              "prompt": "Why might the second proposal save money?",
+              "prompt": "Which proposal required frequent maintenance?",
               "options": [
-                "It needs less frequent maintenance",
                 "The first proposal",
-                "Greater flexibility"
+                "The second proposal",
+                "Neither proposal"
               ],
-              "answer": "It needs less frequent maintenance"
+              "answer": "The first proposal"
             },
             {
-              "prompt": "Why do some residents prefer cars?",
+              "prompt": "What may the second proposal do in the long term?",
               "options": [
-                "Workplaces are not easily accessible by bus",
-                "The first proposal",
-                "Greater flexibility"
+                "Save money",
+                "Increase maintenance",
+                "Reduce flexibility"
               ],
-              "answer": "Workplaces are not easily accessible by bus"
+              "answer": "Save money"
             }
           ],
           "listeningQuestions": [
@@ -3316,13 +3316,13 @@ export const learningPlans = {
               "answer": "Reliable evidence"
             },
             {
-              "prompt": "What should speakers support with examples?",
+              "prompt": "What did the committee use to evaluate the proposal?",
               "options": [
-                "Their claims",
-                "The proposal",
-                "Accuracy"
+                "Clear criteria",
+                "Personal preference",
+                "Customer complaints"
               ],
-              "answer": "Their claims"
+              "answer": "Clear criteria"
             }
           ],
           "listeningQuestions": [
@@ -3556,13 +3556,13 @@ export const learningPlans = {
               "answer": "Difficulties for new employees"
             },
             {
-              "prompt": "What can become harder without regular contact?",
+              "prompt": "What view does the survey support?",
               "options": [
-                "Teamwork",
-                "It can increase productivity",
-                "Employees avoid commuting"
+                "Flexibility helps many workers",
+                "Remote work suits every job",
+                "New employees need less guidance"
               ],
-              "answer": "Teamwork"
+              "answer": "Flexibility helps many workers"
             }
           ],
           "listeningQuestions": [
@@ -4258,13 +4258,13 @@ export const learningPlans = {
               "answer": "A digital copy"
             },
             {
-              "prompt": "Why could the speaker not join?",
+              "prompt": "Why was printing every page unnecessary?",
               "options": [
-                "Another task",
-                "Nobody checked the final date",
-                "Confirmed the deadline earlier"
+                "The client had requested a digital copy",
+                "The report was submitted early",
+                "The team had checked every date"
               ],
-              "answer": "Another task"
+              "answer": "The client had requested a digital copy"
             }
           ],
           "listeningQuestions": [
@@ -4960,13 +4960,13 @@ export const learningPlans = {
               "answer": "Staggered arrival times"
             },
             {
-              "prompt": "What could schools measure?",
+              "prompt": "What would staggered arrival times do?",
               "options": [
-                "Food waste",
-                "Traffic congestion",
-                "Many families arrive at the same time"
+                "Spread vehicles across a longer period",
+                "Increase the number of cars",
+                "Move the school entrance"
               ],
-              "answer": "Food waste"
+              "answer": "Spread vehicles across a longer period"
             }
           ],
           "listeningQuestions": [
@@ -5200,13 +5200,13 @@ export const learningPlans = {
               "answer": "Qualify them"
             },
             {
-              "prompt": "Who may not suit online lessons?",
+              "prompt": "How can speakers express a qualified opinion?",
               "options": [
-                "Learners needing immediate support",
-                "Listening carefully",
-                "Respectfully"
+                "By saying a suggestion works in some situations but not others",
+                "By repeating the same opinion",
+                "By avoiding all disagreement"
               ],
-              "answer": "Learners needing immediate support"
+              "answer": "By saying a suggestion works in some situations but not others"
             }
           ],
           "listeningQuestions": [
@@ -5902,13 +5902,13 @@ export const learningPlans = {
               "answer": "The deadline"
             },
             {
-              "prompt": "What did they learn to monitor?",
+              "prompt": "What did the team keep an eye on?",
               "options": [
-                "The details",
-                "Receiving honest feedback",
-                "A costly mistake"
+                "Quality",
+                "The project deadline only",
+                "The number of team members"
               ],
-              "answer": "The details"
+              "answer": "Quality"
             }
           ],
           "listeningQuestions": [
@@ -6109,13 +6109,13 @@ export const learningPlans = {
           "check": "اشرح باختصار متى تستخدم القاعدة التالية: tense consistency, agreement and sentence structure.",
           "readingQuestions": [
             {
-              "prompt": "Why did the editor revise the article?",
+              "prompt": "What problem led the editor to revise the article?",
               "options": [
-                "Tense shifts and language errors",
-                "Subject-verb agreement",
-                "Vague expressions"
+                "Unclear shifts between past and present tenses",
+                "Too many photographs",
+                "A missing bibliography"
               ],
-              "answer": "Tense shifts and language errors"
+              "answer": "Unclear shifts between past and present tenses"
             },
             {
               "prompt": "What agreement did she correct?",
@@ -6136,13 +6136,13 @@ export const learningPlans = {
               "answer": "Vague expressions"
             },
             {
-              "prompt": "What can reading aloud reveal?",
+              "prompt": "What was the revised version like?",
               "options": [
-                "Awkward sentence structure",
-                "Tense shifts and language errors",
-                "Subject-verb agreement"
+                "Easier to follow",
+                "Longer and more complicated",
+                "Less accurate"
               ],
-              "answer": "Awkward sentence structure"
+              "answer": "Easier to follow"
             }
           ],
           "listeningQuestions": [
@@ -6370,13 +6370,13 @@ export const learningPlans = {
               "answer": "By collecting evidence over time"
             },
             {
-              "prompt": "What should the speaker support with reasons?",
+              "prompt": "When does progress become clearer?",
               "options": [
-                "Opinions",
-                "Practice and reflection",
-                "What was effective"
+                "When evidence is collected over time",
+                "When learners avoid reflection",
+                "When every task is completed quickly"
               ],
-              "answer": "Opinions"
+              "answer": "When evidence is collected over time"
             }
           ],
           "listeningQuestions": [
