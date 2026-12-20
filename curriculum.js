@@ -244,8 +244,8 @@ export const learningPlans = {
               "prompt": "How long has Maha been researching?",
               "options": [
                 "Three months",
-                "The report gives no information",
-                "It is not mentioned"
+                "A short report",
+                "Evaluating the results"
               ],
               "answer": "Three months"
             },
@@ -253,8 +253,8 @@ export const learningPlans = {
               "prompt": "What has she already published?",
               "options": [
                 "A short report",
-                "A different method",
-                "The project was cancelled"
+                "Three months",
+                "Evaluating the results"
               ],
               "answer": "A short report"
             },
@@ -262,8 +262,8 @@ export const learningPlans = {
               "prompt": "What has she not finished?",
               "options": [
                 "Evaluating the results",
-                "A previous decision",
-                "A new location"
+                "Three months",
+                "A short report"
               ],
               "answer": "Evaluating the results"
             },
@@ -271,8 +271,8 @@ export const learningPlans = {
               "prompt": "What can the project create?",
               "options": [
                 "Lasting change",
-                "A personal preference",
-                "An unrelated event"
+                "Three months",
+                "A short report"
               ],
               "answer": "Lasting change"
             }
@@ -308,25 +308,25 @@ export const learningPlans = {
           ],
           "reviewQuestions": [
             {
-              "prompt": "من النص القرائي: How long has Maha been researching?",
+              "prompt": "مراجعة قراءة 1: How long has Maha been researching?",
               "options": [
                 "Three months",
-                "The report gives no information",
-                "It is not mentioned"
+                "A short report",
+                "Evaluating the results"
               ],
               "answer": "Three months"
             },
             {
-              "prompt": "من النص القرائي: What has she already published?",
+              "prompt": "مراجعة قراءة 2: What has she already published?",
               "options": [
                 "A short report",
-                "A different method",
-                "The project was cancelled"
+                "Three months",
+                "Evaluating the results"
               ],
               "answer": "A short report"
             },
             {
-              "prompt": "من المقطع المسموع: How long has Maha been volunteering?",
+              "prompt": "مراجعة استماع 1: How long has Maha been volunteering?",
               "options": [
                 "Since September",
                 "Since last week",
@@ -335,7 +335,7 @@ export const learningPlans = {
               "answer": "Since September"
             },
             {
-              "prompt": "من المقطع المسموع: What has she recently started doing?",
+              "prompt": "مراجعة استماع 2: What has she recently started doing?",
               "options": [
                 "Recording water use",
                 "Selling the herbs",
@@ -344,7 +344,7 @@ export const learningPlans = {
               "answer": "Recording water use"
             },
             {
-              "prompt": "I ___ this course for six weeks.",
+              "prompt": "مراجعة القاعدة: I ___ this course for six weeks.",
               "options": [
                 "have been taking",
                 "have taken yesterday",
@@ -354,7 +354,7 @@ export const learningPlans = {
               "explanation": "for six weeks تدل على مدة نشاط مستمر."
             },
             {
-              "prompt": "The team ___ two reports so far.",
+              "prompt": "مراجعة القاعدة: The team ___ two reports so far.",
               "options": [
                 "has written",
                 "has been writing yesterday",
@@ -364,7 +364,7 @@ export const learningPlans = {
               "explanation": "عدد التقارير المكتملة يركز على النتيجة."
             },
             {
-              "prompt": "Which verb is normally a stative verb here?",
+              "prompt": "مراجعة القاعدة: Which verb is normally a stative verb here?",
               "options": [
                 "know",
                 "run",
@@ -374,7 +374,7 @@ export const learningPlans = {
               "explanation": "know من أفعال الحالة ويستخدم غالبًا في simple."
             },
             {
-              "prompt": "I ___ her since primary school.",
+              "prompt": "مراجعة القاعدة: I ___ her since primary school.",
               "options": [
                 "have known",
                 "have been knowing",
@@ -395,7 +395,7 @@ export const learningPlans = {
             ],
             [
               "مثال محلول",
-              "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+              "<div class=\"grammar-example\"><h3 dir=\"ltr\">I ___ this course for six weeks.</h3><p dir=\"ltr\"><b>have been taking</b></p><p dir=\"rtl\">for six weeks تدل على مدة نشاط مستمر.</p></div><p dir=\"rtl\">لاحظ الدليل في الجملة، ثم طبّق الطريقة نفسها في بقية التدريبات.</p>"
             ]
           ],
           "vocabExamples": [
@@ -478,8 +478,8 @@ export const learningPlans = {
               "prompt": "Where had the visitors gathered?",
               "options": [
                 "In the entrance hall",
-                "The report gives no information",
-                "It is not mentioned"
+                "The sound system",
+                "They went out"
               ],
               "answer": "In the entrance hall"
             },
@@ -487,8 +487,8 @@ export const learningPlans = {
               "prompt": "What was the technician checking?",
               "options": [
                 "The sound system",
-                "A different method",
-                "The project was cancelled"
+                "In the entrance hall",
+                "They went out"
               ],
               "answer": "The sound system"
             },
@@ -496,8 +496,8 @@ export const learningPlans = {
               "prompt": "What happened to the lights?",
               "options": [
                 "They went out",
-                "A previous decision",
-                "A new location"
+                "In the entrance hall",
+                "The sound system"
               ],
               "answer": "They went out"
             },
@@ -505,8 +505,8 @@ export const learningPlans = {
               "prompt": "Why did nobody panic?",
               "options": [
                 "The staff had prepared a plan",
-                "A personal preference",
-                "An unrelated event"
+                "In the entrance hall",
+                "The sound system"
               ],
               "answer": "The staff had prepared a plan"
             }
@@ -542,25 +542,25 @@ export const learningPlans = {
           ],
           "reviewQuestions": [
             {
-              "prompt": "من النص القرائي: Where had the visitors gathered?",
+              "prompt": "مراجعة قراءة 1: Where had the visitors gathered?",
               "options": [
                 "In the entrance hall",
-                "The report gives no information",
-                "It is not mentioned"
+                "The sound system",
+                "They went out"
               ],
               "answer": "In the entrance hall"
             },
             {
-              "prompt": "من النص القرائي: What was the technician checking?",
+              "prompt": "مراجعة قراءة 2: What was the technician checking?",
               "options": [
                 "The sound system",
-                "A different method",
-                "The project was cancelled"
+                "In the entrance hall",
+                "They went out"
               ],
               "answer": "The sound system"
             },
             {
-              "prompt": "من المقطع المسموع: What were the visitors doing when the alarm sounded?",
+              "prompt": "مراجعة استماع 1: What were the visitors doing when the alarm sounded?",
               "options": [
                 "Watching a film",
                 "Leaving the building",
@@ -569,7 +569,7 @@ export const learningPlans = {
               "answer": "Watching a film"
             },
             {
-              "prompt": "من المقطع المسموع: What had the guide explained earlier?",
+              "prompt": "مراجعة استماع 2: What had the guide explained earlier?",
               "options": [
                 "The emergency procedure",
                 "The film schedule",
@@ -578,7 +578,7 @@ export const learningPlans = {
               "answer": "The emergency procedure"
             },
             {
-              "prompt": "While we ___, the lights went out.",
+              "prompt": "مراجعة القاعدة: While we ___, the lights went out.",
               "options": [
                 "were working",
                 "had worked",
@@ -588,7 +588,7 @@ export const learningPlans = {
               "explanation": "العمل كان مستمرًا عند وقوع الحدث."
             },
             {
-              "prompt": "By the time I arrived, the film ___.",
+              "prompt": "مراجعة القاعدة: By the time I arrived, the film ___.",
               "options": [
                 "had started",
                 "was starting tomorrow",
@@ -598,7 +598,7 @@ export const learningPlans = {
               "explanation": "بدأ الفيلم قبل وصولي."
             },
             {
-              "prompt": "She ___ the email and then called me.",
+              "prompt": "مراجعة القاعدة: She ___ the email and then called me.",
               "options": [
                 "read",
                 "was reading when yesterday",
@@ -608,7 +608,7 @@ export const learningPlans = {
               "explanation": "حدثان متتابعان في الماضي البسيط."
             },
             {
-              "prompt": "The guests had left before the host ___.",
+              "prompt": "مراجعة القاعدة: The guests had left before the host ___.",
               "options": [
                 "returned",
                 "had return",
@@ -629,7 +629,7 @@ export const learningPlans = {
             ],
             [
               "مثال محلول",
-              "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+              "<div class=\"grammar-example\"><h3 dir=\"ltr\">While we ___, the lights went out.</h3><p dir=\"ltr\"><b>were working</b></p><p dir=\"rtl\">العمل كان مستمرًا عند وقوع الحدث.</p></div><p dir=\"rtl\">لاحظ الدليل في الجملة، ثم طبّق الطريقة نفسها في بقية التدريبات.</p>"
             ]
           ],
           "vocabExamples": [
@@ -712,8 +712,8 @@ export const learningPlans = {
               "prompt": "When is the team meeting the director?",
               "options": [
                 "On Tuesday",
-                "The report gives no information",
-                "It is not mentioned"
+                "Their findings",
+                "Waiting times"
               ],
               "answer": "On Tuesday"
             },
@@ -721,8 +721,8 @@ export const learningPlans = {
               "prompt": "What are they going to present?",
               "options": [
                 "Their findings",
-                "A different method",
-                "The project was cancelled"
+                "On Tuesday",
+                "Waiting times"
               ],
               "answer": "Their findings"
             },
@@ -730,8 +730,8 @@ export const learningPlans = {
               "prompt": "What may the new system reduce?",
               "options": [
                 "Waiting times",
-                "A previous decision",
-                "A new location"
+                "On Tuesday",
+                "Their findings"
               ],
               "answer": "Waiting times"
             },
@@ -739,8 +739,8 @@ export const learningPlans = {
               "prompt": "What will they have completed by month end?",
               "options": [
                 "The first stage",
-                "A personal preference",
-                "An unrelated event"
+                "On Tuesday",
+                "Their findings"
               ],
               "answer": "The first stage"
             }
@@ -776,25 +776,25 @@ export const learningPlans = {
           ],
           "reviewQuestions": [
             {
-              "prompt": "من النص القرائي: When is the team meeting the director?",
+              "prompt": "مراجعة قراءة 1: When is the team meeting the director?",
               "options": [
                 "On Tuesday",
-                "The report gives no information",
-                "It is not mentioned"
+                "Their findings",
+                "Waiting times"
               ],
               "answer": "On Tuesday"
             },
             {
-              "prompt": "من النص القرائي: What are they going to present?",
+              "prompt": "مراجعة قراءة 2: What are they going to present?",
               "options": [
                 "Their findings",
-                "A different method",
-                "The project was cancelled"
+                "On Tuesday",
+                "Waiting times"
               ],
               "answer": "Their findings"
             },
             {
-              "prompt": "من المقطع المسموع: When is the team meeting the client?",
+              "prompt": "مراجعة استماع 1: When is the team meeting the client?",
               "options": [
                 "Thursday afternoon",
                 "Friday morning",
@@ -803,7 +803,7 @@ export const learningPlans = {
               "answer": "Thursday afternoon"
             },
             {
-              "prompt": "من المقطع المسموع: What is the team going to show?",
+              "prompt": "مراجعة استماع 2: What is the team going to show?",
               "options": [
                 "A working model",
                 "A finished report",
@@ -812,7 +812,7 @@ export const learningPlans = {
               "answer": "A working model"
             },
             {
-              "prompt": "We ___ the director at 10; the appointment is fixed.",
+              "prompt": "مراجعة القاعدة: We ___ the director at 10; the appointment is fixed.",
               "options": [
                 "are meeting",
                 "meet yesterday",
@@ -822,7 +822,7 @@ export const learningPlans = {
               "explanation": "موعد متفق عليه، present continuous."
             },
             {
-              "prompt": "Look at those dark clouds. It ___.",
+              "prompt": "مراجعة القاعدة: Look at those dark clouds. It ___.",
               "options": [
                 "is going to rain",
                 "rains yesterday",
@@ -832,7 +832,7 @@ export const learningPlans = {
               "explanation": "توقع مبني على دليل حاضر."
             },
             {
-              "prompt": "This time tomorrow, I ___ to Jeddah.",
+              "prompt": "مراجعة القاعدة: This time tomorrow, I ___ to Jeddah.",
               "options": [
                 "will be travelling",
                 "travelled",
@@ -842,7 +842,7 @@ export const learningPlans = {
               "explanation": "حدث سيكون جاريًا في وقت مستقبلي محدد."
             },
             {
-              "prompt": "The phone is ringing. I ___ it.",
+              "prompt": "مراجعة القاعدة: The phone is ringing. I ___ it.",
               "options": [
                 "will answer",
                 "am going to answered",
@@ -863,7 +863,7 @@ export const learningPlans = {
             ],
             [
               "مثال محلول",
-              "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+              "<div class=\"grammar-example\"><h3 dir=\"ltr\">We ___ the director at 10; the appointment is fixed.</h3><p dir=\"ltr\"><b>are meeting</b></p><p dir=\"rtl\">موعد متفق عليه، present continuous.</p></div><p dir=\"rtl\">لاحظ الدليل في الجملة، ثم طبّق الطريقة نفسها في بقية التدريبات.</p>"
             ]
           ],
           "vocabExamples": [
@@ -946,8 +946,8 @@ export const learningPlans = {
               "prompt": "Why did the school introduce the programme?",
               "options": [
                 "Students suggested ways to reduce waste",
-                "The report gives no information",
-                "It is not mentioned"
+                "Less rubbish goes to landfill",
+                "A larger sorting area"
               ],
               "answer": "Students suggested ways to reduce waste"
             },
@@ -955,8 +955,8 @@ export const learningPlans = {
               "prompt": "What happens if everyone separates materials?",
               "options": [
                 "Less rubbish goes to landfill",
-                "A different method",
-                "The project was cancelled"
+                "Students suggested ways to reduce waste",
+                "A larger sorting area"
               ],
               "answer": "Less rubbish goes to landfill"
             },
@@ -964,8 +964,8 @@ export const learningPlans = {
               "prompt": "What would the building include with more space?",
               "options": [
                 "A larger sorting area",
-                "A previous decision",
-                "A new location"
+                "Students suggested ways to reduce waste",
+                "Less rubbish goes to landfill"
               ],
               "answer": "A larger sorting area"
             },
@@ -973,8 +973,8 @@ export const learningPlans = {
               "prompt": "What makes the programme more effective?",
               "options": [
                 "Regular participation",
-                "A personal preference",
-                "An unrelated event"
+                "Students suggested ways to reduce waste",
+                "Less rubbish goes to landfill"
               ],
               "answer": "Regular participation"
             }
@@ -1010,25 +1010,25 @@ export const learningPlans = {
           ],
           "reviewQuestions": [
             {
-              "prompt": "من النص القرائي: Why did the school introduce the programme?",
+              "prompt": "مراجعة قراءة 1: Why did the school introduce the programme?",
               "options": [
                 "Students suggested ways to reduce waste",
-                "The report gives no information",
-                "It is not mentioned"
+                "Less rubbish goes to landfill",
+                "A larger sorting area"
               ],
               "answer": "Students suggested ways to reduce waste"
             },
             {
-              "prompt": "من النص القرائي: What happens if everyone separates materials?",
+              "prompt": "مراجعة قراءة 2: What happens if everyone separates materials?",
               "options": [
                 "Less rubbish goes to landfill",
-                "A different method",
-                "The project was cancelled"
+                "Students suggested ways to reduce waste",
+                "A larger sorting area"
               ],
               "answer": "Less rubbish goes to landfill"
             },
             {
-              "prompt": "من المقطع المسموع: What will happen if residents support the proposal?",
+              "prompt": "مراجعة استماع 1: What will happen if residents support the proposal?",
               "options": [
                 "Construction will begin in June",
                 "The plan will be cancelled",
@@ -1037,7 +1037,7 @@ export const learningPlans = {
               "answer": "Construction will begin in June"
             },
             {
-              "prompt": "من المقطع المسموع: What would planners add if the road were wider?",
+              "prompt": "مراجعة استماع 2: What would planners add if the road were wider?",
               "options": [
                 "A separate bus lane",
                 "More parking spaces",
@@ -1046,7 +1046,7 @@ export const learningPlans = {
               "answer": "A separate bus lane"
             },
             {
-              "prompt": "If water reaches 100°C, it ___.",
+              "prompt": "مراجعة القاعدة: If water reaches 100°C, it ___.",
               "options": [
                 "boils",
                 "will boiled",
@@ -1056,7 +1056,7 @@ export const learningPlans = {
               "explanation": "حقيقة عامة: zero conditional."
             },
             {
-              "prompt": "If it rains tomorrow, we ___ indoors.",
+              "prompt": "مراجعة القاعدة: If it rains tomorrow, we ___ indoors.",
               "options": [
                 "will stay",
                 "would stayed",
@@ -1066,7 +1066,7 @@ export const learningPlans = {
               "explanation": "احتمال مستقبلي واقعي: first conditional."
             },
             {
-              "prompt": "If I had more time, I ___ another language.",
+              "prompt": "مراجعة القاعدة: If I had more time, I ___ another language.",
               "options": [
                 "would learn",
                 "will learned",
@@ -1076,7 +1076,7 @@ export const learningPlans = {
               "explanation": "افتراض غير واقعي حاليًا: second conditional."
             },
             {
-              "prompt": "If they had checked, they ___ the error.",
+              "prompt": "مراجعة القاعدة: If they had checked, they ___ the error.",
               "options": [
                 "would have avoided",
                 "will avoid",
@@ -1097,7 +1097,7 @@ export const learningPlans = {
             ],
             [
               "مثال محلول",
-              "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+              "<div class=\"grammar-example\"><h3 dir=\"ltr\">If water reaches 100°C, it ___.</h3><p dir=\"ltr\"><b>boils</b></p><p dir=\"rtl\">حقيقة عامة: zero conditional.</p></div><p dir=\"rtl\">لاحظ الدليل في الجملة، ثم طبّق الطريقة نفسها في بقية التدريبات.</p>"
             ]
           ],
           "vocabExamples": [
@@ -1180,8 +1180,8 @@ export const learningPlans = {
               "prompt": "Why does the manager probably leave quickly?",
               "options": [
                 "The laptop is still running and the office is empty",
-                "The report gives no information",
-                "It is not mentioned"
+                "The meeting room",
+                "Her phone is on the desk"
               ],
               "answer": "The laptop is still running and the office is empty"
             },
@@ -1189,8 +1189,8 @@ export const learningPlans = {
               "prompt": "Where might she have gone?",
               "options": [
                 "The meeting room",
-                "A different method",
-                "The project was cancelled"
+                "The laptop is still running and the office is empty",
+                "Her phone is on the desk"
               ],
               "answer": "The meeting room"
             },
@@ -1198,8 +1198,8 @@ export const learningPlans = {
               "prompt": "Why can't she be far away?",
               "options": [
                 "Her phone is on the desk",
-                "A previous decision",
-                "A new location"
+                "The laptop is still running and the office is empty",
+                "The meeting room"
               ],
               "answer": "Her phone is on the desk"
             },
@@ -1207,8 +1207,8 @@ export const learningPlans = {
               "prompt": "What is one possible reason the library is quiet?",
               "options": [
                 "An exam or workshop",
-                "A personal preference",
-                "An unrelated event"
+                "The laptop is still running and the office is empty",
+                "The meeting room"
               ],
               "answer": "An exam or workshop"
             }
@@ -1244,25 +1244,25 @@ export const learningPlans = {
           ],
           "reviewQuestions": [
             {
-              "prompt": "من النص القرائي: Why does the manager probably leave quickly?",
+              "prompt": "مراجعة قراءة 1: Why does the manager probably leave quickly?",
               "options": [
                 "The laptop is still running and the office is empty",
-                "The report gives no information",
-                "It is not mentioned"
+                "The meeting room",
+                "Her phone is on the desk"
               ],
               "answer": "The laptop is still running and the office is empty"
             },
             {
-              "prompt": "من النص القرائي: Where might she have gone?",
+              "prompt": "مراجعة قراءة 2: Where might she have gone?",
               "options": [
                 "The meeting room",
-                "A different method",
-                "The project was cancelled"
+                "The laptop is still running and the office is empty",
+                "Her phone is on the desk"
               ],
               "answer": "The meeting room"
             },
             {
-              "prompt": "من المقطع المسموع: Why does the speaker think the room is empty?",
+              "prompt": "مراجعة استماع 1: Why does the speaker think the room is empty?",
               "options": [
                 "Nobody has answered and the lights are off",
                 "The meeting has been cancelled",
@@ -1271,7 +1271,7 @@ export const learningPlans = {
               "answer": "Nobody has answered and the lights are off"
             },
             {
-              "prompt": "من المقطع المسموع: Where might the director have gone?",
+              "prompt": "مراجعة استماع 2: Where might the director have gone?",
               "options": [
                 "Home",
                 "The airport",
@@ -1280,7 +1280,7 @@ export const learningPlans = {
               "answer": "Home"
             },
             {
-              "prompt": "The lights are on and I can hear voices. They ___ be at home.",
+              "prompt": "مراجعة القاعدة: The lights are on and I can hear voices. They ___ be at home.",
               "options": [
                 "must",
                 "can't have",
@@ -1290,7 +1290,7 @@ export const learningPlans = {
               "explanation": "الأدلة تدعم استنتاجًا قويًا عن الحاضر."
             },
             {
-              "prompt": "He was abroad all week. He ___ attended the local meeting.",
+              "prompt": "مراجعة القاعدة: He was abroad all week. He ___ attended the local meeting.",
               "options": [
                 "can't have",
                 "must have",
@@ -1300,7 +1300,7 @@ export const learningPlans = {
               "explanation": "وجوده خارج البلاد يجعل الحضور مستحيلًا منطقيًا."
             },
             {
-              "prompt": "I am not sure; she ___ have missed the bus.",
+              "prompt": "مراجعة القاعدة: I am not sure; she ___ have missed the bus.",
               "options": [
                 "might",
                 "mustn't",
@@ -1310,7 +1310,7 @@ export const learningPlans = {
               "explanation": "might تعبر عن احتمال غير مؤكد."
             },
             {
-              "prompt": "You ___ use your phone during the exam.",
+              "prompt": "مراجعة القاعدة: You ___ use your phone during the exam.",
               "options": [
                 "mustn't",
                 "might have",
@@ -1331,7 +1331,7 @@ export const learningPlans = {
             ],
             [
               "مثال محلول",
-              "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+              "<div class=\"grammar-example\"><h3 dir=\"ltr\">The lights are on and I can hear voices. They ___ be at home.</h3><p dir=\"ltr\"><b>must</b></p><p dir=\"rtl\">الأدلة تدعم استنتاجًا قويًا عن الحاضر.</p></div><p dir=\"rtl\">لاحظ الدليل في الجملة، ثم طبّق الطريقة نفسها في بقية التدريبات.</p>"
             ]
           ],
           "vocabExamples": [
@@ -1414,8 +1414,8 @@ export const learningPlans = {
               "prompt": "What is the town known for?",
               "options": [
                 "Its traditional markets",
-                "The report gives no information",
-                "It is not mentioned"
+                "More than a century ago",
+                "The old buildings"
               ],
               "answer": "Its traditional markets"
             },
@@ -1423,8 +1423,8 @@ export const learningPlans = {
               "prompt": "When is the first market believed to have opened?",
               "options": [
                 "More than a century ago",
-                "A different method",
-                "The project was cancelled"
+                "Its traditional markets",
+                "The old buildings"
               ],
               "answer": "More than a century ago"
             },
@@ -1432,8 +1432,8 @@ export const learningPlans = {
               "prompt": "What is being restored?",
               "options": [
                 "The old buildings",
-                "A previous decision",
-                "A new location"
+                "Its traditional markets",
+                "More than a century ago"
               ],
               "answer": "The old buildings"
             },
@@ -1441,8 +1441,8 @@ export const learningPlans = {
               "prompt": "When is the bridge expected to open?",
               "options": [
                 "Next spring",
-                "A personal preference",
-                "An unrelated event"
+                "Its traditional markets",
+                "More than a century ago"
               ],
               "answer": "Next spring"
             }
@@ -1478,25 +1478,25 @@ export const learningPlans = {
           ],
           "reviewQuestions": [
             {
-              "prompt": "من النص القرائي: What is the town known for?",
+              "prompt": "مراجعة قراءة 1: What is the town known for?",
               "options": [
                 "Its traditional markets",
-                "The report gives no information",
-                "It is not mentioned"
+                "More than a century ago",
+                "The old buildings"
               ],
               "answer": "Its traditional markets"
             },
             {
-              "prompt": "من النص القرائي: When is the first market believed to have opened?",
+              "prompt": "مراجعة قراءة 2: When is the first market believed to have opened?",
               "options": [
                 "More than a century ago",
-                "A different method",
-                "The project was cancelled"
+                "Its traditional markets",
+                "The old buildings"
               ],
               "answer": "More than a century ago"
             },
             {
-              "prompt": "من المقطع المسموع: When is the bridge believed to date from?",
+              "prompt": "مراجعة استماع 1: When is the bridge believed to date from?",
               "options": [
                 "The early twentieth century",
                 "The late eighteenth century",
@@ -1505,7 +1505,7 @@ export const learningPlans = {
               "answer": "The early twentieth century"
             },
             {
-              "prompt": "من المقطع المسموع: Who reportedly designed it?",
+              "prompt": "مراجعة استماع 2: Who reportedly designed it?",
               "options": [
                 "A regional engineer",
                 "A foreign architect",
@@ -1514,7 +1514,7 @@ export const learningPlans = {
               "answer": "A regional engineer"
             },
             {
-              "prompt": "People believe the site is ancient. The site ___ ancient.",
+              "prompt": "مراجعة القاعدة: People believe the site is ancient. The site ___ ancient.",
               "options": [
                 "is believed to be",
                 "believed being",
@@ -1524,7 +1524,7 @@ export const learningPlans = {
               "explanation": "is believed to + base verb."
             },
             {
-              "prompt": "People say the bridge was built in 1920. It is said ___ in 1920.",
+              "prompt": "مراجعة القاعدة: People say the bridge was built in 1920. It is said ___ in 1920.",
               "options": [
                 "to have been built",
                 "to be build",
@@ -1534,7 +1534,7 @@ export const learningPlans = {
               "explanation": "الحدث أسبق من الاعتقاد الحالي؛ perfect infinitive passive."
             },
             {
-              "prompt": "Which is the correct reporting passive?",
+              "prompt": "مراجعة القاعدة: Which is the correct reporting passive?",
               "options": [
                 "It is thought that the plan will work.",
                 "It thought the plan working.",
@@ -1544,7 +1544,7 @@ export const learningPlans = {
               "explanation": "It is thought that + clause."
             },
             {
-              "prompt": "The actor is believed ___ abroad now.",
+              "prompt": "مراجعة القاعدة: The actor is believed ___ abroad now.",
               "options": [
                 "to be living",
                 "to have live",
@@ -1565,7 +1565,7 @@ export const learningPlans = {
             ],
             [
               "مثال محلول",
-              "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+              "<div class=\"grammar-example\"><h3 dir=\"ltr\">People believe the site is ancient. The site ___ ancient.</h3><p dir=\"ltr\"><b>is believed to be</b></p><p dir=\"rtl\">is believed to + base verb.</p></div><p dir=\"rtl\">لاحظ الدليل في الجملة، ثم طبّق الطريقة نفسها في بقية التدريبات.</p>"
             ]
           ],
           "vocabExamples": [
@@ -1648,8 +1648,8 @@ export const learningPlans = {
               "prompt": "When did the centre open?",
               "options": [
                 "Last year",
-                "The report gives no information",
-                "It is not mentioned"
+                "Residents who want practical skills",
+                "The room's equipment"
               ],
               "answer": "Last year"
             },
@@ -1657,8 +1657,8 @@ export const learningPlans = {
               "prompt": "Who can attend the classes?",
               "options": [
                 "Residents who want practical skills",
-                "A different method",
-                "The project was cancelled"
+                "Last year",
+                "The room's equipment"
               ],
               "answer": "Residents who want practical skills"
             },
@@ -1666,8 +1666,8 @@ export const learningPlans = {
               "prompt": "What can be used for digital training?",
               "options": [
                 "The room's equipment",
-                "A previous decision",
-                "A new location"
+                "Last year",
+                "Residents who want practical skills"
               ],
               "answer": "The room's equipment"
             },
@@ -1675,8 +1675,8 @@ export const learningPlans = {
               "prompt": "What makes the entrance accessible?",
               "options": [
                 "Ramps",
-                "A personal preference",
-                "An unrelated event"
+                "Last year",
+                "Residents who want practical skills"
               ],
               "answer": "Ramps"
             }
@@ -1712,25 +1712,25 @@ export const learningPlans = {
           ],
           "reviewQuestions": [
             {
-              "prompt": "من النص القرائي: When did the centre open?",
+              "prompt": "مراجعة قراءة 1: When did the centre open?",
               "options": [
                 "Last year",
-                "The report gives no information",
-                "It is not mentioned"
+                "Residents who want practical skills",
+                "The room's equipment"
               ],
               "answer": "Last year"
             },
             {
-              "prompt": "من النص القرائي: Who can attend the classes?",
+              "prompt": "مراجعة قراءة 2: Who can attend the classes?",
               "options": [
                 "Residents who want practical skills",
-                "A different method",
-                "The project was cancelled"
+                "Last year",
+                "The room's equipment"
               ],
               "answer": "Residents who want practical skills"
             },
             {
-              "prompt": "من المقطع المسموع: When was the library renovated?",
+              "prompt": "مراجعة استماع 1: When was the library renovated?",
               "options": [
                 "Last year",
                 "Last month",
@@ -1739,7 +1739,7 @@ export const learningPlans = {
               "answer": "Last year"
             },
             {
-              "prompt": "من المقطع المسموع: Where are the computers?",
+              "prompt": "مراجعة استماع 2: Where are the computers?",
               "options": [
                 "Near the entrance",
                 "On the top floor",
@@ -1748,7 +1748,7 @@ export const learningPlans = {
               "answer": "Near the entrance"
             },
             {
-              "prompt": "The woman ___ lives next door is a doctor.",
+              "prompt": "مراجعة القاعدة: The woman ___ lives next door is a doctor.",
               "options": [
                 "who",
                 "whose",
@@ -1758,7 +1758,7 @@ export const learningPlans = {
               "explanation": "who يعود على شخص ويؤدي دور الفاعل."
             },
             {
-              "prompt": "The museum, ___ opened last year, is popular.",
+              "prompt": "مراجعة القاعدة: The museum, ___ opened last year, is popular.",
               "options": [
                 "which",
                 "where",
@@ -1768,7 +1768,7 @@ export const learningPlans = {
               "explanation": "معلومة إضافية عن شيء؛ which."
             },
             {
-              "prompt": "The student ___ project won is absent.",
+              "prompt": "مراجعة القاعدة: The student ___ project won is absent.",
               "options": [
                 "whose",
                 "who",
@@ -1778,7 +1778,7 @@ export const learningPlans = {
               "explanation": "whose تدل على الملكية."
             },
             {
-              "prompt": "This is the room ___ we held the meeting.",
+              "prompt": "مراجعة القاعدة: This is the room ___ we held the meeting.",
               "options": [
                 "where",
                 "whose",
@@ -1799,7 +1799,7 @@ export const learningPlans = {
             ],
             [
               "مثال محلول",
-              "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+              "<div class=\"grammar-example\"><h3 dir=\"ltr\">The woman ___ lives next door is a doctor.</h3><p dir=\"ltr\"><b>who</b></p><p dir=\"rtl\">who يعود على شخص ويؤدي دور الفاعل.</p></div><p dir=\"rtl\">لاحظ الدليل في الجملة، ثم طبّق الطريقة نفسها في بقية التدريبات.</p>"
             ]
           ],
           "vocabExamples": [
@@ -1888,8 +1888,8 @@ export const learningPlans = {
               "prompt": "What did the volunteers consider organising?",
               "options": [
                 "A weekend event",
-                "The report gives no information",
-                "It is not mentioned"
+                "Until the weather improved",
+                "Local artists"
               ],
               "answer": "A weekend event"
             },
@@ -1897,8 +1897,8 @@ export const learningPlans = {
               "prompt": "Why did they postpone it?",
               "options": [
                 "Until the weather improved",
-                "A different method",
-                "The project was cancelled"
+                "A weekend event",
+                "Local artists"
               ],
               "answer": "Until the weather improved"
             },
@@ -1906,8 +1906,8 @@ export const learningPlans = {
               "prompt": "What did they recommend inviting?",
               "options": [
                 "Local artists",
-                "A previous decision",
-                "A new location"
+                "A weekend event",
+                "Until the weather improved"
               ],
               "answer": "Local artists"
             },
@@ -1915,8 +1915,8 @@ export const learningPlans = {
               "prompt": "What did the speaker decide to do?",
               "options": [
                 "Practise with a partner",
-                "A personal preference",
-                "An unrelated event"
+                "A weekend event",
+                "Until the weather improved"
               ],
               "answer": "Practise with a partner"
             }
@@ -1952,25 +1952,25 @@ export const learningPlans = {
           ],
           "reviewQuestions": [
             {
-              "prompt": "من النص القرائي: What did the volunteers consider organising?",
+              "prompt": "مراجعة قراءة 1: What did the volunteers consider organising?",
               "options": [
                 "A weekend event",
-                "The report gives no information",
-                "It is not mentioned"
+                "Until the weather improved",
+                "Local artists"
               ],
               "answer": "A weekend event"
             },
             {
-              "prompt": "من النص القرائي: Why did they postpone it?",
+              "prompt": "مراجعة قراءة 2: Why did they postpone it?",
               "options": [
                 "Until the weather improved",
-                "A different method",
-                "The project was cancelled"
+                "A weekend event",
+                "Local artists"
               ],
               "answer": "Until the weather improved"
             },
             {
-              "prompt": "من المقطع المسموع: Why did the organisers avoid an outdoor event?",
+              "prompt": "مراجعة استماع 1: Why did the organisers avoid an outdoor event?",
               "options": [
                 "The forecast made it risky",
                 "The hall was unavailable",
@@ -1979,7 +1979,7 @@ export const learningPlans = {
               "answer": "The forecast made it risky"
             },
             {
-              "prompt": "من المقطع المسموع: What did they decide to book?",
+              "prompt": "مراجعة استماع 2: What did they decide to book?",
               "options": [
                 "The sports hall",
                 "A hotel meeting room",
@@ -1988,7 +1988,7 @@ export const learningPlans = {
               "answer": "The sports hall"
             },
             {
-              "prompt": "They avoided ___ about the problem.",
+              "prompt": "مراجعة القاعدة: They avoided ___ about the problem.",
               "options": [
                 "talking",
                 "to talk",
@@ -1998,7 +1998,7 @@ export const learningPlans = {
               "explanation": "avoid يتبعه gerund."
             },
             {
-              "prompt": "We agreed ___ the results.",
+              "prompt": "مراجعة القاعدة: We agreed ___ the results.",
               "options": [
                 "to check",
                 "checking",
@@ -2008,7 +2008,7 @@ export const learningPlans = {
               "explanation": "agree يتبعه to-infinitive."
             },
             {
-              "prompt": "He stopped ___ because it was unhealthy.",
+              "prompt": "مراجعة القاعدة: He stopped ___ because it was unhealthy.",
               "options": [
                 "smoking",
                 "to smoke",
@@ -2018,7 +2018,7 @@ export const learningPlans = {
               "explanation": "stop doing = يتوقف عن النشاط."
             },
             {
-              "prompt": "She stopped ___ a message.",
+              "prompt": "مراجعة القاعدة: She stopped ___ a message.",
               "options": [
                 "to send",
                 "sending",
@@ -2039,7 +2039,7 @@ export const learningPlans = {
             ],
             [
               "مثال محلول",
-              "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+              "<div class=\"grammar-example\"><h3 dir=\"ltr\">They avoided ___ about the problem.</h3><p dir=\"ltr\"><b>talking</b></p><p dir=\"rtl\">avoid يتبعه gerund.</p></div><p dir=\"rtl\">لاحظ الدليل في الجملة، ثم طبّق الطريقة نفسها في بقية التدريبات.</p>"
             ]
           ],
           "vocabExamples": [
@@ -2122,8 +2122,8 @@ export const learningPlans = {
               "prompt": "Which neighbourhoods have excellent transport?",
               "options": [
                 "A few neighbourhoods",
-                "The report gives no information",
-                "It is not mentioned"
+                "Evening services",
+                "Weekend demand"
               ],
               "answer": "A few neighbourhoods"
             },
@@ -2131,8 +2131,8 @@ export const learningPlans = {
               "prompt": "What service is unreliable in many areas?",
               "options": [
                 "Evening services",
-                "A different method",
-                "The project was cancelled"
+                "A few neighbourhoods",
+                "Weekend demand"
               ],
               "answer": "Evening services"
             },
@@ -2140,8 +2140,8 @@ export const learningPlans = {
               "prompt": "What is there little information about?",
               "options": [
                 "Weekend demand",
-                "A previous decision",
-                "A new location"
+                "A few neighbourhoods",
+                "Evening services"
               ],
               "answer": "Weekend demand"
             },
@@ -2149,8 +2149,8 @@ export const learningPlans = {
               "prompt": "What has helped planners?",
               "options": [
                 "A small amount of new data",
-                "A personal preference",
-                "An unrelated event"
+                "A few neighbourhoods",
+                "Evening services"
               ],
               "answer": "A small amount of new data"
             }
@@ -2186,25 +2186,25 @@ export const learningPlans = {
           ],
           "reviewQuestions": [
             {
-              "prompt": "من النص القرائي: Which neighbourhoods have excellent transport?",
+              "prompt": "مراجعة قراءة 1: Which neighbourhoods have excellent transport?",
               "options": [
                 "A few neighbourhoods",
-                "The report gives no information",
-                "It is not mentioned"
+                "Evening services",
+                "Weekend demand"
               ],
               "answer": "A few neighbourhoods"
             },
             {
-              "prompt": "من النص القرائي: What service is unreliable in many areas?",
+              "prompt": "مراجعة قراءة 2: What service is unreliable in many areas?",
               "options": [
                 "Evening services",
-                "A different method",
-                "The project was cancelled"
+                "A few neighbourhoods",
+                "Weekend demand"
               ],
               "answer": "Evening services"
             },
             {
-              "prompt": "من المقطع المسموع: What have a few shops reduced?",
+              "prompt": "مراجعة استماع 1: What have a few shops reduced?",
               "options": [
                 "Their opening hours",
                 "Their product range",
@@ -2213,7 +2213,7 @@ export const learningPlans = {
               "answer": "Their opening hours"
             },
             {
-              "prompt": "من المقطع المسموع: What does the survey say many customers still prefer?",
+              "prompt": "مراجعة استماع 2: What does the survey say many customers still prefer?",
               "options": [
                 "Collecting some items in person",
                 "Shopping only at night",
@@ -2222,7 +2222,7 @@ export const learningPlans = {
               "answer": "Collecting some items in person"
             },
             {
-              "prompt": "There are ___ reliable studies available.",
+              "prompt": "مراجعة القاعدة: There are ___ reliable studies available.",
               "options": [
                 "a few",
                 "a little",
@@ -2232,7 +2232,7 @@ export const learningPlans = {
               "explanation": "studies معدود جمع."
             },
             {
-              "prompt": "We have ___ evidence to support the claim.",
+              "prompt": "مراجعة القاعدة: We have ___ evidence to support the claim.",
               "options": [
                 "little",
                 "few",
@@ -2242,7 +2242,7 @@ export const learningPlans = {
               "explanation": "evidence غير معدود."
             },
             {
-              "prompt": "She gave me ___ useful advice.",
+              "prompt": "مراجعة القاعدة: She gave me ___ useful advice.",
               "options": [
                 "some",
                 "an",
@@ -2252,7 +2252,7 @@ export const learningPlans = {
               "explanation": "advice غير معدود."
             },
             {
-              "prompt": "He is ___ honest researcher.",
+              "prompt": "مراجعة القاعدة: He is ___ honest researcher.",
               "options": [
                 "an",
                 "a",
@@ -2273,7 +2273,7 @@ export const learningPlans = {
             ],
             [
               "مثال محلول",
-              "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+              "<div class=\"grammar-example\"><h3 dir=\"ltr\">There are ___ reliable studies available.</h3><p dir=\"ltr\"><b>a few</b></p><p dir=\"rtl\">studies معدود جمع.</p></div><p dir=\"rtl\">لاحظ الدليل في الجملة، ثم طبّق الطريقة نفسها في بقية التدريبات.</p>"
             ]
           ],
           "vocabExamples": [
@@ -2356,8 +2356,8 @@ export const learningPlans = {
               "prompt": "What mattered most to the team?",
               "options": [
                 "The quality of communication",
-                "The report gives no information",
-                "It is not mentioned"
+                "The number of meetings",
+                "The clear timetable"
               ],
               "answer": "The quality of communication"
             },
@@ -2365,8 +2365,8 @@ export const learningPlans = {
               "prompt": "What did not matter most?",
               "options": [
                 "The number of meetings",
-                "A different method",
-                "The project was cancelled"
+                "The quality of communication",
+                "The clear timetable"
               ],
               "answer": "The number of meetings"
             },
@@ -2374,8 +2374,8 @@ export const learningPlans = {
               "prompt": "What helped everyone understand responsibilities?",
               "options": [
                 "The clear timetable",
-                "A previous decision",
-                "A new location"
+                "The quality of communication",
+                "The number of meetings"
               ],
               "answer": "The clear timetable"
             },
@@ -2383,8 +2383,8 @@ export const learningPlans = {
               "prompt": "Who suggested a simpler method?",
               "options": [
                 "The speaker's colleague",
-                "A personal preference",
-                "An unrelated event"
+                "The quality of communication",
+                "The number of meetings"
               ],
               "answer": "The speaker's colleague"
             }
@@ -2420,25 +2420,25 @@ export const learningPlans = {
           ],
           "reviewQuestions": [
             {
-              "prompt": "من النص القرائي: What mattered most to the team?",
+              "prompt": "مراجعة قراءة 1: What mattered most to the team?",
               "options": [
                 "The quality of communication",
-                "The report gives no information",
-                "It is not mentioned"
+                "The number of meetings",
+                "The clear timetable"
               ],
               "answer": "The quality of communication"
             },
             {
-              "prompt": "من النص القرائي: What did not matter most?",
+              "prompt": "مراجعة قراءة 2: What did not matter most?",
               "options": [
                 "The number of meetings",
-                "A different method",
-                "The project was cancelled"
+                "The quality of communication",
+                "The clear timetable"
               ],
               "answer": "The number of meetings"
             },
             {
-              "prompt": "من المقطع المسموع: What surprised the project leader?",
+              "prompt": "مراجعة استماع 1: What surprised the project leader?",
               "options": [
                 "How quickly the team adapted",
                 "How much the project cost",
@@ -2447,7 +2447,7 @@ export const learningPlans = {
               "answer": "How quickly the team adapted"
             },
             {
-              "prompt": "من المقطع المسموع: What helped staff identify problems early?",
+              "prompt": "مراجعة استماع 2: What helped staff identify problems early?",
               "options": [
                 "Weekly feedback sessions",
                 "A final examination",
@@ -2456,7 +2456,7 @@ export const learningPlans = {
               "answer": "Weekly feedback sessions"
             },
             {
-              "prompt": "___ I need is more time.",
+              "prompt": "مراجعة القاعدة: ___ I need is more time.",
               "options": [
                 "What",
                 "Which",
@@ -2466,7 +2466,7 @@ export const learningPlans = {
               "explanation": "What-clause تعني الشيء الذي أحتاجه."
             },
             {
-              "prompt": "It was the clear plan ___ prevented confusion.",
+              "prompt": "مراجعة القاعدة: It was the clear plan ___ prevented confusion.",
               "options": [
                 "that",
                 "what",
@@ -2476,7 +2476,7 @@ export const learningPlans = {
               "explanation": "It-cleft يستخدم that بعد العنصر المؤكد."
             },
             {
-              "prompt": "Choose the correct cleft sentence.",
+              "prompt": "مراجعة القاعدة: Choose the correct cleft sentence.",
               "options": [
                 "What matters is the quality.",
                 "What matters the quality is.",
@@ -2486,7 +2486,7 @@ export const learningPlans = {
               "explanation": "What-clause يتبعها be ثم المعلومة."
             },
             {
-              "prompt": "___ was Sara who found the error.",
+              "prompt": "مراجعة القاعدة: ___ was Sara who found the error.",
               "options": [
                 "It",
                 "What",
@@ -2507,7 +2507,7 @@ export const learningPlans = {
             ],
             [
               "مثال محلول",
-              "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+              "<div class=\"grammar-example\"><h3 dir=\"ltr\">___ I need is more time.</h3><p dir=\"ltr\"><b>What</b></p><p dir=\"rtl\">What-clause تعني الشيء الذي أحتاجه.</p></div><p dir=\"rtl\">لاحظ الدليل في الجملة، ثم طبّق الطريقة نفسها في بقية التدريبات.</p>"
             ]
           ],
           "vocabExamples": [
@@ -2590,8 +2590,8 @@ export const learningPlans = {
               "prompt": "When would the service resume?",
               "options": [
                 "On Monday",
-                "The report gives no information",
-                "It is not mentioned"
+                "The fault",
+                "That customer data had been affected"
               ],
               "answer": "On Monday"
             },
@@ -2599,8 +2599,8 @@ export const learningPlans = {
               "prompt": "What had engineers identified?",
               "options": [
                 "The fault",
-                "A different method",
-                "The project was cancelled"
+                "On Monday",
+                "That customer data had been affected"
               ],
               "answer": "The fault"
             },
@@ -2608,8 +2608,8 @@ export const learningPlans = {
               "prompt": "What did the spokesperson deny?",
               "options": [
                 "That customer data had been affected",
-                "A previous decision",
-                "A new location"
+                "On Monday",
+                "The fault"
               ],
               "answer": "That customer data had been affected"
             },
@@ -2617,8 +2617,8 @@ export const learningPlans = {
               "prompt": "What did the teacher remind students to do?",
               "options": [
                 "Submit the assignment by Thursday",
-                "A personal preference",
-                "An unrelated event"
+                "On Monday",
+                "The fault"
               ],
               "answer": "Submit the assignment by Thursday"
             }
@@ -2654,25 +2654,25 @@ export const learningPlans = {
           ],
           "reviewQuestions": [
             {
-              "prompt": "من النص القرائي: When would the service resume?",
+              "prompt": "مراجعة قراءة 1: When would the service resume?",
               "options": [
                 "On Monday",
-                "The report gives no information",
-                "It is not mentioned"
+                "The fault",
+                "That customer data had been affected"
               ],
               "answer": "On Monday"
             },
             {
-              "prompt": "من النص القرائي: What had engineers identified?",
+              "prompt": "مراجعة قراءة 2: What had engineers identified?",
               "options": [
                 "The fault",
-                "A different method",
-                "The project was cancelled"
+                "On Monday",
+                "That customer data had been affected"
               ],
               "answer": "The fault"
             },
             {
-              "prompt": "من المقطع المسموع: When would the service return?",
+              "prompt": "مراجعة استماع 1: When would the service return?",
               "options": [
                 "On Monday",
                 "On Wednesday",
@@ -2681,7 +2681,7 @@ export const learningPlans = {
               "answer": "On Monday"
             },
             {
-              "prompt": "من المقطع المسموع: What had engineers replaced?",
+              "prompt": "مراجعة استماع 2: What had engineers replaced?",
               "options": [
                 "The damaged component",
                 "The customer database",
@@ -2690,7 +2690,7 @@ export const learningPlans = {
               "answer": "The damaged component"
             },
             {
-              "prompt": "“I will call tomorrow,” he said. He said he ___ the next day.",
+              "prompt": "مراجعة القاعدة: “I will call tomorrow,” he said. He said he ___ the next day.",
               "options": [
                 "would call",
                 "will called",
@@ -2700,7 +2700,7 @@ export const learningPlans = {
               "explanation": "will تصبح would، وtomorrow تصبح the next day."
             },
             {
-              "prompt": "The doctor advised me ___ more water.",
+              "prompt": "مراجعة القاعدة: The doctor advised me ___ more water.",
               "options": [
                 "to drink",
                 "drinking",
@@ -2710,7 +2710,7 @@ export const learningPlans = {
               "explanation": "advise + object + to-infinitive."
             },
             {
-              "prompt": "She denied ___ the document.",
+              "prompt": "مراجعة القاعدة: She denied ___ the document.",
               "options": [
                 "taking",
                 "to take",
@@ -2720,7 +2720,7 @@ export const learningPlans = {
               "explanation": "deny يتبعه gerund."
             },
             {
-              "prompt": "“I am tired,” she said. She said she ___ tired.",
+              "prompt": "مراجعة القاعدة: “I am tired,” she said. She said she ___ tired.",
               "options": [
                 "was",
                 "is being",
@@ -2741,7 +2741,7 @@ export const learningPlans = {
             ],
             [
               "مثال محلول",
-              "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+              "<div class=\"grammar-example\"><h3 dir=\"ltr\">“I will call tomorrow,” he said. He said he ___ the next day.</h3><p dir=\"ltr\"><b>would call</b></p><p dir=\"rtl\">will تصبح would، وtomorrow تصبح the next day.</p></div><p dir=\"rtl\">لاحظ الدليل في الجملة، ثم طبّق الطريقة نفسها في بقية التدريبات.</p>"
             ]
           ],
           "vocabExamples": [
@@ -2824,8 +2824,8 @@ export const learningPlans = {
               "prompt": "Which proposal was less expensive?",
               "options": [
                 "The first proposal",
-                "The report gives no information",
-                "It is not mentioned"
+                "Greater flexibility",
+                "It needs less frequent maintenance"
               ],
               "answer": "The first proposal"
             },
@@ -2833,8 +2833,8 @@ export const learningPlans = {
               "prompt": "What did the second proposal offer?",
               "options": [
                 "Greater flexibility",
-                "A different method",
-                "The project was cancelled"
+                "The first proposal",
+                "It needs less frequent maintenance"
               ],
               "answer": "Greater flexibility"
             },
@@ -2842,8 +2842,8 @@ export const learningPlans = {
               "prompt": "Why might the second proposal save money?",
               "options": [
                 "It needs less frequent maintenance",
-                "A previous decision",
-                "A new location"
+                "The first proposal",
+                "Greater flexibility"
               ],
               "answer": "It needs less frequent maintenance"
             },
@@ -2851,8 +2851,8 @@ export const learningPlans = {
               "prompt": "Why do some residents prefer cars?",
               "options": [
                 "Workplaces are not easily accessible by bus",
-                "A personal preference",
-                "An unrelated event"
+                "The first proposal",
+                "Greater flexibility"
               ],
               "answer": "Workplaces are not easily accessible by bus"
             }
@@ -2888,25 +2888,25 @@ export const learningPlans = {
           ],
           "reviewQuestions": [
             {
-              "prompt": "من النص القرائي: Which proposal was less expensive?",
+              "prompt": "مراجعة قراءة 1: Which proposal was less expensive?",
               "options": [
                 "The first proposal",
-                "The report gives no information",
-                "It is not mentioned"
+                "Greater flexibility",
+                "It needs less frequent maintenance"
               ],
               "answer": "The first proposal"
             },
             {
-              "prompt": "من النص القرائي: What did the second proposal offer?",
+              "prompt": "مراجعة قراءة 2: What did the second proposal offer?",
               "options": [
                 "Greater flexibility",
-                "A different method",
-                "The project was cancelled"
+                "The first proposal",
+                "It needs less frequent maintenance"
               ],
               "answer": "Greater flexibility"
             },
             {
-              "prompt": "من المقطع المسموع: Which design is cheaper?",
+              "prompt": "مراجعة استماع 1: Which design is cheaper?",
               "options": [
                 "The first design",
                 "The second design",
@@ -2915,7 +2915,7 @@ export const learningPlans = {
               "answer": "The first design"
             },
             {
-              "prompt": "من المقطع المسموع: What is a disadvantage of the first design?",
+              "prompt": "مراجعة استماع 2: What is a disadvantage of the first design?",
               "options": [
                 "It needs more maintenance",
                 "It takes longer to install",
@@ -2924,7 +2924,7 @@ export const learningPlans = {
               "answer": "It needs more maintenance"
             },
             {
-              "prompt": "___ the heavy rain, the match continued.",
+              "prompt": "مراجعة القاعدة: ___ the heavy rain, the match continued.",
               "options": [
                 "Despite",
                 "Although",
@@ -2934,7 +2934,7 @@ export const learningPlans = {
               "explanation": "بعد despite عبارة اسمية."
             },
             {
-              "prompt": "___ it was raining, they continued.",
+              "prompt": "مراجعة القاعدة: ___ it was raining, they continued.",
               "options": [
                 "Although",
                 "Despite",
@@ -2944,7 +2944,7 @@ export const learningPlans = {
               "explanation": "بعد although جملة كاملة."
             },
             {
-              "prompt": "Ali prefers tea, ___ Sara likes coffee.",
+              "prompt": "مراجعة القاعدة: Ali prefers tea, ___ Sara likes coffee.",
               "options": [
                 "whereas",
                 "therefore",
@@ -2954,7 +2954,7 @@ export const learningPlans = {
               "explanation": "whereas تقارن بين حقيقتين."
             },
             {
-              "prompt": "The task was difficult; ___, she completed it.",
+              "prompt": "مراجعة القاعدة: The task was difficult; ___, she completed it.",
               "options": [
                 "nevertheless",
                 "because",
@@ -2975,7 +2975,7 @@ export const learningPlans = {
             ],
             [
               "مثال محلول",
-              "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+              "<div class=\"grammar-example\"><h3 dir=\"ltr\">___ the heavy rain, the match continued.</h3><p dir=\"ltr\"><b>Despite</b></p><p dir=\"rtl\">بعد despite عبارة اسمية.</p></div><p dir=\"rtl\">لاحظ الدليل في الجملة، ثم طبّق الطريقة نفسها في بقية التدريبات.</p>"
             ]
           ],
           "vocabExamples": [
@@ -3058,8 +3058,8 @@ export const learningPlans = {
               "prompt": "Why did researchers carry out a survey?",
               "options": [
                 "To find out why park use had fallen",
-                "The report gives no information",
-                "It is not mentioned"
+                "Safety concerns",
+                "The improvements"
               ],
               "answer": "To find out why park use had fallen"
             },
@@ -3067,8 +3067,8 @@ export const learningPlans = {
               "prompt": "What concerns did they discover?",
               "options": [
                 "Safety concerns",
-                "A different method",
-                "The project was cancelled"
+                "To find out why park use had fallen",
+                "The improvements"
               ],
               "answer": "Safety concerns"
             },
@@ -3076,8 +3076,8 @@ export const learningPlans = {
               "prompt": "What did they decide not to postpone?",
               "options": [
                 "The improvements",
-                "A previous decision",
-                "A new location"
+                "To find out why park use had fallen",
+                "Safety concerns"
               ],
               "answer": "The improvements"
             },
@@ -3085,8 +3085,8 @@ export const learningPlans = {
               "prompt": "When will the council examine suggestions?",
               "options": [
                 "Next week",
-                "A personal preference",
-                "An unrelated event"
+                "To find out why park use had fallen",
+                "Safety concerns"
               ],
               "answer": "Next week"
             }
@@ -3122,25 +3122,25 @@ export const learningPlans = {
           ],
           "reviewQuestions": [
             {
-              "prompt": "من النص القرائي: Why did researchers carry out a survey?",
+              "prompt": "مراجعة قراءة 1: Why did researchers carry out a survey?",
               "options": [
                 "To find out why park use had fallen",
-                "The report gives no information",
-                "It is not mentioned"
+                "Safety concerns",
+                "The improvements"
               ],
               "answer": "To find out why park use had fallen"
             },
             {
-              "prompt": "من النص القرائي: What concerns did they discover?",
+              "prompt": "مراجعة قراءة 2: What concerns did they discover?",
               "options": [
                 "Safety concerns",
-                "A different method",
-                "The project was cancelled"
+                "To find out why park use had fallen",
+                "The improvements"
               ],
               "answer": "Safety concerns"
             },
             {
-              "prompt": "من المقطع المسموع: Why did researchers carry out interviews?",
+              "prompt": "مراجعة استماع 1: Why did researchers carry out interviews?",
               "options": [
                 "To understand why park use had fallen",
                 "To choose a new park name",
@@ -3149,7 +3149,7 @@ export const learningPlans = {
               "answer": "To understand why park use had fallen"
             },
             {
-              "prompt": "من المقطع المسموع: What concerns did they discover?",
+              "prompt": "مراجعة استماع 2: What concerns did they discover?",
               "options": [
                 "Lighting and damaged paths",
                 "Noise from a nearby school",
@@ -3158,7 +3158,7 @@ export const learningPlans = {
               "answer": "Lighting and damaged paths"
             },
             {
-              "prompt": "Please ___ the meeting until Friday.",
+              "prompt": "مراجعة القاعدة: Please ___ the meeting until Friday.",
               "options": [
                 "put off",
                 "look after",
@@ -3168,7 +3168,7 @@ export const learningPlans = {
               "explanation": "put off تعني يؤجل."
             },
             {
-              "prompt": "Please ___ before you submit it.",
+              "prompt": "مراجعة القاعدة: Please ___ before you submit it.",
               "options": [
                 "look it over",
                 "look over it",
@@ -3178,7 +3178,7 @@ export const learningPlans = {
               "explanation": "look over قابل للفصل، والضمير بين الفعل والجسيم."
             },
             {
-              "prompt": "The team will ___ the cause of the delay.",
+              "prompt": "مراجعة القاعدة: The team will ___ the cause of the delay.",
               "options": [
                 "look into",
                 "put off",
@@ -3188,7 +3188,7 @@ export const learningPlans = {
               "explanation": "look into تعني يحقق/يفحص."
             },
             {
-              "prompt": "Who will ___ the children tonight?",
+              "prompt": "مراجعة القاعدة: Who will ___ the children tonight?",
               "options": [
                 "look after",
                 "look into",
@@ -3209,7 +3209,7 @@ export const learningPlans = {
             ],
             [
               "مثال محلول",
-              "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+              "<div class=\"grammar-example\"><h3 dir=\"ltr\">Please ___ the meeting until Friday.</h3><p dir=\"ltr\"><b>put off</b></p><p dir=\"rtl\">put off تعني يؤجل.</p></div><p dir=\"rtl\">لاحظ الدليل في الجملة، ثم طبّق الطريقة نفسها في بقية التدريبات.</p>"
             ]
           ],
           "vocabExamples": [
@@ -3292,8 +3292,8 @@ export const learningPlans = {
               "prompt": "What did the committee evaluate?",
               "options": [
                 "The proposal",
-                "The report gives no information",
-                "It is not mentioned"
+                "Accuracy",
+                "Reliable evidence"
               ],
               "answer": "The proposal"
             },
@@ -3301,8 +3301,8 @@ export const learningPlans = {
               "prompt": "What improved significantly?",
               "options": [
                 "Accuracy",
-                "A different method",
-                "The project was cancelled"
+                "The proposal",
+                "Reliable evidence"
               ],
               "answer": "Accuracy"
             },
@@ -3310,8 +3310,8 @@ export const learningPlans = {
               "prompt": "What was the decision based on?",
               "options": [
                 "Reliable evidence",
-                "A previous decision",
-                "A new location"
+                "The proposal",
+                "Accuracy"
               ],
               "answer": "Reliable evidence"
             },
@@ -3319,8 +3319,8 @@ export const learningPlans = {
               "prompt": "What should speakers support with examples?",
               "options": [
                 "Their claims",
-                "A personal preference",
-                "An unrelated event"
+                "The proposal",
+                "Accuracy"
               ],
               "answer": "Their claims"
             }
@@ -3356,25 +3356,25 @@ export const learningPlans = {
           ],
           "reviewQuestions": [
             {
-              "prompt": "من النص القرائي: What did the committee evaluate?",
+              "prompt": "مراجعة قراءة 1: What did the committee evaluate?",
               "options": [
                 "The proposal",
-                "The report gives no information",
-                "It is not mentioned"
+                "Accuracy",
+                "Reliable evidence"
               ],
               "answer": "The proposal"
             },
             {
-              "prompt": "من النص القرائي: What improved significantly?",
+              "prompt": "مراجعة قراءة 2: What improved significantly?",
               "options": [
                 "Accuracy",
-                "A different method",
-                "The project was cancelled"
+                "The proposal",
+                "Reliable evidence"
               ],
               "answer": "Accuracy"
             },
             {
-              "prompt": "من المقطع المسموع: What did the committee reach?",
+              "prompt": "مراجعة استماع 1: What did the committee reach?",
               "options": [
                 "A significant agreement",
                 "A final budget",
@@ -3383,7 +3383,7 @@ export const learningPlans = {
               "answer": "A significant agreement"
             },
             {
-              "prompt": "من المقطع المسموع: What distinction did one member emphasise?",
+              "prompt": "مراجعة استماع 2: What distinction did one member emphasise?",
               "options": [
                 "Accuracy and speed",
                 "Cost and location",
@@ -3392,7 +3392,7 @@ export const learningPlans = {
               "answer": "Accuracy and speed"
             },
             {
-              "prompt": "The researchers ___ a survey.",
+              "prompt": "مراجعة القاعدة: The researchers ___ a survey.",
               "options": [
                 "conducted",
                 "did",
@@ -3402,7 +3402,7 @@ export const learningPlans = {
               "explanation": "conduct a survey مصاحبة لغوية طبيعية."
             },
             {
-              "prompt": "We need an ___ explanation.",
+              "prompt": "مراجعة القاعدة: We need an ___ explanation.",
               "options": [
                 "accurate",
                 "accuracy",
@@ -3412,7 +3412,7 @@ export const learningPlans = {
               "explanation": "قبل الاسم نحتاج صفة."
             },
             {
-              "prompt": "The ___ of the data took two days.",
+              "prompt": "مراجعة القاعدة: The ___ of the data took two days.",
               "options": [
                 "analysis",
                 "analyse",
@@ -3422,7 +3422,7 @@ export const learningPlans = {
               "explanation": "بعد the نحتاج اسمًا."
             },
             {
-              "prompt": "She described the results ___.",
+              "prompt": "مراجعة القاعدة: She described the results ___.",
               "options": [
                 "accurately",
                 "accurate",
@@ -3443,7 +3443,7 @@ export const learningPlans = {
             ],
             [
               "مثال محلول",
-              "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+              "<div class=\"grammar-example\"><h3 dir=\"ltr\">The researchers ___ a survey.</h3><p dir=\"ltr\"><b>conducted</b></p><p dir=\"rtl\">conduct a survey مصاحبة لغوية طبيعية.</p></div><p dir=\"rtl\">لاحظ الدليل في الجملة، ثم طبّق الطريقة نفسها في بقية التدريبات.</p>"
             ]
           ],
           "vocabExamples": [
@@ -3532,8 +3532,8 @@ export const learningPlans = {
               "prompt": "What is the main claim about remote work?",
               "options": [
                 "It can increase productivity",
-                "The report gives no information",
-                "It is not mentioned"
+                "Employees avoid commuting",
+                "Difficulties for new employees"
               ],
               "answer": "It can increase productivity"
             },
@@ -3541,8 +3541,8 @@ export const learningPlans = {
               "prompt": "What reason is given?",
               "options": [
                 "Employees avoid commuting",
-                "A different method",
-                "The project was cancelled"
+                "It can increase productivity",
+                "Difficulties for new employees"
               ],
               "answer": "Employees avoid commuting"
             },
@@ -3550,8 +3550,8 @@ export const learningPlans = {
               "prompt": "What does the survey also report?",
               "options": [
                 "Difficulties for new employees",
-                "A previous decision",
-                "A new location"
+                "It can increase productivity",
+                "Employees avoid commuting"
               ],
               "answer": "Difficulties for new employees"
             },
@@ -3559,8 +3559,8 @@ export const learningPlans = {
               "prompt": "What can become harder without regular contact?",
               "options": [
                 "Teamwork",
-                "A personal preference",
-                "An unrelated event"
+                "It can increase productivity",
+                "Employees avoid commuting"
               ],
               "answer": "Teamwork"
             }
@@ -3596,25 +3596,25 @@ export const learningPlans = {
           ],
           "reviewQuestions": [
             {
-              "prompt": "من النص القرائي: What is the main claim about remote work?",
+              "prompt": "مراجعة قراءة 1: What is the main claim about remote work?",
               "options": [
                 "It can increase productivity",
-                "The report gives no information",
-                "It is not mentioned"
+                "Employees avoid commuting",
+                "Difficulties for new employees"
               ],
               "answer": "It can increase productivity"
             },
             {
-              "prompt": "من النص القرائي: What reason is given?",
+              "prompt": "مراجعة قراءة 2: What reason is given?",
               "options": [
                 "Employees avoid commuting",
-                "A different method",
-                "The project was cancelled"
+                "It can increase productivity",
+                "Difficulties for new employees"
               ],
               "answer": "Employees avoid commuting"
             },
             {
-              "prompt": "من المقطع المسموع: What is the article's main claim?",
+              "prompt": "مراجعة استماع 1: What is the article's main claim?",
               "options": [
                 "Flexible work can improve productivity",
                 "All offices should close",
@@ -3623,7 +3623,7 @@ export const learningPlans = {
               "answer": "Flexible work can improve productivity"
             },
             {
-              "prompt": "من المقطع المسموع: What limitation does the writer acknowledge?",
+              "prompt": "مراجعة استماع 2: What limitation does the writer acknowledge?",
               "options": [
                 "The survey is small",
                 "The data is too recent",
@@ -3632,7 +3632,7 @@ export const learningPlans = {
               "answer": "The survey is small"
             },
             {
-              "prompt": "A survey result used to support an argument is ___.",
+              "prompt": "مراجعة القاعدة: A survey result used to support an argument is ___.",
               "options": [
                 "evidence",
                 "a topic sentence",
@@ -3642,7 +3642,7 @@ export const learningPlans = {
               "explanation": "evidence يدعم claim."
             },
             {
-              "prompt": "Which is the most cautious academic claim?",
+              "prompt": "مراجعة القاعدة: Which is the most cautious academic claim?",
               "options": [
                 "The findings suggest a possible link.",
                 "This proves the result for everyone.",
@@ -3652,7 +3652,7 @@ export const learningPlans = {
               "explanation": "suggests وpossible صياغة حذرة."
             },
             {
-              "prompt": "A study of 20 people from one school has a limitation in its ___.",
+              "prompt": "مراجعة القاعدة: A study of 20 people from one school has a limitation in its ___.",
               "options": [
                 "sample size and representativeness",
                 "font choice",
@@ -3662,7 +3662,7 @@ export const learningPlans = {
               "explanation": "العينة الصغيرة والمحدودة لا تمثل الجميع."
             },
             {
-              "prompt": "A counterargument is ___.",
+              "prompt": "مراجعة القاعدة: A counterargument is ___.",
               "options": [
                 "an opposing point of view",
                 "the writer's name",
@@ -3683,7 +3683,7 @@ export const learningPlans = {
             ],
             [
               "مثال محلول",
-              "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+              "<div class=\"grammar-example\"><h3 dir=\"ltr\">A survey result used to support an argument is ___.</h3><p dir=\"ltr\"><b>evidence</b></p><p dir=\"rtl\">evidence يدعم claim.</p></div><p dir=\"rtl\">لاحظ الدليل في الجملة، ثم طبّق الطريقة نفسها في بقية التدريبات.</p>"
             ]
           ],
           "vocabExamples": [
@@ -3766,8 +3766,8 @@ export const learningPlans = {
               "prompt": "What did Lina praise?",
               "options": [
                 "The design",
-                "The report gives no information",
-                "It is not mentioned"
+                "The delivery date",
+                "The team needed more time"
               ],
               "answer": "The design"
             },
@@ -3775,8 +3775,8 @@ export const learningPlans = {
               "prompt": "What made her hesitant?",
               "options": [
                 "The delivery date",
-                "A different method",
-                "The project was cancelled"
+                "The design",
+                "The team needed more time"
               ],
               "answer": "The delivery date"
             },
@@ -3784,8 +3784,8 @@ export const learningPlans = {
               "prompt": "What did she imply?",
               "options": [
                 "The team needed more time",
-                "A previous decision",
-                "A new location"
+                "The design",
+                "The delivery date"
               ],
               "answer": "The team needed more time"
             },
@@ -3793,8 +3793,8 @@ export const learningPlans = {
               "prompt": "What did her colleague suggest?",
               "options": [
                 "Reviewing the schedule",
-                "A personal preference",
-                "An unrelated event"
+                "The design",
+                "The delivery date"
               ],
               "answer": "Reviewing the schedule"
             }
@@ -3830,25 +3830,25 @@ export const learningPlans = {
           ],
           "reviewQuestions": [
             {
-              "prompt": "من النص القرائي: What did Lina praise?",
+              "prompt": "مراجعة قراءة 1: What did Lina praise?",
               "options": [
                 "The design",
-                "The report gives no information",
-                "It is not mentioned"
+                "The delivery date",
+                "The team needed more time"
               ],
               "answer": "The design"
             },
             {
-              "prompt": "من النص القرائي: What made her hesitant?",
+              "prompt": "مراجعة قراءة 2: What made her hesitant?",
               "options": [
                 "The delivery date",
-                "A different method",
-                "The project was cancelled"
+                "The design",
+                "The team needed more time"
               ],
               "answer": "The delivery date"
             },
             {
-              "prompt": "من المقطع المسموع: How did Lina describe the design?",
+              "prompt": "مراجعة استماع 1: How did Lina describe the design?",
               "options": [
                 "Promising",
                 "Unusable",
@@ -3857,7 +3857,7 @@ export const learningPlans = {
               "answer": "Promising"
             },
             {
-              "prompt": "من المقطع المسموع: What did her pause suggest to her colleague?",
+              "prompt": "مراجعة استماع 2: What did her pause suggest to her colleague?",
               "options": [
                 "Concern about the delivery date",
                 "Disagreement with the team",
@@ -3866,7 +3866,7 @@ export const learningPlans = {
               "answer": "Concern about the delivery date"
             },
             {
-              "prompt": "“That is an ambitious deadline,” said hesitantly. The speaker is likely ___.",
+              "prompt": "مراجعة القاعدة: “That is an ambitious deadline,” said hesitantly. The speaker is likely ___.",
               "options": [
                 "concerned about its realism",
                 "certain it is easy",
@@ -3876,7 +3876,7 @@ export const learningPlans = {
               "explanation": "hesitation مع ambitious deadline يوحيان بالتحفظ."
             },
             {
-              "prompt": "Which phrase signals cautious attitude?",
+              "prompt": "مراجعة القاعدة: Which phrase signals cautious attitude?",
               "options": [
                 "It may be worth reconsidering.",
                 "There is absolutely no doubt.",
@@ -3886,7 +3886,7 @@ export const learningPlans = {
               "explanation": "may وworth reconsidering تخفف الجزم."
             },
             {
-              "prompt": "An implied meaning is ___.",
+              "prompt": "مراجعة القاعدة: An implied meaning is ___.",
               "options": [
                 "a meaning suggested but not stated directly",
                 "a fact repeated word for word",
@@ -3896,7 +3896,7 @@ export const learningPlans = {
               "explanation": "implied يعني مفهوم من السياق."
             },
             {
-              "prompt": "If a speaker praises an idea but questions its cost, the attitude is ___.",
+              "prompt": "مراجعة القاعدة: If a speaker praises an idea but questions its cost, the attitude is ___.",
               "options": [
                 "mixed or qualified",
                 "completely negative",
@@ -3917,7 +3917,7 @@ export const learningPlans = {
             ],
             [
               "مثال محلول",
-              "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+              "<div class=\"grammar-example\"><h3 dir=\"ltr\">“That is an ambitious deadline,” said hesitantly. The speaker is likely ___.</h3><p dir=\"ltr\"><b>concerned about its realism</b></p><p dir=\"rtl\">hesitation مع ambitious deadline يوحيان بالتحفظ.</p></div><p dir=\"rtl\">لاحظ الدليل في الجملة، ثم طبّق الطريقة نفسها في بقية التدريبات.</p>"
             ]
           ],
           "vocabExamples": [
@@ -4000,8 +4000,8 @@ export const learningPlans = {
               "prompt": "What did the school have upgraded?",
               "options": [
                 "Its computers",
-                "The report gives no information",
-                "It is not mentioned"
+                "A specialist",
+                "The network"
               ],
               "answer": "Its computers"
             },
@@ -4009,8 +4009,8 @@ export const learningPlans = {
               "prompt": "Who repaired several devices?",
               "options": [
                 "A specialist",
-                "A different method",
-                "The project was cancelled"
+                "Its computers",
+                "The network"
               ],
               "answer": "A specialist"
             },
@@ -4018,8 +4018,8 @@ export const learningPlans = {
               "prompt": "What is being tested?",
               "options": [
                 "The network",
-                "A previous decision",
-                "A new location"
+                "Its computers",
+                "A specialist"
               ],
               "answer": "The network"
             },
@@ -4027,8 +4027,8 @@ export const learningPlans = {
               "prompt": "When will the security system be inspected?",
               "options": [
                 "Next month",
-                "A personal preference",
-                "An unrelated event"
+                "Its computers",
+                "A specialist"
               ],
               "answer": "Next month"
             }
@@ -4064,25 +4064,25 @@ export const learningPlans = {
           ],
           "reviewQuestions": [
             {
-              "prompt": "من النص القرائي: What did the school have upgraded?",
+              "prompt": "مراجعة قراءة 1: What did the school have upgraded?",
               "options": [
                 "Its computers",
-                "The report gives no information",
-                "It is not mentioned"
+                "A specialist",
+                "The network"
               ],
               "answer": "Its computers"
             },
             {
-              "prompt": "من النص القرائي: Who repaired several devices?",
+              "prompt": "مراجعة قراءة 2: Who repaired several devices?",
               "options": [
                 "A specialist",
-                "A different method",
-                "The project was cancelled"
+                "Its computers",
+                "The network"
               ],
               "answer": "A specialist"
             },
             {
-              "prompt": "من المقطع المسموع: When was the network upgraded?",
+              "prompt": "مراجعة استماع 1: When was the network upgraded?",
               "options": [
                 "During the holiday",
                 "During the examination",
@@ -4091,7 +4091,7 @@ export const learningPlans = {
               "answer": "During the holiday"
             },
             {
-              "prompt": "من المقطع المسموع: Who replaced the damaged cables?",
+              "prompt": "مراجعة استماع 2: Who replaced the damaged cables?",
               "options": [
                 "A specialist",
                 "The principal",
@@ -4100,7 +4100,7 @@ export const learningPlans = {
               "answer": "A specialist"
             },
             {
-              "prompt": "We ___ the air conditioner serviced yesterday.",
+              "prompt": "مراجعة القاعدة: We ___ the air conditioner serviced yesterday.",
               "options": [
                 "had",
                 "did",
@@ -4110,7 +4110,7 @@ export const learningPlans = {
               "explanation": "have + object + past participle."
             },
             {
-              "prompt": "The new computers ___ next week.",
+              "prompt": "مراجعة القاعدة: The new computers ___ next week.",
               "options": [
                 "will be installed",
                 "will install",
@@ -4120,7 +4120,7 @@ export const learningPlans = {
               "explanation": "المبني للمجهول: will be + past participle."
             },
             {
-              "prompt": "She got her hair ___ before the event.",
+              "prompt": "مراجعة القاعدة: She got her hair ___ before the event.",
               "options": [
                 "cut",
                 "to cut",
@@ -4130,7 +4130,7 @@ export const learningPlans = {
               "explanation": "get + object + past participle."
             },
             {
-              "prompt": "Which sentence means someone arranged the repair?",
+              "prompt": "مراجعة القاعدة: Which sentence means someone arranged the repair?",
               "options": [
                 "I had my phone repaired.",
                 "I repaired my phone myself.",
@@ -4151,7 +4151,7 @@ export const learningPlans = {
             ],
             [
               "مثال محلول",
-              "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+              "<div class=\"grammar-example\"><h3 dir=\"ltr\">We ___ the air conditioner serviced yesterday.</h3><p dir=\"ltr\"><b>had</b></p><p dir=\"rtl\">have + object + past participle.</p></div><p dir=\"rtl\">لاحظ الدليل في الجملة، ثم طبّق الطريقة نفسها في بقية التدريبات.</p>"
             ]
           ],
           "vocabExamples": [
@@ -4234,8 +4234,8 @@ export const learningPlans = {
               "prompt": "Why was the report late?",
               "options": [
                 "Nobody checked the final date",
-                "The report gives no information",
-                "It is not mentioned"
+                "Confirmed the deadline earlier",
+                "A digital copy"
               ],
               "answer": "Nobody checked the final date"
             },
@@ -4243,8 +4243,8 @@ export const learningPlans = {
               "prompt": "What should the team have done?",
               "options": [
                 "Confirmed the deadline earlier",
-                "A different method",
-                "The project was cancelled"
+                "Nobody checked the final date",
+                "A digital copy"
               ],
               "answer": "Confirmed the deadline earlier"
             },
@@ -4252,8 +4252,8 @@ export const learningPlans = {
               "prompt": "What did the client request?",
               "options": [
                 "A digital copy",
-                "A previous decision",
-                "A new location"
+                "Nobody checked the final date",
+                "Confirmed the deadline earlier"
               ],
               "answer": "A digital copy"
             },
@@ -4261,8 +4261,8 @@ export const learningPlans = {
               "prompt": "Why could the speaker not join?",
               "options": [
                 "Another task",
-                "A personal preference",
-                "An unrelated event"
+                "Nobody checked the final date",
+                "Confirmed the deadline earlier"
               ],
               "answer": "Another task"
             }
@@ -4298,25 +4298,25 @@ export const learningPlans = {
           ],
           "reviewQuestions": [
             {
-              "prompt": "من النص القرائي: Why was the report late?",
+              "prompt": "مراجعة قراءة 1: Why was the report late?",
               "options": [
                 "Nobody checked the final date",
-                "The report gives no information",
-                "It is not mentioned"
+                "Confirmed the deadline earlier",
+                "A digital copy"
               ],
               "answer": "Nobody checked the final date"
             },
             {
-              "prompt": "من النص القرائي: What should the team have done?",
+              "prompt": "مراجعة قراءة 2: What should the team have done?",
               "options": [
                 "Confirmed the deadline earlier",
-                "A different method",
-                "The project was cancelled"
+                "Nobody checked the final date",
+                "A digital copy"
               ],
               "answer": "Confirmed the deadline earlier"
             },
             {
-              "prompt": "من المقطع المسموع: What should the team have checked?",
+              "prompt": "مراجعة استماع 1: What should the team have checked?",
               "options": [
                 "The deadline",
                 "The page numbers",
@@ -4325,7 +4325,7 @@ export const learningPlans = {
               "answer": "The deadline"
             },
             {
-              "prompt": "من المقطع المسموع: What could they have done?",
+              "prompt": "مراجعة استماع 2: What could they have done?",
               "options": [
                 "Asked the client for clarification",
                 "Sent the final report earlier",
@@ -4334,7 +4334,7 @@ export const learningPlans = {
               "answer": "Asked the client for clarification"
             },
             {
-              "prompt": "The address was wrong. We ___ it first.",
+              "prompt": "مراجعة القاعدة: The address was wrong. We ___ it first.",
               "options": [
                 "should have checked",
                 "needn't have checked",
@@ -4344,7 +4344,7 @@ export const learningPlans = {
               "explanation": "كان ينبغي التحقق ولم يحدث."
             },
             {
-              "prompt": "We had enough copies already, so I ___ more.",
+              "prompt": "مراجعة القاعدة: We had enough copies already, so I ___ more.",
               "options": [
                 "needn't have printed",
                 "should have printed",
@@ -4354,7 +4354,7 @@ export const learningPlans = {
               "explanation": "الطباعة حدثت لكنها لم تكن ضرورية."
             },
             {
-              "prompt": "She ___ applied; she had all the required experience, but she missed the chance.",
+              "prompt": "مراجعة القاعدة: She ___ applied; she had all the required experience, but she missed the chance.",
               "options": [
                 "could have",
                 "mustn't have",
@@ -4364,7 +4364,7 @@ export const learningPlans = {
               "explanation": "فرصة ممكنة لم تستغل."
             },
             {
-              "prompt": "You ___ told me earlier; I could have helped.",
+              "prompt": "مراجعة القاعدة: You ___ told me earlier; I could have helped.",
               "options": [
                 "should have",
                 "needn't have",
@@ -4385,7 +4385,7 @@ export const learningPlans = {
             ],
             [
               "مثال محلول",
-              "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+              "<div class=\"grammar-example\"><h3 dir=\"ltr\">The address was wrong. We ___ it first.</h3><p dir=\"ltr\"><b>should have checked</b></p><p dir=\"rtl\">كان ينبغي التحقق ولم يحدث.</p></div><p dir=\"rtl\">لاحظ الدليل في الجملة، ثم طبّق الطريقة نفسها في بقية التدريبات.</p>"
             ]
           ],
           "vocabExamples": [
@@ -4468,8 +4468,8 @@ export const learningPlans = {
               "prompt": "Why did the editor change expressions?",
               "options": [
                 "To suit a professional audience",
-                "The report gives no information",
-                "It is not mentioned"
+                "The meaning",
+                "More precise and respectful"
               ],
               "answer": "To suit a professional audience"
             },
@@ -4477,8 +4477,8 @@ export const learningPlans = {
               "prompt": "What remained the same?",
               "options": [
                 "The meaning",
-                "A different method",
-                "The project was cancelled"
+                "To suit a professional audience",
+                "More precise and respectful"
               ],
               "answer": "The meaning"
             },
@@ -4486,8 +4486,8 @@ export const learningPlans = {
               "prompt": "How did the revised wording sound?",
               "options": [
                 "More precise and respectful",
-                "A previous decision",
-                "A new location"
+                "To suit a professional audience",
+                "The meaning"
               ],
               "answer": "More precise and respectful"
             },
@@ -4495,8 +4495,8 @@ export const learningPlans = {
               "prompt": "What does register depend on?",
               "options": [
                 "Reader and purpose",
-                "A personal preference",
-                "An unrelated event"
+                "To suit a professional audience",
+                "The meaning"
               ],
               "answer": "Reader and purpose"
             }
@@ -4532,25 +4532,25 @@ export const learningPlans = {
           ],
           "reviewQuestions": [
             {
-              "prompt": "من النص القرائي: Why did the editor change expressions?",
+              "prompt": "مراجعة قراءة 1: Why did the editor change expressions?",
               "options": [
                 "To suit a professional audience",
-                "The report gives no information",
-                "It is not mentioned"
+                "The meaning",
+                "More precise and respectful"
               ],
               "answer": "To suit a professional audience"
             },
             {
-              "prompt": "من النص القرائي: What remained the same?",
+              "prompt": "مراجعة قراءة 2: What remained the same?",
               "options": [
                 "The meaning",
-                "A different method",
-                "The project was cancelled"
+                "To suit a professional audience",
+                "More precise and respectful"
               ],
               "answer": "The meaning"
             },
             {
-              "prompt": "من المقطع المسموع: Why did the editor change the expressions?",
+              "prompt": "مراجعة استماع 1: Why did the editor change the expressions?",
               "options": [
                 "To suit a professional audience",
                 "To make the text longer",
@@ -4559,7 +4559,7 @@ export const learningPlans = {
               "answer": "To suit a professional audience"
             },
             {
-              "prompt": "من المقطع المسموع: What did she keep unchanged?",
+              "prompt": "مراجعة استماع 2: What did she keep unchanged?",
               "options": [
                 "The writer's meaning",
                 "Every original phrase",
@@ -4568,7 +4568,7 @@ export const learningPlans = {
               "answer": "The writer's meaning"
             },
             {
-              "prompt": "Which phrase suits a formal report?",
+              "prompt": "مراجعة القاعدة: Which phrase suits a formal report?",
               "options": [
                 "The results indicate a significant change.",
                 "The results are kind of a big deal.",
@@ -4578,7 +4578,7 @@ export const learningPlans = {
               "explanation": "صياغة محايدة ودقيقة."
             },
             {
-              "prompt": "Concise means ___.",
+              "prompt": "مراجعة القاعدة: Concise means ___.",
               "options": [
                 "brief but clear",
                 "long and complicated",
@@ -4588,7 +4588,7 @@ export const learningPlans = {
               "explanation": "concise موجز وواضح."
             },
             {
-              "prompt": "Which is more formal?",
+              "prompt": "مراجعة القاعدة: Which is more formal?",
               "options": [
                 "obtain information",
                 "get some stuff",
@@ -4598,7 +4598,7 @@ export const learningPlans = {
               "explanation": "obtain أكثر رسمية من get في هذا السياق."
             },
             {
-              "prompt": "Register depends mainly on ___.",
+              "prompt": "مراجعة القاعدة: Register depends mainly on ___.",
               "options": [
                 "audience and purpose",
                 "sentence length only",
@@ -4619,7 +4619,7 @@ export const learningPlans = {
             ],
             [
               "مثال محلول",
-              "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+              "<div class=\"grammar-example\"><h3 dir=\"ltr\">Which phrase suits a formal report?</h3><p dir=\"ltr\"><b>The results indicate a significant change.</b></p><p dir=\"rtl\">صياغة محايدة ودقيقة.</p></div><p dir=\"rtl\">لاحظ الدليل في الجملة، ثم طبّق الطريقة نفسها في بقية التدريبات.</p>"
             ]
           ],
           "vocabExamples": [
@@ -4702,8 +4702,8 @@ export const learningPlans = {
               "prompt": "What should an opinion essay present?",
               "options": [
                 "A clear position",
-                "The report gives no information",
-                "It is not mentioned"
+                "One main point",
+                "An example"
               ],
               "answer": "A clear position"
             },
@@ -4711,8 +4711,8 @@ export const learningPlans = {
               "prompt": "What should each paragraph develop?",
               "options": [
                 "One main point",
-                "A different method",
-                "The project was cancelled"
+                "A clear position",
+                "An example"
               ],
               "answer": "One main point"
             },
@@ -4720,8 +4720,8 @@ export const learningPlans = {
               "prompt": "What should support each claim?",
               "options": [
                 "An example",
-                "A previous decision",
-                "A new location"
+                "A clear position",
+                "One main point"
               ],
               "answer": "An example"
             },
@@ -4729,8 +4729,8 @@ export const learningPlans = {
               "prompt": "What can a balanced conclusion recognise?",
               "options": [
                 "Limitations",
-                "A personal preference",
-                "An unrelated event"
+                "A clear position",
+                "One main point"
               ],
               "answer": "Limitations"
             }
@@ -4766,25 +4766,25 @@ export const learningPlans = {
           ],
           "reviewQuestions": [
             {
-              "prompt": "من النص القرائي: What should an opinion essay present?",
+              "prompt": "مراجعة قراءة 1: What should an opinion essay present?",
               "options": [
                 "A clear position",
-                "The report gives no information",
-                "It is not mentioned"
+                "One main point",
+                "An example"
               ],
               "answer": "A clear position"
             },
             {
-              "prompt": "من النص القرائي: What should each paragraph develop?",
+              "prompt": "مراجعة قراءة 2: What should each paragraph develop?",
               "options": [
                 "One main point",
-                "A different method",
-                "The project was cancelled"
+                "A clear position",
+                "An example"
               ],
               "answer": "One main point"
             },
             {
-              "prompt": "من المقطع المسموع: What should the introduction contain?",
+              "prompt": "مراجعة استماع 1: What should the introduction contain?",
               "options": [
                 "A clear position",
                 "A list of unrelated facts",
@@ -4793,7 +4793,7 @@ export const learningPlans = {
               "answer": "A clear position"
             },
             {
-              "prompt": "من المقطع المسموع: What should each body paragraph develop?",
+              "prompt": "مراجعة استماع 2: What should each body paragraph develop?",
               "options": [
                 "One reason supported by evidence",
                 "Several unrelated topics",
@@ -4802,7 +4802,7 @@ export const learningPlans = {
               "answer": "One reason supported by evidence"
             },
             {
-              "prompt": "A thesis statement should ___.",
+              "prompt": "مراجعة القاعدة: A thesis statement should ___.",
               "options": [
                 "state the writer's position clearly",
                 "list unrelated facts",
@@ -4812,7 +4812,7 @@ export const learningPlans = {
               "explanation": "الأطروحة توضح موقف الكاتب."
             },
             {
-              "prompt": "A body paragraph usually develops ___.",
+              "prompt": "مراجعة القاعدة: A body paragraph usually develops ___.",
               "options": [
                 "one main reason with support",
                 "several unrelated topics",
@@ -4822,7 +4822,7 @@ export const learningPlans = {
               "explanation": "كل فقرة تطور فكرة مركزية."
             },
             {
-              "prompt": "A counterargument is included to ___.",
+              "prompt": "مراجعة القاعدة: A counterargument is included to ___.",
               "options": [
                 "acknowledge an opposing view",
                 "avoid giving evidence",
@@ -4832,7 +4832,7 @@ export const learningPlans = {
               "explanation": "يعرض رأيًا مخالفًا للرد عليه."
             },
             {
-              "prompt": "The conclusion should ___.",
+              "prompt": "مراجعة القاعدة: The conclusion should ___.",
               "options": [
                 "restate the position and summarise key reasons",
                 "introduce a completely new argument",
@@ -4853,7 +4853,7 @@ export const learningPlans = {
             ],
             [
               "مثال محلول",
-              "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+              "<div class=\"grammar-example\"><h3 dir=\"ltr\">A thesis statement should ___.</h3><p dir=\"ltr\"><b>state the writer's position clearly</b></p><p dir=\"rtl\">الأطروحة توضح موقف الكاتب.</p></div><p dir=\"rtl\">لاحظ الدليل في الجملة، ثم طبّق الطريقة نفسها في بقية التدريبات.</p>"
             ]
           ],
           "vocabExamples": [
@@ -4936,8 +4936,8 @@ export const learningPlans = {
               "prompt": "What has increased around the school?",
               "options": [
                 "Traffic congestion",
-                "The report gives no information",
-                "It is not mentioned"
+                "Many families arrive at the same time",
+                "Staggered arrival times"
               ],
               "answer": "Traffic congestion"
             },
@@ -4945,8 +4945,8 @@ export const learningPlans = {
               "prompt": "Why has it increased?",
               "options": [
                 "Many families arrive at the same time",
-                "A different method",
-                "The project was cancelled"
+                "Traffic congestion",
+                "Staggered arrival times"
               ],
               "answer": "Many families arrive at the same time"
             },
@@ -4954,8 +4954,8 @@ export const learningPlans = {
               "prompt": "What measure is suggested?",
               "options": [
                 "Staggered arrival times",
-                "A previous decision",
-                "A new location"
+                "Traffic congestion",
+                "Many families arrive at the same time"
               ],
               "answer": "Staggered arrival times"
             },
@@ -4963,8 +4963,8 @@ export const learningPlans = {
               "prompt": "What could schools measure?",
               "options": [
                 "Food waste",
-                "A personal preference",
-                "An unrelated event"
+                "Traffic congestion",
+                "Many families arrive at the same time"
               ],
               "answer": "Food waste"
             }
@@ -5000,25 +5000,25 @@ export const learningPlans = {
           ],
           "reviewQuestions": [
             {
-              "prompt": "من النص القرائي: What has increased around the school?",
+              "prompt": "مراجعة قراءة 1: What has increased around the school?",
               "options": [
                 "Traffic congestion",
-                "The report gives no information",
-                "It is not mentioned"
+                "Many families arrive at the same time",
+                "Staggered arrival times"
               ],
               "answer": "Traffic congestion"
             },
             {
-              "prompt": "من النص القرائي: Why has it increased?",
+              "prompt": "مراجعة قراءة 2: Why has it increased?",
               "options": [
                 "Many families arrive at the same time",
-                "A different method",
-                "The project was cancelled"
+                "Traffic congestion",
+                "Staggered arrival times"
               ],
               "answer": "Many families arrive at the same time"
             },
             {
-              "prompt": "من المقطع المسموع: When is traffic especially heavy?",
+              "prompt": "مراجعة استماع 1: When is traffic especially heavy?",
               "options": [
                 "At eight o'clock",
                 "At midday",
@@ -5027,7 +5027,7 @@ export const learningPlans = {
               "answer": "At eight o'clock"
             },
             {
-              "prompt": "من المقطع المسموع: What solution has the principal proposed?",
+              "prompt": "مراجعة استماع 2: What solution has the principal proposed?",
               "options": [
                 "Staggered arrival times",
                 "A larger car park",
@@ -5036,7 +5036,7 @@ export const learningPlans = {
               "answer": "Staggered arrival times"
             },
             {
-              "prompt": "Which phrase introduces a cause?",
+              "prompt": "مراجعة القاعدة: Which phrase introduces a cause?",
               "options": [
                 "because of",
                 "as a result",
@@ -5046,7 +5046,7 @@ export const learningPlans = {
               "explanation": "because of يتبعها اسم/عبارة اسمية."
             },
             {
-              "prompt": "Which phrase introduces a result?",
+              "prompt": "مراجعة القاعدة: Which phrase introduces a result?",
               "options": [
                 "as a result",
                 "due to",
@@ -5056,7 +5056,7 @@ export const learningPlans = {
               "explanation": "تقدم النتيجة."
             },
             {
-              "prompt": "A strong solution paragraph should explain ___.",
+              "prompt": "مراجعة القاعدة: A strong solution paragraph should explain ___.",
               "options": [
                 "how the proposal addresses the cause",
                 "only who dislikes the problem",
@@ -5066,7 +5066,7 @@ export const learningPlans = {
               "explanation": "الحل الجيد يرتبط بسبب المشكلة."
             },
             {
-              "prompt": "A limitation is ___.",
+              "prompt": "مراجعة القاعدة: A limitation is ___.",
               "options": [
                 "a possible weakness or constraint",
                 "the title of the essay",
@@ -5087,7 +5087,7 @@ export const learningPlans = {
             ],
             [
               "مثال محلول",
-              "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+              "<div class=\"grammar-example\"><h3 dir=\"ltr\">Which phrase introduces a cause?</h3><p dir=\"ltr\"><b>because of</b></p><p dir=\"rtl\">because of يتبعها اسم/عبارة اسمية.</p></div><p dir=\"rtl\">لاحظ الدليل في الجملة، ثم طبّق الطريقة نفسها في بقية التدريبات.</p>"
             ]
           ],
           "vocabExamples": [
@@ -5176,8 +5176,8 @@ export const learningPlans = {
               "prompt": "What does effective discussion involve?",
               "options": [
                 "Listening carefully",
-                "The report gives no information",
-                "It is not mentioned"
+                "Respectfully",
+                "Qualify them"
               ],
               "answer": "Listening carefully"
             },
@@ -5185,8 +5185,8 @@ export const learningPlans = {
               "prompt": "How should disagreement be explained?",
               "options": [
                 "Respectfully",
-                "A different method",
-                "The project was cancelled"
+                "Listening carefully",
+                "Qualify them"
               ],
               "answer": "Respectfully"
             },
@@ -5194,8 +5194,8 @@ export const learningPlans = {
               "prompt": "What can speakers do to their opinions?",
               "options": [
                 "Qualify them",
-                "A previous decision",
-                "A new location"
+                "Listening carefully",
+                "Respectfully"
               ],
               "answer": "Qualify them"
             },
@@ -5203,8 +5203,8 @@ export const learningPlans = {
               "prompt": "Who may not suit online lessons?",
               "options": [
                 "Learners needing immediate support",
-                "A personal preference",
-                "An unrelated event"
+                "Listening carefully",
+                "Respectfully"
               ],
               "answer": "Learners needing immediate support"
             }
@@ -5240,25 +5240,25 @@ export const learningPlans = {
           ],
           "reviewQuestions": [
             {
-              "prompt": "من النص القرائي: What does effective discussion involve?",
+              "prompt": "مراجعة قراءة 1: What does effective discussion involve?",
               "options": [
                 "Listening carefully",
-                "The report gives no information",
-                "It is not mentioned"
+                "Respectfully",
+                "Qualify them"
               ],
               "answer": "Listening carefully"
             },
             {
-              "prompt": "من النص القرائي: How should disagreement be explained?",
+              "prompt": "مراجعة قراءة 2: How should disagreement be explained?",
               "options": [
                 "Respectfully",
-                "A different method",
-                "The project was cancelled"
+                "Listening carefully",
+                "Qualify them"
               ],
               "answer": "Respectfully"
             },
             {
-              "prompt": "من المقطع المسموع: What concern did one participant raise?",
+              "prompt": "مراجعة استماع 1: What concern did one participant raise?",
               "options": [
                 "The cost",
                 "The project deadline",
@@ -5267,7 +5267,7 @@ export const learningPlans = {
               "answer": "The cost"
             },
             {
-              "prompt": "من المقطع المسموع: What did the second participant want considered?",
+              "prompt": "مراجعة استماع 2: What did the second participant want considered?",
               "options": [
                 "Long-term savings",
                 "The colour of the design",
@@ -5276,7 +5276,7 @@ export const learningPlans = {
               "answer": "Long-term savings"
             },
             {
-              "prompt": "Which is a polite disagreement?",
+              "prompt": "مراجعة القاعدة: Which is a polite disagreement?",
               "options": [
                 "I see your point, but the evidence suggests another option.",
                 "You are completely wrong.",
@@ -5286,7 +5286,7 @@ export const learningPlans = {
               "explanation": "تختلف مع الفكرة دون مهاجمة الشخص."
             },
             {
-              "prompt": "Which phrase qualifies an opinion?",
+              "prompt": "مراجعة القاعدة: Which phrase qualifies an opinion?",
               "options": [
                 "To some extent",
                 "There is no possible alternative",
@@ -5296,7 +5296,7 @@ export const learningPlans = {
               "explanation": "تحدد نطاق الاتفاق."
             },
             {
-              "prompt": "A useful clarifying question is ___.",
+              "prompt": "مراجعة القاعدة: A useful clarifying question is ___.",
               "options": [
                 "Could you explain what you mean by the final stage?",
                 "You make no sense.",
@@ -5306,7 +5306,7 @@ export const learningPlans = {
               "explanation": "طلب التوضيح يحافظ على نقاش محترم."
             },
             {
-              "prompt": "To respond to a counterpoint, first ___.",
+              "prompt": "مراجعة القاعدة: To respond to a counterpoint, first ___.",
               "options": [
                 "show that you have understood it",
                 "interrupt immediately",
@@ -5327,7 +5327,7 @@ export const learningPlans = {
             ],
             [
               "مثال محلول",
-              "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+              "<div class=\"grammar-example\"><h3 dir=\"ltr\">Which is a polite disagreement?</h3><p dir=\"ltr\"><b>I see your point, but the evidence suggests another option.</b></p><p dir=\"rtl\">تختلف مع الفكرة دون مهاجمة الشخص.</p></div><p dir=\"rtl\">لاحظ الدليل في الجملة، ثم طبّق الطريقة نفسها في بقية التدريبات.</p>"
             ]
           ],
           "vocabExamples": [
@@ -5410,8 +5410,8 @@ export const learningPlans = {
               "prompt": "What does the presenter explain first?",
               "options": [
                 "The problem",
-                "The report gives no information",
-                "It is not mentioned"
+                "More preparation",
+                "More consistent results"
               ],
               "answer": "The problem"
             },
@@ -5419,8 +5419,8 @@ export const learningPlans = {
               "prompt": "What does the second method require?",
               "options": [
                 "More preparation",
-                "A different method",
-                "The project was cancelled"
+                "The problem",
+                "More consistent results"
               ],
               "answer": "More preparation"
             },
@@ -5428,8 +5428,8 @@ export const learningPlans = {
               "prompt": "What does it produce?",
               "options": [
                 "More consistent results",
-                "A previous decision",
-                "A new location"
+                "The problem",
+                "More preparation"
               ],
               "answer": "More consistent results"
             },
@@ -5437,8 +5437,8 @@ export const learningPlans = {
               "prompt": "What does the choice depend on?",
               "options": [
                 "Time and resources",
-                "A personal preference",
-                "An unrelated event"
+                "The problem",
+                "More preparation"
               ],
               "answer": "Time and resources"
             }
@@ -5474,25 +5474,25 @@ export const learningPlans = {
           ],
           "reviewQuestions": [
             {
-              "prompt": "من النص القرائي: What does the presenter explain first?",
+              "prompt": "مراجعة قراءة 1: What does the presenter explain first?",
               "options": [
                 "The problem",
-                "The report gives no information",
-                "It is not mentioned"
+                "More preparation",
+                "More consistent results"
               ],
               "answer": "The problem"
             },
             {
-              "prompt": "من النص القرائي: What does the second method require?",
+              "prompt": "مراجعة قراءة 2: What does the second method require?",
               "options": [
                 "More preparation",
-                "A different method",
-                "The project was cancelled"
+                "The problem",
+                "More consistent results"
               ],
               "answer": "More preparation"
             },
             {
-              "prompt": "من المقطع المسموع: What does the presenter do first?",
+              "prompt": "مراجعة استماع 1: What does the presenter do first?",
               "options": [
                 "Outlines the problem",
                 "Announces the final result",
@@ -5501,7 +5501,7 @@ export const learningPlans = {
               "answer": "Outlines the problem"
             },
             {
-              "prompt": "من المقطع المسموع: What is an advantage of the second solution?",
+              "prompt": "مراجعة استماع 2: What is an advantage of the second solution?",
               "options": [
                 "It may produce more reliable results",
                 "It requires no training",
@@ -5510,7 +5510,7 @@ export const learningPlans = {
               "answer": "It may produce more reliable results"
             },
             {
-              "prompt": "Which phrase signals contrast?",
+              "prompt": "مراجعة القاعدة: Which phrase signals contrast?",
               "options": [
                 "by contrast",
                 "as a result",
@@ -5520,7 +5520,7 @@ export const learningPlans = {
               "explanation": "تقدم اختلافًا."
             },
             {
-              "prompt": "Which phrase signals conclusion?",
+              "prompt": "مراجعة القاعدة: Which phrase signals conclusion?",
               "options": [
                 "to sum up",
                 "for instance",
@@ -5530,7 +5530,7 @@ export const learningPlans = {
               "explanation": "تقدم خلاصة."
             },
             {
-              "prompt": "When taking notes, focus on ___.",
+              "prompt": "مراجعة القاعدة: When taking notes, focus on ___.",
               "options": [
                 "main ideas and relationships",
                 "every single word",
@@ -5540,7 +5540,7 @@ export const learningPlans = {
               "explanation": "الهدف تتبع الفكرة لا نسخ الكلام."
             },
             {
-              "prompt": "'Subsequently' means ___.",
+              "prompt": "مراجعة القاعدة: 'Subsequently' means ___.",
               "options": [
                 "after that",
                 "before that",
@@ -5561,7 +5561,7 @@ export const learningPlans = {
             ],
             [
               "مثال محلول",
-              "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+              "<div class=\"grammar-example\"><h3 dir=\"ltr\">Which phrase signals contrast?</h3><p dir=\"ltr\"><b>by contrast</b></p><p dir=\"rtl\">تقدم اختلافًا.</p></div><p dir=\"rtl\">لاحظ الدليل في الجملة، ثم طبّق الطريقة نفسها في بقية التدريبات.</p>"
             ]
           ],
           "vocabExamples": [
@@ -5644,8 +5644,8 @@ export const learningPlans = {
               "prompt": "What should a research summary present?",
               "options": [
                 "The main findings",
-                "The report gives no information",
-                "It is not mentioned"
+                "The original meaning",
+                "Minor details"
               ],
               "answer": "The main findings"
             },
@@ -5653,8 +5653,8 @@ export const learningPlans = {
               "prompt": "What should writers preserve?",
               "options": [
                 "The original meaning",
-                "A different method",
-                "The project was cancelled"
+                "The main findings",
+                "Minor details"
               ],
               "answer": "The original meaning"
             },
@@ -5662,8 +5662,8 @@ export const learningPlans = {
               "prompt": "What should writers remove?",
               "options": [
                 "Minor details",
-                "A previous decision",
-                "A new location"
+                "The main findings",
+                "The original meaning"
               ],
               "answer": "Minor details"
             },
@@ -5671,8 +5671,8 @@ export const learningPlans = {
               "prompt": "Why is citation necessary?",
               "options": [
                 "To acknowledge the source",
-                "A personal preference",
-                "An unrelated event"
+                "The main findings",
+                "The original meaning"
               ],
               "answer": "To acknowledge the source"
             }
@@ -5708,25 +5708,25 @@ export const learningPlans = {
           ],
           "reviewQuestions": [
             {
-              "prompt": "من النص القرائي: What should a research summary present?",
+              "prompt": "مراجعة قراءة 1: What should a research summary present?",
               "options": [
                 "The main findings",
-                "The report gives no information",
-                "It is not mentioned"
+                "The original meaning",
+                "Minor details"
               ],
               "answer": "The main findings"
             },
             {
-              "prompt": "من النص القرائي: What should writers preserve?",
+              "prompt": "مراجعة قراءة 2: What should writers preserve?",
               "options": [
                 "The original meaning",
-                "A different method",
-                "The project was cancelled"
+                "The main findings",
+                "Minor details"
               ],
               "answer": "The original meaning"
             },
             {
-              "prompt": "من المقطع المسموع: How many reports did the group review?",
+              "prompt": "مراجعة استماع 1: How many reports did the group review?",
               "options": [
                 "Three",
                 "Two",
@@ -5735,7 +5735,7 @@ export const learningPlans = {
               "answer": "Three"
             },
             {
-              "prompt": "من المقطع المسموع: What was the most consistent finding?",
+              "prompt": "مراجعة استماع 2: What was the most consistent finding?",
               "options": [
                 "Routines matter more than one daily limit",
                 "All screen use is harmful",
@@ -5744,7 +5744,7 @@ export const learningPlans = {
               "answer": "Routines matter more than one daily limit"
             },
             {
-              "prompt": "A proper paraphrase should ___.",
+              "prompt": "مراجعة القاعدة: A proper paraphrase should ___.",
               "options": [
                 "change wording and structure while keeping meaning",
                 "replace one word only",
@@ -5754,7 +5754,7 @@ export const learningPlans = {
               "explanation": "إعادة الصياغة ليست استبدال كلمة فقط."
             },
             {
-              "prompt": "When using another writer's idea, you must ___.",
+              "prompt": "مراجعة القاعدة: When using another writer's idea, you must ___.",
               "options": [
                 "acknowledge the source",
                 "hide the source",
@@ -5764,7 +5764,7 @@ export const learningPlans = {
               "explanation": "إعادة الصياغة لا تلغي التوثيق."
             },
             {
-              "prompt": "A summary should usually include ___.",
+              "prompt": "مراجعة القاعدة: A summary should usually include ___.",
               "options": [
                 "the central ideas and omit minor details",
                 "every example and repeated phrase",
@@ -5774,7 +5774,7 @@ export const learningPlans = {
               "explanation": "التلخيص يركز على الأفكار الرئيسة."
             },
             {
-              "prompt": "Which is closest to 'limited by a small sample'?",
+              "prompt": "مراجعة القاعدة: Which is closest to 'limited by a small sample'?",
               "options": [
                 "restricted because few participants were included",
                 "proved by a large population",
@@ -5795,7 +5795,7 @@ export const learningPlans = {
             ],
             [
               "مثال محلول",
-              "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+              "<div class=\"grammar-example\"><h3 dir=\"ltr\">A proper paraphrase should ___.</h3><p dir=\"ltr\"><b>change wording and structure while keeping meaning</b></p><p dir=\"rtl\">إعادة الصياغة ليست استبدال كلمة فقط.</p></div><p dir=\"rtl\">لاحظ الدليل في الجملة، ثم طبّق الطريقة نفسها في بقية التدريبات.</p>"
             ]
           ],
           "vocabExamples": [
@@ -5878,8 +5878,8 @@ export const learningPlans = {
               "prompt": "What was a turning point for the team?",
               "options": [
                 "Receiving honest feedback",
-                "The report gives no information",
-                "It is not mentioned"
+                "A costly mistake",
+                "The deadline"
               ],
               "answer": "Receiving honest feedback"
             },
@@ -5887,8 +5887,8 @@ export const learningPlans = {
               "prompt": "What did feedback help them avoid?",
               "options": [
                 "A costly mistake",
-                "A different method",
-                "The project was cancelled"
+                "Receiving honest feedback",
+                "The deadline"
               ],
               "answer": "A costly mistake"
             },
@@ -5896,8 +5896,8 @@ export const learningPlans = {
               "prompt": "What was tight?",
               "options": [
                 "The deadline",
-                "A previous decision",
-                "A new location"
+                "Receiving honest feedback",
+                "A costly mistake"
               ],
               "answer": "The deadline"
             },
@@ -5905,8 +5905,8 @@ export const learningPlans = {
               "prompt": "What did they learn to monitor?",
               "options": [
                 "The details",
-                "A personal preference",
-                "An unrelated event"
+                "Receiving honest feedback",
+                "A costly mistake"
               ],
               "answer": "The details"
             }
@@ -5942,25 +5942,25 @@ export const learningPlans = {
           ],
           "reviewQuestions": [
             {
-              "prompt": "من النص القرائي: What was a turning point for the team?",
+              "prompt": "مراجعة قراءة 1: What was a turning point for the team?",
               "options": [
                 "Receiving honest feedback",
-                "The report gives no information",
-                "It is not mentioned"
+                "A costly mistake",
+                "The deadline"
               ],
               "answer": "Receiving honest feedback"
             },
             {
-              "prompt": "من النص القرائي: What did feedback help them avoid?",
+              "prompt": "مراجعة قراءة 2: What did feedback help them avoid?",
               "options": [
                 "A costly mistake",
-                "A different method",
-                "The project was cancelled"
+                "Receiving honest feedback",
+                "The deadline"
               ],
               "answer": "A costly mistake"
             },
             {
-              "prompt": "من المقطع المسموع: What marked the turning point?",
+              "prompt": "مراجعة استماع 1: What marked the turning point?",
               "options": [
                 "Honest feedback",
                 "A larger budget",
@@ -5969,7 +5969,7 @@ export const learningPlans = {
               "answer": "Honest feedback"
             },
             {
-              "prompt": "من المقطع المسموع: What did the team do instead of defending the plan?",
+              "prompt": "مراجعة استماع 2: What did the team do instead of defending the plan?",
               "options": [
                 "Looked at the problem from another angle",
                 "Cancelled the project",
@@ -5978,7 +5978,7 @@ export const learningPlans = {
               "answer": "Looked at the problem from another angle"
             },
             {
-              "prompt": "'Keep an eye on quality' means ___.",
+              "prompt": "مراجعة القاعدة: 'Keep an eye on quality' means ___.",
               "options": [
                 "monitor quality carefully",
                 "avoid checking quality",
@@ -5988,7 +5988,7 @@ export const learningPlans = {
               "explanation": "التعبير يعني المراقبة والمتابعة."
             },
             {
-              "prompt": "A turning point is ___.",
+              "prompt": "مراجعة القاعدة: A turning point is ___.",
               "options": [
                 "a moment that changes a situation significantly",
                 "a routine event with no effect",
@@ -5998,7 +5998,7 @@ export const learningPlans = {
               "explanation": "تعني لحظة تحول."
             },
             {
-              "prompt": "'On the right track' means ___.",
+              "prompt": "مراجعة القاعدة: 'On the right track' means ___.",
               "options": [
                 "making progress in the correct direction",
                 "walking on a road",
@@ -6008,7 +6008,7 @@ export const learningPlans = {
               "explanation": "تعبير مجازي عن التقدم الصحيح."
             },
             {
-              "prompt": "Idioms should be used ___.",
+              "prompt": "مراجعة القاعدة: Idioms should be used ___.",
               "options": [
                 "when they suit the context and audience",
                 "in every sentence",
@@ -6029,7 +6029,7 @@ export const learningPlans = {
             ],
             [
               "مثال محلول",
-              "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+              "<div class=\"grammar-example\"><h3 dir=\"ltr\">'Keep an eye on quality' means ___.</h3><p dir=\"ltr\"><b>monitor quality carefully</b></p><p dir=\"rtl\">التعبير يعني المراقبة والمتابعة.</p></div><p dir=\"rtl\">لاحظ الدليل في الجملة، ثم طبّق الطريقة نفسها في بقية التدريبات.</p>"
             ]
           ],
           "vocabExamples": [
@@ -6112,8 +6112,8 @@ export const learningPlans = {
               "prompt": "Why did the editor revise the article?",
               "options": [
                 "Tense shifts and language errors",
-                "The report gives no information",
-                "It is not mentioned"
+                "Subject-verb agreement",
+                "Vague expressions"
               ],
               "answer": "Tense shifts and language errors"
             },
@@ -6121,8 +6121,8 @@ export const learningPlans = {
               "prompt": "What agreement did she correct?",
               "options": [
                 "Subject-verb agreement",
-                "A different method",
-                "The project was cancelled"
+                "Tense shifts and language errors",
+                "Vague expressions"
               ],
               "answer": "Subject-verb agreement"
             },
@@ -6130,8 +6130,8 @@ export const learningPlans = {
               "prompt": "What did she replace?",
               "options": [
                 "Vague expressions",
-                "A previous decision",
-                "A new location"
+                "Tense shifts and language errors",
+                "Subject-verb agreement"
               ],
               "answer": "Vague expressions"
             },
@@ -6139,8 +6139,8 @@ export const learningPlans = {
               "prompt": "What can reading aloud reveal?",
               "options": [
                 "Awkward sentence structure",
-                "A personal preference",
-                "An unrelated event"
+                "Tense shifts and language errors",
+                "Subject-verb agreement"
               ],
               "answer": "Awkward sentence structure"
             }
@@ -6176,25 +6176,25 @@ export const learningPlans = {
           ],
           "reviewQuestions": [
             {
-              "prompt": "من النص القرائي: Why did the editor revise the article?",
+              "prompt": "مراجعة قراءة 1: Why did the editor revise the article?",
               "options": [
                 "Tense shifts and language errors",
-                "The report gives no information",
-                "It is not mentioned"
+                "Subject-verb agreement",
+                "Vague expressions"
               ],
               "answer": "Tense shifts and language errors"
             },
             {
-              "prompt": "من النص القرائي: What agreement did she correct?",
+              "prompt": "مراجعة قراءة 2: What agreement did she correct?",
               "options": [
                 "Subject-verb agreement",
-                "A different method",
-                "The project was cancelled"
+                "Tense shifts and language errors",
+                "Vague expressions"
               ],
               "answer": "Subject-verb agreement"
             },
             {
-              "prompt": "من المقطع المسموع: What tense problem did the editor notice?",
+              "prompt": "مراجعة استماع 1: What tense problem did the editor notice?",
               "options": [
                 "Unclear shifts between past and present",
                 "Every sentence used the future",
@@ -6203,7 +6203,7 @@ export const learningPlans = {
               "answer": "Unclear shifts between past and present"
             },
             {
-              "prompt": "من المقطع المسموع: What agreement error appeared?",
+              "prompt": "مراجعة استماع 2: What agreement error appeared?",
               "options": [
                 "Singular subjects with plural verbs",
                 "Plural subjects with plural verbs",
@@ -6212,7 +6212,7 @@ export const learningPlans = {
               "answer": "Singular subjects with plural verbs"
             },
             {
-              "prompt": "Each of the students ___ ready.",
+              "prompt": "مراجعة القاعدة: Each of the students ___ ready.",
               "options": [
                 "is",
                 "are",
@@ -6222,7 +6222,7 @@ export const learningPlans = {
               "explanation": "each مفرد."
             },
             {
-              "prompt": "The results ___ a clear pattern.",
+              "prompt": "مراجعة القاعدة: The results ___ a clear pattern.",
               "options": [
                 "show",
                 "shows",
@@ -6232,7 +6232,7 @@ export const learningPlans = {
               "explanation": "results جمع."
             },
             {
-              "prompt": "Yesterday, she ___ the report and today she is reviewing it.",
+              "prompt": "مراجعة القاعدة: Yesterday, she ___ the report and today she is reviewing it.",
               "options": [
                 "finished",
                 "finishes",
@@ -6242,7 +6242,7 @@ export const learningPlans = {
               "explanation": "yesterday وقت ماضٍ منتهٍ."
             },
             {
-              "prompt": "Which sentence has consistent tense?",
+              "prompt": "مراجعة القاعدة: Which sentence has consistent tense?",
               "options": [
                 "She opened the file and checked the figures.",
                 "She opens the file yesterday and checked it.",
@@ -6263,7 +6263,7 @@ export const learningPlans = {
             ],
             [
               "مثال محلول",
-              "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+              "<div class=\"grammar-example\"><h3 dir=\"ltr\">Each of the students ___ ready.</h3><p dir=\"ltr\"><b>is</b></p><p dir=\"rtl\">each مفرد.</p></div><p dir=\"rtl\">لاحظ الدليل في الجملة، ثم طبّق الطريقة نفسها في بقية التدريبات.</p>"
             ]
           ],
           "vocabExamples": [
@@ -6346,8 +6346,8 @@ export const learningPlans = {
               "prompt": "What does a successful learner combine?",
               "options": [
                 "Practice and reflection",
-                "The report gives no information",
-                "It is not mentioned"
+                "What was effective",
+                "By collecting evidence over time"
               ],
               "answer": "Practice and reflection"
             },
@@ -6355,8 +6355,8 @@ export const learningPlans = {
               "prompt": "What should the learner identify after a task?",
               "options": [
                 "What was effective",
-                "A different method",
-                "The project was cancelled"
+                "Practice and reflection",
+                "By collecting evidence over time"
               ],
               "answer": "What was effective"
             },
@@ -6364,8 +6364,8 @@ export const learningPlans = {
               "prompt": "How does progress become clearer?",
               "options": [
                 "By collecting evidence over time",
-                "A previous decision",
-                "A new location"
+                "Practice and reflection",
+                "What was effective"
               ],
               "answer": "By collecting evidence over time"
             },
@@ -6373,8 +6373,8 @@ export const learningPlans = {
               "prompt": "What should the speaker support with reasons?",
               "options": [
                 "Opinions",
-                "A personal preference",
-                "An unrelated event"
+                "Practice and reflection",
+                "What was effective"
               ],
               "answer": "Opinions"
             }
@@ -6410,25 +6410,25 @@ export const learningPlans = {
           ],
           "reviewQuestions": [
             {
-              "prompt": "من النص القرائي: What does a successful learner combine?",
+              "prompt": "مراجعة قراءة 1: What does a successful learner combine?",
               "options": [
                 "Practice and reflection",
-                "The report gives no information",
-                "It is not mentioned"
+                "What was effective",
+                "By collecting evidence over time"
               ],
               "answer": "Practice and reflection"
             },
             {
-              "prompt": "من النص القرائي: What should the learner identify after a task?",
+              "prompt": "مراجعة قراءة 2: What should the learner identify after a task?",
               "options": [
                 "What was effective",
-                "A different method",
-                "The project was cancelled"
+                "Practice and reflection",
+                "By collecting evidence over time"
               ],
               "answer": "What was effective"
             },
             {
-              "prompt": "من المقطع المسموع: Where was Omar most fluent?",
+              "prompt": "مراجعة استماع 1: Where was Omar most fluent?",
               "options": [
                 "On familiar topics",
                 "When reading numbers aloud",
@@ -6437,7 +6437,7 @@ export const learningPlans = {
               "answer": "On familiar topics"
             },
             {
-              "prompt": "من المقطع المسموع: When did his accuracy decrease?",
+              "prompt": "مراجعة استماع 2: When did his accuracy decrease?",
               "options": [
                 "When explaining unfamiliar data",
                 "When greeting the tutor",
@@ -6446,7 +6446,7 @@ export const learningPlans = {
               "answer": "When explaining unfamiliar data"
             },
             {
-              "prompt": "A strong B2 response includes ___.",
+              "prompt": "مراجعة القاعدة: A strong B2 response includes ___.",
               "options": [
                 "a clear claim supported by reasons and examples",
                 "unrelated short opinions",
@@ -6456,7 +6456,7 @@ export const learningPlans = {
               "explanation": "B2 يتطلب تطوير الرأي ودعمه."
             },
             {
-              "prompt": "Before submitting writing, you should ___.",
+              "prompt": "مراجعة القاعدة: Before submitting writing, you should ___.",
               "options": [
                 "check task coverage, grammar and cohesion",
                 "add unrelated details",
@@ -6466,7 +6466,7 @@ export const learningPlans = {
               "explanation": "المراجعة تشمل المهمة والدقة والترابط."
             },
             {
-              "prompt": "Fluency means ___.",
+              "prompt": "مراجعة القاعدة: Fluency means ___.",
               "options": [
                 "communicating smoothly with appropriate flow",
                 "speaking as fast as possible",
@@ -6476,7 +6476,7 @@ export const learningPlans = {
               "explanation": "الطلاقة ليست السرعة وحدها."
             },
             {
-              "prompt": "Accuracy refers to ___.",
+              "prompt": "مراجعة القاعدة: Accuracy refers to ___.",
               "options": [
                 "correct use of grammar and vocabulary",
                 "speaking loudly",
@@ -6497,7 +6497,7 @@ export const learningPlans = {
             ],
             [
               "مثال محلول",
-              "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+              "<div class=\"grammar-example\"><h3 dir=\"ltr\">A strong B2 response includes ___.</h3><p dir=\"ltr\"><b>a clear claim supported by reasons and examples</b></p><p dir=\"rtl\">B2 يتطلب تطوير الرأي ودعمه.</p></div><p dir=\"rtl\">لاحظ الدليل في الجملة، ثم طبّق الطريقة نفسها في بقية التدريبات.</p>"
             ]
           ],
           "vocabExamples": [
@@ -6644,7 +6644,7 @@ export const learningPlans = {
           ],
           "reviewQuestions": [
             {
-              "prompt": "من النص القرائي: What was the programme designed to improve?",
+              "prompt": "مراجعة قراءة 1: What was the programme designed to improve?",
               "options": [
                 "Adult learners' digital skills",
                 "Children's sports performance",
@@ -6653,7 +6653,7 @@ export const learningPlans = {
               "answer": "Adult learners' digital skills"
             },
             {
-              "prompt": "من النص القرائي: What helped learners become more independent?",
+              "prompt": "مراجعة قراءة 2: What helped learners become more independent?",
               "options": [
                 "Regular practical support and feedback",
                 "Occasional lectures only",
@@ -6662,7 +6662,7 @@ export const learningPlans = {
               "answer": "Regular practical support and feedback"
             },
             {
-              "prompt": "من المقطع المسموع: When was the programme evaluated?",
+              "prompt": "مراجعة استماع 1: When was the programme evaluated?",
               "options": [
                 "After six months",
                 "After two years",
@@ -6671,7 +6671,7 @@ export const learningPlans = {
               "answer": "After six months"
             },
             {
-              "prompt": "من المقطع المسموع: What provided the strongest evidence of progress?",
+              "prompt": "مراجعة استماع 2: What provided the strongest evidence of progress?",
               "options": [
                 "Independent practical tasks",
                 "Attendance figures alone",
@@ -6680,7 +6680,7 @@ export const learningPlans = {
               "answer": "Independent practical tasks"
             },
             {
-              "prompt": "Choose the accurate first conditional.",
+              "prompt": "مراجعة القاعدة: Choose the accurate first conditional.",
               "options": [
                 "If funding is secured, the programme will expand.",
                 "If funding will be secured, it expands yesterday.",
@@ -6690,7 +6690,7 @@ export const learningPlans = {
               "explanation": "بعد if نستخدم present simple ثم will في النتيجة."
             },
             {
-              "prompt": "Which is a cautious conclusion?",
+              "prompt": "مراجعة القاعدة: Which is a cautious conclusion?",
               "options": [
                 "The findings suggest further support may be needed.",
                 "The findings prove everyone needs the same support.",
@@ -6700,7 +6700,7 @@ export const learningPlans = {
               "explanation": "صياغة حذرة لا تتجاوز الأدلة."
             },
             {
-              "prompt": "Choose the correct passive form.",
+              "prompt": "مراجعة القاعدة: Choose the correct passive form.",
               "options": [
                 "The results were reviewed by the panel.",
                 "The results reviewed the panel.",
@@ -6710,7 +6710,7 @@ export const learningPlans = {
               "explanation": "المبني للمجهول: be + past participle."
             },
             {
-              "prompt": "Which sentence uses a relative clause correctly?",
+              "prompt": "مراجعة القاعدة: Which sentence uses a relative clause correctly?",
               "options": [
                 "The centre, which opened in May, offers classes.",
                 "The centre, who opened in May, offers classes.",
@@ -6731,7 +6731,7 @@ export const learningPlans = {
             ],
             [
               "مثال محلول",
-              "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+              "<div class=\"grammar-example\"><h3 dir=\"ltr\">Choose the accurate first conditional.</h3><p dir=\"ltr\"><b>If funding is secured, the programme will expand.</b></p><p dir=\"rtl\">بعد if نستخدم present simple ثم will في النتيجة.</p></div><p dir=\"rtl\">لاحظ الدليل في الجملة، ثم طبّق الطريقة نفسها في بقية التدريبات.</p>"
             ]
           ],
           "vocabExamples": [
