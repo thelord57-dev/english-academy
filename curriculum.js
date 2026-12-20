@@ -43,7 +43,7 @@ export const learningPlans = {
             {prompt:"What is Faisal presenting?",options:["A robot","A science poster","A new computer"],answer:"A robot"},
             {prompt:"When is the science fair?",options:["Next Thursday","Last Thursday","Every Thursday"],answer:"Next Thursday"},
             {prompt:"Choose the correct prediction.",options:["I think it will rain.","I think it raining.","I think it rains yesterday."],answer:"I think it will rain."},
-            {prompt:"Which sentence expresses an intention?",options:["They are going to practise tonight.","They practised last night.","They practise every night."],answer:"They are going practise tonight."},
+            {prompt:"Which sentence expresses an intention?",options:["They are going to practise tonight.","They practised last night.","They practise every night."],answer:"They are going to practise tonight."},
             {prompt:"The teacher thinks the project ___ attract visitors.",options:["will","is","did"],answer:"will"}
           ],
           listening:"I'm meeting my group after school. We're going to finish the slides, and I think we will practise the presentation twice.",listeningQuestions:[{"prompt":"Who is the speaker meeting?","options":["Their group","Their teacher","Their family"],"answer":"Their group"},{"prompt":"What will the group do after school?","options":["Finish the slides","Play a match","Visit a museum"],"answer":"Finish the slides"}],speak:"اشرح خطتك للأسبوع القادم مستخدمًا الصيغ المستقبلية الثلاث.",task:"اكتب 6 جمل: توقعين، نيتين، وترتيبين محددين.",check:"Look at those clouds! It ___ rain. (will / is going to)."},
