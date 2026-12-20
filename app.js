@@ -235,12 +235,13 @@ async function loadStudentProfiles(user) {
         : '<p class="parent-work-empty">لم تُحفظ أعمال كتابية أو تأملات تحدث بعد.</p>';
       const skillLabels = {grammar:"القواعد",vocabulary:"المفردات",reading:"القراءة",listening:"الاستماع"};
       const skillScores = data.placementSkillScores || {};
-      const skillSummary = data.placementTestStatus === "completed"
+      const hasPlacementResult = ["completed","reviewed"].includes(data.placementTestStatus);
+      const skillSummary = hasPlacementResult
         ? `<div class="parent-result-details">
             <div class="parent-result-overall"><span>النتيجة التشخيصية</span><strong>${Number.isFinite(data.placementScore) ? data.placementScore + "%" : "—"}</strong></div>
-            <p>المؤشر المبدئي: <strong>${data.placementProvisionalLevel || "قيد المراجعة"}</strong> <span>— غير معتمد</span></p>
+            <p>المؤشر المبدئي: <strong>${data.placementProvisionalLevel || "قيد المراجعة"}</strong> <span>— مستوى مقترح</span></p>
             <div class="parent-skill-grid">${Object.entries(skillLabels).map(([key,label]) => `<div><span>${label}</span><strong>${Number.isFinite(skillScores[key]) ? skillScores[key] + "%" : "—"}</strong></div>`).join("")}</div>
-            <small>المستوى النهائي: ${data.cefrLevel || "بانتظار مراجعة ولي الأمر"}</small>
+            <small>المستوى النهائي: ${data.placementTestStatus === "reviewed" ? (data.cefrLevel || "—") + " — معتمد" : "بانتظار اعتماد المشرف"}</small>
           </div>`
         : "";
       cards.push(`
@@ -249,7 +250,7 @@ async function loadStudentProfiles(user) {
             <div class="student-avatar">${student.name.slice(0,1)}</div>
             <div><h5>${student.name}</h5><div class="student-grade">${data.grade || student.grade}</div></div>
           </div>
-          <div class="student-status"><strong>الحالة التعليمية:</strong> ${data.placementTestStatus === "completed" ? "أكمل اختبار تحديد المستوى" : "بانتظار اختبار تحديد المستوى"}<br><strong>المستوى المعتمد:</strong> ${data.cefrLevel || "لم يُحدد بعد"}</div>
+          <div class="student-status"><strong>الحالة التعليمية:</strong> ${data.placementTestStatus === "reviewed" ? "تمت مراجعة اختبار تحديد المستوى واعتماد المستوى" : data.placementTestStatus === "completed" ? "أكمل اختبار تحديد المستوى — بانتظار اعتماد المشرف" : "بانتظار اختبار تحديد المستوى"}<br><strong>المستوى المعتمد:</strong> ${data.cefrLevel || "لم يُحدد بعد"}</div>
           <div class="parent-learning-progress">
             <div><strong>إنجاز المنهج اليومي</strong><span>${completedLessons === null ? "بانتظار تفعيل المزامنة" : completedLessons + " / 28 يومًا · " + progressPercent + "%"}</span></div>
             <div class="analytics-track"><i style="width:${progressPercent === null ? 0 : progressPercent}%"></i></div>
