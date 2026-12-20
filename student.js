@@ -841,7 +841,8 @@ async function loadStudentSpace(user) {
     }
 
     const profile = profileSnap.data();
-    const selectedPlanId = account.planId || (String(profile.cefrLevel || "").toUpperCase() === "B2" ? "ahmed" : account.studentId);
+    const resolvedLevel = String(profile.cefrLevel || account.planLevel || "").toUpperCase();
+    const selectedPlanId = resolvedLevel === "B2" ? "ahmed" : (account.planId || account.studentId);
     await renderLearningPlan(selectedPlanId, account.studentId, user.uid, account.parentUid);
 
     document.getElementById("student-greeting").textContent =
