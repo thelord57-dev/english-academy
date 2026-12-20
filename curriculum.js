@@ -236,8 +236,8 @@ export const learningPlans = {
             "The evidence suggests that the situation is still developing.",
             "I have already identified two areas that need further attention."
           ],
-          "speak": "ناقش موضوع \"Advanced present perfect\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
-          "task": "اكتب فقرة من 120–150 كلمة حول \"Advanced present perfect\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+          "speak": "Give a two-minute update on a project you have worked on. Explain how long you have been involved, what you have achieved so far and what still needs attention. Use the present perfect simple and continuous accurately.",
+          "task": "Write 140–170 words about a project you have been working on. Explain what you have achieved, what you have been doing recently and what remains unfinished. Use both present perfect forms meaningfully.",
           "check": "اشرح باختصار متى تستخدم القاعدة التالية: present perfect simple vs continuous.",
           "readingQuestions": [
             {
@@ -437,8 +437,8 @@ export const learningPlans = {
             "The interruption changed the sequence of events.",
             "By the time the system restarted, the team had completed its checks."
           ],
-          "speak": "ناقش موضوع \"Narrative tenses\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
-          "task": "اكتب فقرة من 120–150 كلمة حول \"Narrative tenses\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+          "speak": "Tell a three-minute story about an unexpected event. Set the scene, describe an action in progress, and explain what had happened before the main event. Use at least three narrative tenses.",
+          "task": "Write a 150–180-word narrative about an unexpected interruption during an important event. Establish the background, show what was happening and make clear which actions had already occurred.",
           "check": "اشرح باختصار متى تستخدم القاعدة التالية: past simple, past continuous and past perfect.",
           "readingQuestions": [
             {
@@ -638,8 +638,8 @@ export const learningPlans = {
             "We are meeting the coordinator next week to discuss the schedule.",
             "The results may influence our future plans."
           ],
-          "speak": "ناقش موضوع \"Future probability and plans\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
-          "task": "اكتب فقرة من 120–150 كلمة حول \"Future probability and plans\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+          "speak": "Explain your plans for an upcoming project. Distinguish a fixed arrangement, an intention, a prediction and an action that will be in progress at a future time.",
+          "task": "Write 140–170 words outlining a realistic plan for a project. Include a fixed arrangement, an intention, a prediction and one future continuous sentence.",
           "check": "اشرح باختصار متى تستخدم القاعدة التالية: will, going to, present continuous and future continuous.",
           "readingQuestions": [
             {
@@ -839,8 +839,8 @@ export const learningPlans = {
             "If we had considered the risks earlier, we might have chosen a different approach.",
             "A small change can lead to a significant consequence."
           ],
-          "speak": "ناقش موضوع \"Conditionals review\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
-          "task": "اكتب فقرة من 120–150 كلمة حول \"Conditionals review\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+          "speak": "Discuss a change your school or community could make. Explain a likely result, an imaginary alternative and a past opportunity that was missed. Use at least three different conditional patterns.",
+          "task": "Write 150–180 words about a proposed community improvement. Include a zero/first conditional for a general or real result, a second conditional for an imagined situation and a third conditional for a past regret.",
           "check": "اشرح باختصار متى تستخدم القاعدة التالية: zero, first, second and third conditionals.",
           "readingQuestions": [
             {
@@ -1040,8 +1040,8 @@ export const learningPlans = {
             "The office might have closed earlier than usual.",
             "That explanation cannot be correct because it conflicts with the facts."
           ],
-          "speak": "ناقش موضوع \"Modals of deduction\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
-          "task": "اكتب فقرة من 120–150 كلمة حول \"Modals of deduction\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+          "speak": "Look at an imagined situation in which a colleague is absent and their desk is still prepared. Make three deductions with must, might/could and can't, and explain the clues behind each conclusion.",
+          "task": "Write a short incident analysis (140–170 words). Present three clues and explain what most likely happened, what may have happened and what is impossible or unlikely.",
           "check": "اشرح باختصار متى تستخدم القاعدة التالية: must, might, could and can't for deduction.",
           "readingQuestions": [
             {
@@ -1241,8 +1241,8 @@ export const learningPlans = {
             "It is widely believed that the project began several decades ago.",
             "The final decision was announced after the review."
           ],
-          "speak": "ناقش موضوع \"Passive reporting structures\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
-          "task": "اكتب فقرة من 120–150 كلمة حول \"Passive reporting structures\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+          "speak": "Present a short report about a local landmark. Separate confirmed facts from widely held beliefs, using at least two passive reporting structures and careful source language.",
+          "task": "Write 140–170 words about a historic building or public service. Distinguish verified information from reported belief and include at least two passive reporting structures.",
           "check": "اشرح باختصار متى تستخدم القاعدة التالية: It is said that / is believed to / is expected to.",
           "readingQuestions": [
             {
@@ -1442,8 +1442,8 @@ export const learningPlans = {
             "The centre, which opened recently, provides several useful services.",
             "We visited the building where the research team works."
           ],
-          "speak": "ناقش موضوع \"Relative clauses\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
-          "task": "اكتب فقرة من 120–150 كلمة حول \"Relative clauses\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+          "speak": "Describe a useful public facility. Include one defining relative clause, one non-defining clause and one clause with whose or where. Explain why each detail matters.",
+          "task": "Write 140–170 words describing a community centre, library or public facility. Use defining and non-defining relative clauses accurately, including whose or where.",
           "check": "اشرح باختصار متى تستخدم القاعدة التالية: defining and non-defining relative clauses.",
           "readingQuestions": [
             {
@@ -1649,8 +1649,8 @@ export const learningPlans = {
             "The team agreed to revise the original schedule.",
             "I recommend considering both alternatives carefully."
           ],
-          "speak": "ناقش موضوع \"Gerunds and infinitives\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
-          "task": "اكتب فقرة من 120–150 كلمة حول \"Gerunds and infinitives\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+          "speak": "Describe an event you helped organise. Explain what you considered doing, what you decided to do and what you managed to avoid. Use accurate verb patterns with -ing and to-infinitive.",
+          "task": "Write 140–170 words about organising an event. Include at least four accurate verb patterns, such as consider doing, decide to do, avoid doing and agree to do.",
           "check": "اشرح باختصار متى تستخدم القاعدة التالية: verb patterns with -ing and to-infinitive.",
           "readingQuestions": [
             {
@@ -1850,8 +1850,8 @@ export const learningPlans = {
             "There is little evidence to support that conclusion.",
             "A number of practical suggestions were included in the report."
           ],
-          "speak": "ناقش موضوع \"Articles and advanced quantifiers\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
-          "task": "اكتب فقرة من 120–150 كلمة حول \"Articles and advanced quantifiers\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+          "speak": "Compare two neighbourhoods using accurate quantifiers. Explain where there are a few services, very few facilities, little information or a sufficient amount of evidence.",
+          "task": "Write 140–170 words interpreting a small survey. Use few/a few, little/a little, amount/number and articles accurately to describe the data.",
           "check": "اشرح باختصار متى تستخدم القاعدة التالية: articles, few/a few, little/a little, amount/number.",
           "readingQuestions": [
             {
@@ -2051,8 +2051,8 @@ export const learningPlans = {
             "It was the careful planning that prevented further delays.",
             "What I find particularly useful is the feedback from experienced colleagues."
           ],
-          "speak": "ناقش موضوع \"Cleft sentences and emphasis\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
-          "task": "اكتب فقرة من 120–150 كلمة حول \"Cleft sentences and emphasis\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+          "speak": "Explain what mattered most in a successful team project. Use two cleft sentences to place emphasis on the key factor and explain why it was more important than other factors.",
+          "task": "Write 140–170 words explaining the most important factor in a successful project. Use at least two cleft sentences to emphasise key information.",
           "check": "اشرح باختصار متى تستخدم القاعدة التالية: What-clause and It-cleft for emphasis.",
           "readingQuestions": [
             {
@@ -2252,8 +2252,8 @@ export const learningPlans = {
             "She advised the team to review the instructions.",
             "The spokesperson denied that the service had been interrupted."
           ],
-          "speak": "ناقش موضوع \"Reported speech and reporting verbs\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
-          "task": "اكتب فقرة من 120–150 كلمة حول \"Reported speech and reporting verbs\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+          "speak": "Report a short announcement you heard recently. Include one statement, one question or request, and two reporting verbs that express different intentions.",
+          "task": "Write a short news update (140–170 words) based on an announcement. Report what was said, asked, confirmed or denied using appropriate reporting verbs and tense changes.",
           "check": "اشرح باختصار متى تستخدم القاعدة التالية: reported statements, questions and reporting verbs.",
           "readingQuestions": [
             {
@@ -2453,8 +2453,8 @@ export const learningPlans = {
             "Despite the initial delay, the project was completed successfully.",
             "The two approaches differ considerably in terms of cost."
           ],
-          "speak": "ناقش موضوع \"Linking and concession\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
-          "task": "اكتب فقرة من 120–150 كلمة حول \"Linking and concession\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+          "speak": "Compare two solutions to a practical problem. Acknowledge one advantage of each, then use concession and contrast to justify your final preference.",
+          "task": "Write 150–180 words comparing two proposals. Use although, despite, whereas and nevertheless with correct sentence structures and punctuation.",
           "check": "اشرح باختصار متى تستخدم القاعدة التالية: although, despite, whereas, nevertheless.",
           "readingQuestions": [
             {
@@ -2654,8 +2654,8 @@ export const learningPlans = {
             "We came across an unexpected problem during the review.",
             "The committee decided to put off the final decision."
           ],
-          "speak": "ناقش موضوع \"Phrasal verbs in context\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
-          "task": "اكتب فقرة من 120–150 كلمة حول \"Phrasal verbs in context\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+          "speak": "Explain how a team investigated a problem and acted on its findings. Use at least four phrasal verbs naturally, including one separable and one inseparable example.",
+          "task": "Write 140–170 words explaining how an organisation investigated and solved a problem. Use at least five relevant phrasal verbs and check separable object placement.",
           "check": "اشرح باختصار متى تستخدم القاعدة التالية: separable and inseparable phrasal verbs.",
           "readingQuestions": [
             {
@@ -2855,8 +2855,8 @@ export const learningPlans = {
             "The team made a decision based on reliable evidence.",
             "Clear communication is an essential requirement for success."
           ],
-          "speak": "ناقش موضوع \"Collocations and word formation\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
-          "task": "اكتب فقرة من 120–150 كلمة حول \"Collocations and word formation\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+          "speak": "Describe a decision based on evidence. Include three strong academic collocations and explain how changing a word's prefix or suffix changes its grammatical form.",
+          "task": "Write 150–180 words evaluating a proposal. Use at least four academic collocations and include word-family forms such as analyse/analysis or accurate/accuracy.",
           "check": "اشرح باختصار متى تستخدم القاعدة التالية: common academic collocations and prefixes/suffixes.",
           "readingQuestions": [
             {
@@ -3062,8 +3062,8 @@ export const learningPlans = {
             "A counterargument should be considered before reaching a conclusion.",
             "The reliability of the source affects the strength of the argument."
           ],
-          "speak": "ناقش موضوع \"Academic reading: argument and evidence\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
-          "task": "اكتب فقرة من 120–150 كلمة حول \"Academic reading: argument and evidence\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+          "speak": "Present an argument about remote or flexible work. State a claim, support it with evidence, acknowledge a limitation and respond to a counterargument.",
+          "task": "Write a 160–190-word argument about flexible work. Include a clear claim, two reasons, relevant evidence, a limitation and a response to a counterargument.",
           "check": "اشرح باختصار متى تستخدم القاعدة التالية: distinguishing claims, reasons and evidence.",
           "readingQuestions": [
             {
@@ -3263,8 +3263,8 @@ export const learningPlans = {
             "The speaker implied that more time might be needed.",
             "I listened for emphasis rather than relying on individual words."
           ],
-          "speak": "ناقش موضوع \"Listening for attitude and implication\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
-          "task": "اكتب فقرة من 120–150 كلمة حول \"Listening for attitude and implication\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+          "speak": "Role-play a project meeting. Respond to a colleague's positive comment while politely expressing concern about a deadline. Make your attitude clear without stating it too directly.",
+          "task": "Write a short professional message (120–150 words) expressing cautious support for a design while requesting more time to test it. Make the attitude clear through precise wording.",
           "check": "اشرح باختصار متى تستخدم القاعدة التالية: inference, tone and speaker attitude.",
           "readingQuestions": [
             {
@@ -3464,8 +3464,8 @@ export const learningPlans = {
             "The network is being tested by a specialist.",
             "I am having my laptop repaired this afternoon."
           ],
-          "speak": "ناقش موضوع \"The passive and causative\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
-          "task": "اكتب فقرة من 120–150 كلمة حول \"The passive and causative\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+          "speak": "Describe a service you arranged for someone else, such as a device repair or a room inspection. Contrast what the service provider did with what you had done for you.",
+          "task": "Write 140–170 words describing maintenance or repair work arranged by an organisation. Use the causative have/get structure and passive forms accurately.",
           "check": "اشرح باختصار متى تستخدم القاعدة التالية: have/get something done.",
           "readingQuestions": [
             {
@@ -3665,8 +3665,8 @@ export const learningPlans = {
             "We needn't have printed every page.",
             "They could have avoided the delay by communicating earlier."
           ],
-          "speak": "ناقش موضوع \"Advanced modal perfects\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
-          "task": "اكتب فقرة من 120–150 كلمة حول \"Advanced modal perfects\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+          "speak": "Discuss a mistake made during a project. Explain what should have happened, what could have been done differently and what action was unnecessary.",
+          "task": "Write 140–170 words reviewing a project mistake. Use should have, could have and needn't have to distinguish criticism, missed possibility and unnecessary action.",
           "check": "اشرح باختصار متى تستخدم القاعدة التالية: should have, could have, needn't have.",
           "readingQuestions": [
             {
@@ -3866,8 +3866,8 @@ export const learningPlans = {
             "A small difference in wording can change the tone.",
             "The most suitable phrase depends on the audience."
           ],
-          "speak": "ناقش موضوع \"Vocabulary: nuance and register\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
-          "task": "اكتب فقرة من 120–150 كلمة حول \"Vocabulary: nuance and register\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+          "speak": "Give the same message in formal and informal language. Explain which expressions are suitable for a professional email and which are better for a conversation with a friend.",
+          "task": "Write two versions of a 100-word message: one formal email and one informal message. Keep the core meaning but adapt vocabulary, tone and register to each audience.",
           "check": "اشرح باختصار متى تستخدم القاعدة التالية: formal, neutral and informal choices.",
           "readingQuestions": [
             {
@@ -4067,8 +4067,8 @@ export const learningPlans = {
             "Each paragraph should develop one central point.",
             "The conclusion should reflect the evidence presented."
           ],
-          "speak": "ناقش موضوع \"Writing: opinion essay\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
-          "task": "اكتب فقرة من 120–150 كلمة حول \"Writing: opinion essay\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+          "speak": "Deliver a two-minute opinion statement on whether schools should limit homework. State a clear position, develop two reasons, use evidence and respond fairly to one opposing view.",
+          "task": "Write a 180–220-word opinion essay on whether schools should limit homework. Include a thesis, developed topic sentences, evidence, a counterargument and a balanced conclusion.",
           "check": "اشرح باختصار متى تستخدم القاعدة التالية: thesis, topic sentences and supporting evidence.",
           "readingQuestions": [
             {
@@ -4268,8 +4268,8 @@ export const learningPlans = {
             "A practical measure could reduce the impact significantly.",
             "Consequently, the proposed solution may be more sustainable."
           ],
-          "speak": "ناقش موضوع \"Writing: problem and solution\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
-          "task": "اكتب فقرة من 120–150 كلمة حول \"Writing: problem and solution\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+          "speak": "Explain a problem in your community and recommend a realistic solution. Describe the cause, predict the likely effect and identify one possible limitation.",
+          "task": "Write a 180–220-word problem–solution essay about traffic near a school. Explain causes, compare two measures, predict consequences and justify the best option.",
           "check": "اشرح باختصار متى تستخدم القاعدة التالية: problem-solution structure and cause/effect.",
           "readingQuestions": [
             {
@@ -4475,8 +4475,8 @@ export const learningPlans = {
             "To some extent, both perspectives are reasonable.",
             "I agree with the principle, but I have reservations about its application."
           ],
-          "speak": "ناقش موضوع \"Speaking: agreeing and disagreeing\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
-          "task": "اكتب فقرة من 120–150 كلمة حول \"Speaking: agreeing and disagreeing\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+          "speak": "Take part in a discussion about a proposed school improvement. Agree with one point, qualify another and disagree politely while asking a clarifying question.",
+          "task": "Write a 150–180-word response to a discussion about a school improvement. Acknowledge an opposing point, qualify your position and disagree politely with reasons.",
           "check": "اشرح باختصار متى تستخدم القاعدة التالية: polite disagreement and qualifying opinions.",
           "readingQuestions": [
             {
@@ -4676,8 +4676,8 @@ export const learningPlans = {
             "In contrast, the alternative requires more preparation.",
             "The final recommendation depends on the available resources."
           ],
-          "speak": "ناقش موضوع \"Listening: following complex explanations\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
-          "task": "اكتب فقرة من 120–150 كلمة حول \"Listening: following complex explanations\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+          "speak": "Summarise a complex explanation you have heard or read. Organise it with signposting language, compare two approaches and finish with a concise conclusion.",
+          "task": "Write a 150–180-word structured summary of a complex explanation. Use signposting phrases to show sequence, contrast and conclusion without copying the original wording.",
           "check": "اشرح باختصار متى تستخدم القاعدة التالية: signposting and summarising.",
           "readingQuestions": [
             {
@@ -4877,8 +4877,8 @@ export const learningPlans = {
             "The findings suggest a relationship rather than proving a cause.",
             "Any borrowed idea should be acknowledged appropriately."
           ],
-          "speak": "ناقش موضوع \"Integrated skills: research and summary\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
-          "task": "اكتب فقرة من 120–150 كلمة حول \"Integrated skills: research and summary\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+          "speak": "Summarise a short research finding in your own words. Identify the central result, leave out minor details and explain how you would acknowledge the original source.",
+          "task": "Write a 150–180-word research summary from a short source of your choice. Paraphrase the main finding, omit minor detail and include a clear source acknowledgement.",
           "check": "اشرح باختصار متى تستخدم القاعدة التالية: paraphrasing and avoiding plagiarism.",
           "readingQuestions": [
             {
@@ -5078,8 +5078,8 @@ export const learningPlans = {
             "We should keep an eye on the details.",
             "The team overcame an obstacle by changing its approach."
           ],
-          "speak": "ناقش موضوع \"Advanced vocabulary: idioms and metaphor\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
-          "task": "اكتب فقرة من 120–150 كلمة حول \"Advanced vocabulary: idioms and metaphor\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+          "speak": "Tell a short story about a turning point in a project or personal goal. Use two idiomatic expressions naturally and explain their intended meaning from context.",
+          "task": "Write a 150–180-word account of a project turning point. Use two idioms appropriately, explain their meaning through context and avoid overusing figurative language.",
           "check": "اشرح باختصار متى تستخدم القاعدة التالية: idioms in context and figurative meaning.",
           "readingQuestions": [
             {
@@ -5279,8 +5279,8 @@ export const learningPlans = {
             "The subject and verb must agree in every sentence.",
             "Careful proofreading helps identify recurring errors."
           ],
-          "speak": "ناقش موضوع \"Mixed grammar and error correction\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
-          "task": "اكتب فقرة من 120–150 كلمة حول \"Mixed grammar and error correction\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+          "speak": "Correct a short spoken explanation that contains tense shifts and subject–verb agreement errors. Explain each correction and then deliver the improved version fluently.",
+          "task": "Write a 150–180-word paragraph, then revise it for tense consistency, subject–verb agreement and sentence structure. List three corrections and explain why each is needed.",
           "check": "اشرح باختصار متى تستخدم القاعدة التالية: tense consistency, agreement and sentence structure.",
           "readingQuestions": [
             {
@@ -5480,8 +5480,8 @@ export const learningPlans = {
             "My next goal is to improve accuracy without losing fluency.",
             "I can justify my opinion by referring to relevant evidence."
           ],
-          "speak": "ناقش موضوع \"B2 mock assessment and reflection\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
-          "task": "اكتب فقرة من 120–150 كلمة حول \"B2 mock assessment and reflection\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+          "speak": "Complete a three-minute B2 speaking simulation: describe a problem, compare two options, justify a recommendation and reflect on one language strength and one area to improve.",
+          "task": "Complete a timed B2 writing simulation: write 180–220 words responding to a statement, develop a balanced argument and finish with a justified conclusion. Leave time to edit.",
           "check": "اشرح باختصار متى تستخدم القاعدة التالية: integrated B2 grammar and communication.",
           "readingQuestions": [
             {
@@ -5639,8 +5639,8 @@ export const learningPlans = {
             "Although the programme was successful, further research is needed.",
             "I would recommend expanding the project if sufficient funding were available."
           ],
-          "speak": "قدّم عرضًا شفهيًا من دقيقتين إلى ثلاث دقائق: لخّص المشكلة، قيّم الحل، اذكر دليلًا، اعرض قيدًا أو وجهة نظر مخالفة، ثم قدم توصية مبررة.",
-          "task": "اكتب مقالًا من 180–220 كلمة تقيّم فيه برنامجًا تعليميًا أو مبادرة مجتمعية. استخدم مقدمة واضحة، حجتين مدعومتين، وجهة نظر مخالفة، وخاتمة متوازنة.",
+          "speak": "Deliver a three-minute integrated presentation evaluating a community or education programme. Summarise evidence, assess limitations, use a counterargument and finish with a justified recommendation.",
+          "task": "Write a 200–230-word evaluation of an education or community programme. Assess evidence, identify limitations, compare possible outcomes and make a carefully justified recommendation.",
           "check": "راجع فقرتك وحدد مثالًا واحدًا على تركيب متقدم، وأداة ربط، وجملة تعبر عن احتمال أو نتيجة.",
           "readingQuestions": [
             {
