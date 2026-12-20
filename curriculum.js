@@ -397,6 +397,24 @@ export const learningPlans = {
               "مثال محلول",
               "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
             ]
+          ],
+          "vocabExamples": [
+            [
+              "She has extensive experience in project management.",
+              "لديها خبرة واسعة في إدارة المشاريع."
+            ],
+            [
+              "Completing the course was a major achievement.",
+              "كان إكمال الدورة إنجازًا مهمًا."
+            ],
+            [
+              "The ongoing study will continue until June.",
+              "ستستمر الدراسة الجارية حتى يونيو."
+            ],
+            [
+              "The report provides evidence of improvement.",
+              "يقدم التقرير دليلًا على التحسن."
+            ]
           ]
         },
         {
@@ -612,6 +630,24 @@ export const learningPlans = {
             [
               "مثال محلول",
               "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+            ]
+          ],
+          "vocabExamples": [
+            [
+              "The incident was reported to the site manager.",
+              "أُبلغ مدير الموقع بالحادثة."
+            ],
+            [
+              "A witness described what happened.",
+              "وصف شاهد ما حدث."
+            ],
+            [
+              "The sequence of events was carefully recorded.",
+              "سُجل تسلسل الأحداث بعناية."
+            ],
+            [
+              "The unexpected result changed our plans.",
+              "غيّرت النتيجة غير المتوقعة خططنا."
             ]
           ]
         },
@@ -829,6 +865,24 @@ export const learningPlans = {
               "مثال محلول",
               "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
             ]
+          ],
+          "vocabExamples": [
+            [
+              "The forecast predicts heavy rain tomorrow.",
+              "تشير التوقعات إلى أمطار غزيرة غدًا."
+            ],
+            [
+              "We must meet the deadline on Friday.",
+              "يجب أن نلتزم بالموعد النهائي يوم الجمعة."
+            ],
+            [
+              "The arrangement has been confirmed by email.",
+              "تم تأكيد الترتيب عبر البريد."
+            ],
+            [
+              "There is a possibility of further delays.",
+              "هناك احتمال لحدوث تأخيرات إضافية."
+            ]
           ]
         },
         {
@@ -1044,6 +1098,24 @@ export const learningPlans = {
             [
               "مثال محلول",
               "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+            ]
+          ],
+          "vocabExamples": [
+            [
+              "Every decision has a possible consequence.",
+              "لكل قرار نتيجة محتملة."
+            ],
+            [
+              "We need an alternative to the current plan.",
+              "نحتاج إلى بديل للخطة الحالية."
+            ],
+            [
+              "She expressed regret about missing the meeting.",
+              "أعربت عن ندمها لغيابها عن الاجتماع."
+            ],
+            [
+              "The final outcome depends on the evidence.",
+              "تعتمد الحصيلة النهائية على الأدلة."
             ]
           ]
         },
@@ -1261,6 +1333,24 @@ export const learningPlans = {
               "مثال محلول",
               "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
             ]
+          ],
+          "vocabExamples": [
+            [
+              "The deduction was based on three clear clues.",
+              "استند الاستنتاج إلى ثلاث قرائن واضحة."
+            ],
+            [
+              "A small clue helped solve the mystery.",
+              "ساعدت قرينة صغيرة في حل اللغز."
+            ],
+            [
+              "The most likely explanation is a technical fault.",
+              "التفسير الأرجح هو خلل تقني."
+            ],
+            [
+              "It is unlikely that the results will change.",
+              "من غير المرجح أن تتغير النتائج."
+            ]
           ]
         },
         {
@@ -1477,6 +1567,24 @@ export const learningPlans = {
               "مثال محلول",
               "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
             ]
+          ],
+          "vocabExamples": [
+            [
+              "The company has a strong reputation for quality.",
+              "تتمتع الشركة بسمعة قوية في الجودة."
+            ],
+            [
+              "The report challenges the original claim.",
+              "يتحدى التقرير الادعاء الأصلي."
+            ],
+            [
+              "Always check the source before sharing information.",
+              "تحقق دائمًا من المصدر قبل مشاركة المعلومات."
+            ],
+            [
+              "The evidence supports the committee's decision.",
+              "تدعم الأدلة قرار اللجنة."
+            ]
           ]
         },
         {
@@ -1692,6 +1800,24 @@ export const learningPlans = {
             [
               "مثال محلول",
               "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+            ]
+          ],
+          "vocabExamples": [
+            [
+              "The building has a useful feature for visitors.",
+              "يحتوي المبنى على ميزة مفيدة للزوار."
+            ],
+            [
+              "Each resident received a notice.",
+              "تلقى كل مقيم إشعارًا."
+            ],
+            [
+              "The sports facility is open to the public.",
+              "المنشأة الرياضية مفتوحة للجمهور."
+            ],
+            [
+              "The entrance is accessible to wheelchair users.",
+              "المدخل مهيأ لمستخدمي الكراسي المتحركة."
             ]
           ]
         }
@@ -1915,6 +2041,24 @@ export const learningPlans = {
               "مثال محلول",
               "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
             ]
+          ],
+          "vocabExamples": [
+            [
+              "Learning a language requires commitment.",
+              "يتطلب تعلم اللغة التزامًا."
+            ],
+            [
+              "The first attempt was not successful.",
+              "لم تكن المحاولة الأولى ناجحة."
+            ],
+            [
+              "Please consider the long-term effects.",
+              "يرجى مراعاة الآثار طويلة المدى."
+            ],
+            [
+              "Experts recommend regular practice.",
+              "يوصي الخبراء بالتدريب المنتظم."
+            ]
           ]
         },
         {
@@ -2130,6 +2274,24 @@ export const learningPlans = {
             [
               "مثال محلول",
               "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+            ]
+          ],
+          "vocabExamples": [
+            [
+              "The quantity of water was measured daily.",
+              "قِيست كمية الماء يوميًا."
+            ],
+            [
+              "A large proportion of the group agreed.",
+              "وافق جزء كبير من المجموعة."
+            ],
+            [
+              "The school needs more digital resources.",
+              "تحتاج المدرسة إلى مزيد من الموارد الرقمية."
+            ],
+            [
+              "We have sufficient time to review the report.",
+              "لدينا وقت كافٍ لمراجعة التقرير."
             ]
           ]
         },
@@ -2347,6 +2509,24 @@ export const learningPlans = {
               "مثال محلول",
               "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
             ]
+          ],
+          "vocabExamples": [
+            [
+              "The speaker used emphasis to highlight the risk.",
+              "استخدم المتحدث التوكيد لإبراز الخطر."
+            ],
+            [
+              "Safety is our highest priority.",
+              "السلامة هي أولويتنا القصوى."
+            ],
+            [
+              "Her contribution improved the final report.",
+              "حسّنت مساهمتها التقرير النهائي."
+            ],
+            [
+              "Trust is central to effective teamwork.",
+              "الثقة عنصر محوري في العمل الجماعي."
+            ]
           ]
         },
         {
@@ -2562,6 +2742,24 @@ export const learningPlans = {
             [
               "مثال محلول",
               "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+            ]
+          ],
+          "vocabExamples": [
+            [
+              "The witness gave an accurate account of the event.",
+              "قدم الشاهد رواية دقيقة للحدث."
+            ],
+            [
+              "Please confirm your attendance by Thursday.",
+              "يرجى تأكيد حضورك قبل الخميس."
+            ],
+            [
+              "The company denied responsibility for the delay.",
+              "أنكرت الشركة مسؤوليتها عن التأخير."
+            ],
+            [
+              "The doctor recommended a follow-up appointment.",
+              "أوصى الطبيب بموعد متابعة."
             ]
           ]
         },
@@ -2779,6 +2977,24 @@ export const learningPlans = {
               "مثال محلول",
               "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
             ]
+          ],
+          "vocabExamples": [
+            [
+              "The contrast between the plans is clear.",
+              "التباين بين الخطتين واضح."
+            ],
+            [
+              "The writer used concession to recognise an opposing point.",
+              "استخدم الكاتب أسلوب التسليم للاعتراف برأي مخالف."
+            ],
+            [
+              "Whereas the first option is cheap, the second is durable.",
+              "بينما الخيار الأول رخيص، الثاني متين."
+            ],
+            [
+              "The service was expensive; nevertheless, we chose it.",
+              "كانت الخدمة مكلفة؛ ومع ذلك اخترناها."
+            ]
           ]
         },
         {
@@ -2995,6 +3211,24 @@ export const learningPlans = {
               "مثال محلول",
               "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
             ]
+          ],
+          "vocabExamples": [
+            [
+              "The team will investigate the cause of the fault.",
+              "سيحقق الفريق في سبب العطل."
+            ],
+            [
+              "They had to postpone the launch.",
+              "اضطروا إلى تأجيل الإطلاق."
+            ],
+            [
+              "Researchers discovered a new pattern.",
+              "اكتشف الباحثون نمطًا جديدًا."
+            ],
+            [
+              "The school plans to implement the new policy.",
+              "تخطط المدرسة لتطبيق السياسة الجديدة."
+            ]
           ]
         },
         {
@@ -3210,6 +3444,24 @@ export const learningPlans = {
             [
               "مثال محلول",
               "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+            ]
+          ],
+          "vocabExamples": [
+            [
+              "Accurate figures are essential for a fair comparison.",
+              "الأرقام الدقيقة ضرورية للمقارنة العادلة."
+            ],
+            [
+              "Accuracy matters more than speed in this task.",
+              "الدقة أهم من السرعة في هذه المهمة."
+            ],
+            [
+              "The change had a significant effect on costs.",
+              "كان للتغيير أثر كبير في التكاليف."
+            ],
+            [
+              "We need to evaluate the available evidence.",
+              "نحتاج إلى تقييم الأدلة المتاحة."
             ]
           ]
         }
@@ -3433,6 +3685,24 @@ export const learningPlans = {
               "مثال محلول",
               "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
             ]
+          ],
+          "vocabExamples": [
+            [
+              "The argument is supported by recent research.",
+              "تدعم أبحاث حديثة الحجة."
+            ],
+            [
+              "A counterargument should be considered fairly.",
+              "ينبغي النظر إلى الحجة المضادة بإنصاف."
+            ],
+            [
+              "Use a reliable source for academic work.",
+              "استخدم مصدرًا موثوقًا للعمل الأكاديمي."
+            ],
+            [
+              "The source lists the method and sample size.",
+              "يذكر المصدر المنهج وحجم العينة."
+            ]
           ]
         },
         {
@@ -3648,6 +3918,24 @@ export const learningPlans = {
             [
               "مثال محلول",
               "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+            ]
+          ],
+          "vocabExamples": [
+            [
+              "Her attitude remained positive during the discussion.",
+              "ظل موقفها إيجابيًا أثناء النقاش."
+            ],
+            [
+              "The implication was clear even though it was not stated.",
+              "كان المعنى الضمني واضحًا رغم عدم التصريح به."
+            ],
+            [
+              "He sounded hesitant when asked about the cost.",
+              "بدا مترددًا عندما سُئل عن التكلفة."
+            ],
+            [
+              "The audience was enthusiastic about the proposal.",
+              "كان الجمهور متحمسًا للمقترح."
             ]
           ]
         },
@@ -3865,6 +4153,24 @@ export const learningPlans = {
               "مثال محلول",
               "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
             ]
+          ],
+          "vocabExamples": [
+            [
+              "Regular maintenance can prevent costly repairs.",
+              "يمكن للصيانة الدورية منع الإصلاحات المكلفة."
+            ],
+            [
+              "The service includes a full safety check.",
+              "تشمل الخدمة فحصًا كاملًا للسلامة."
+            ],
+            [
+              "The technician replaced the damaged cable.",
+              "استبدل الفني الكابل التالف."
+            ],
+            [
+              "The inspection revealed a small problem.",
+              "كشف الفحص عن مشكلة بسيطة."
+            ]
           ]
         },
         {
@@ -4080,6 +4386,24 @@ export const learningPlans = {
             [
               "مثال محلول",
               "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+            ]
+          ],
+          "vocabExamples": [
+            [
+              "Everyone has a responsibility to protect shared spaces.",
+              "تقع على الجميع مسؤولية حماية الأماكن المشتركة."
+            ],
+            [
+              "The manager offered criticism in a constructive way.",
+              "قدم المدير نقدًا بأسلوب بنّاء."
+            ],
+            [
+              "Printing every draft is unnecessary.",
+              "طباعة كل مسودة أمر غير ضروري."
+            ],
+            [
+              "There is a possibility of a further review.",
+              "هناك احتمال لإجراء مراجعة إضافية."
             ]
           ]
         },
@@ -4297,6 +4621,24 @@ export const learningPlans = {
               "مثال محلول",
               "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
             ]
+          ],
+          "vocabExamples": [
+            [
+              "The register should suit the intended audience.",
+              "ينبغي أن يناسب مستوى اللغة الجمهور المستهدف."
+            ],
+            [
+              "A slight nuance can change the meaning.",
+              "قد يغير فرق دقيق المعنى."
+            ],
+            [
+              "Choose an appropriate expression for the situation.",
+              "اختر تعبيرًا مناسبًا للموقف."
+            ],
+            [
+              "Formal language is common in official reports.",
+              "اللغة الرسمية شائعة في التقارير الرسمية."
+            ]
           ]
         },
         {
@@ -4513,6 +4855,24 @@ export const learningPlans = {
               "مثال محلول",
               "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
             ]
+          ],
+          "vocabExamples": [
+            [
+              "A clear thesis guides the whole essay.",
+              "توجه الأطروحة الواضحة المقال كله."
+            ],
+            [
+              "The writer explained her viewpoint with evidence.",
+              "شرحت الكاتبة وجهة نظرها بالأدلة."
+            ],
+            [
+              "Each supporting point needs an example.",
+              "تحتاج كل نقطة داعمة إلى مثال."
+            ],
+            [
+              "The conclusion summarises the main argument.",
+              "تلخص الخاتمة الحجة الرئيسة."
+            ]
           ]
         },
         {
@@ -4728,6 +5088,24 @@ export const learningPlans = {
             [
               "مثال محلول",
               "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+            ]
+          ],
+          "vocabExamples": [
+            [
+              "Traffic is a major challenge near the school.",
+              "تمثل حركة المرور تحديًا كبيرًا قرب المدرسة."
+            ],
+            [
+              "The council introduced a new safety measure.",
+              "أدخل المجلس إجراءً جديدًا للسلامة."
+            ],
+            [
+              "We must address the cause, not only the symptoms.",
+              "يجب أن نعالج السبب لا الأعراض فقط."
+            ],
+            [
+              "A clear timetable may prevent delays.",
+              "قد يمنع الجدول الواضح التأخيرات."
             ]
           ]
         }
@@ -4951,6 +5329,24 @@ export const learningPlans = {
               "مثال محلول",
               "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
             ]
+          ],
+          "vocabExamples": [
+            [
+              "Consider the issue from another perspective.",
+              "انظر إلى القضية من منظور آخر."
+            ],
+            [
+              "You can qualify your claim by adding a limitation.",
+              "يمكنك تقييد ادعائك بإضافة حد أو تحفظ."
+            ],
+            [
+              "Could you clarify the final point?",
+              "هل يمكنك توضيح النقطة الأخيرة؟"
+            ],
+            [
+              "She acknowledged the value of the opposing idea.",
+              "أقرت بقيمة الفكرة المخالفة."
+            ]
           ]
         },
         {
@@ -5166,6 +5562,24 @@ export const learningPlans = {
             [
               "مثال محلول",
               "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+            ]
+          ],
+          "vocabExamples": [
+            [
+              "The speaker used a signpost to introduce the next point.",
+              "استخدم المتحدث عبارة انتقالية لتقديم النقطة التالية."
+            ],
+            [
+              "The sequence of steps was easy to follow.",
+              "كان تسلسل الخطوات سهل المتابعة."
+            ],
+            [
+              "Please provide a brief summary at the end.",
+              "يرجى تقديم ملخص موجز في النهاية."
+            ],
+            [
+              "The contrast between the methods was important.",
+              "كان التباين بين الطريقتين مهمًا."
             ]
           ]
         },
@@ -5383,6 +5797,24 @@ export const learningPlans = {
               "مثال محلول",
               "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
             ]
+          ],
+          "vocabExamples": [
+            [
+              "Paraphrase the source in your own words.",
+              "أعد صياغة المصدر بكلماتك."
+            ],
+            [
+              "Always acknowledge the original source.",
+              "اذكر المصدر الأصلي دائمًا."
+            ],
+            [
+              "The main finding was unexpected.",
+              "كانت النتيجة الرئيسة غير متوقعة."
+            ],
+            [
+              "You must cite the study in your report.",
+              "يجب توثيق الدراسة في تقريرك."
+            ]
           ]
         },
         {
@@ -5598,6 +6030,24 @@ export const learningPlans = {
             [
               "مثال محلول",
               "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+            ]
+          ],
+          "vocabExamples": [
+            [
+              "The new evidence became a turning point.",
+              "أصبحت الأدلة الجديدة نقطة تحول."
+            ],
+            [
+              "Lack of time was the main obstacle.",
+              "كان ضيق الوقت هو العقبة الرئيسة."
+            ],
+            [
+              "The interview gave us a useful insight.",
+              "منحتنا المقابلة فهمًا مفيدًا."
+            ],
+            [
+              "Try to see the issue from her perspective.",
+              "حاول رؤية القضية من وجهة نظرها."
             ]
           ]
         },
@@ -5815,6 +6265,24 @@ export const learningPlans = {
               "مثال محلول",
               "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
             ]
+          ],
+          "vocabExamples": [
+            [
+              "Consistency is important when writing an argument.",
+              "الاتساق مهم عند كتابة حجة."
+            ],
+            [
+              "Subject–verb agreement is essential for accuracy.",
+              "توافق الفاعل والفعل ضروري للدقة."
+            ],
+            [
+              "Please revise the final paragraph.",
+              "يرجى مراجعة الفقرة الأخيرة."
+            ],
+            [
+              "The report gives a precise explanation.",
+              "يقدم التقرير تفسيرًا دقيقًا."
+            ]
           ]
         },
         {
@@ -6031,6 +6499,24 @@ export const learningPlans = {
               "مثال محلول",
               "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
             ]
+          ],
+          "vocabExamples": [
+            [
+              "Fluency improves with regular speaking practice.",
+              "تتحسن الطلاقة مع ممارسة التحدث بانتظام."
+            ],
+            [
+              "Accuracy should not be sacrificed for speed.",
+              "لا ينبغي التضحية بالدقة من أجل السرعة."
+            ],
+            [
+              "A clear strategy can reduce exam stress.",
+              "يمكن لاستراتيجية واضحة تقليل توتر الاختبار."
+            ],
+            [
+              "Reflection helps learners identify their next goal.",
+              "يساعد التأمل المتعلمين على تحديد هدفهم التالي."
+            ]
           ]
         },
         {
@@ -6246,6 +6732,28 @@ export const learningPlans = {
             [
               "مثال محلول",
               "<p dir=\"rtl\">اقرأ المثال، وحدد الدليل اللغوي الذي جعلك تختار الصيغة. ثم أكمل التدريبات الستة/الأربعة التالية مع قراءة تفسير كل إجابة.</p>"
+            ]
+          ],
+          "vocabExamples": [
+            [
+              "We need to synthesise the findings from both reports.",
+              "نحتاج إلى دمج النتائج من التقريرين."
+            ],
+            [
+              "The committee will evaluate the programme.",
+              "ستقيّم اللجنة البرنامج."
+            ],
+            [
+              "Please justify your recommendation with evidence.",
+              "يرجى تبرير توصيتك بالأدلة."
+            ],
+            [
+              "A coherent argument is easy to follow.",
+              "الحجة المترابطة سهلة المتابعة."
+            ],
+            [
+              "The team will refine the plan after feedback.",
+              "سيحسن الفريق الخطة بعد الملاحظات."
             ]
           ]
         }
