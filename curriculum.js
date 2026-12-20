@@ -232,9 +232,9 @@ export const learningPlans = {
             "reading": "Maha has been researching urban gardens for three months. She has interviewed residents, compared planting methods and collected photographs. She has already published a short report, but she has not finished evaluating the results. Her work shows how a small community project can create lasting change.",
             "listening": "The speaker introduces advanced present perfect. One point highlighted is Three months. The speaker also refers to A short report. Another detail is Evaluating the results. The discussion concludes with Lasting change.",
             "speakingLines": [
-              "The main issue is three months.",
-              "One important point is a short report.",
-              "I would argue that evaluating the results."
+              "I have been examining this issue for several weeks.",
+              "The evidence suggests that the situation is still developing.",
+              "I have already identified two areas that need further attention."
             ],
             "speak": "ناقش موضوع \"Advanced present perfect\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
             "task": "اكتب فقرة من 120–150 كلمة حول \"Advanced present perfect\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
@@ -433,9 +433,9 @@ export const learningPlans = {
             "reading": "When the museum guide arrived, the visitors had already gathered in the entrance hall. A technician was checking the sound system when the lights suddenly went out. Nobody panicked because the staff had prepared an emergency plan.",
             "listening": "The speaker introduces narrative tenses. One point highlighted is In the entrance hall. The speaker also refers to The sound system. Another detail is They went out. The discussion concludes with The staff had prepared a plan.",
             "speakingLines": [
-              "The main issue is in the entrance hall.",
-              "One important point is the sound system.",
-              "I would argue that they went out."
+              "While the visitors were waiting, the guide had prepared an alternative route.",
+              "The interruption changed the sequence of events.",
+              "By the time the system restarted, the team had completed its checks."
             ],
             "speak": "ناقش موضوع \"Narrative tenses\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
             "task": "اكتب فقرة من 120–150 كلمة حول \"Narrative tenses\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
@@ -634,9 +634,9 @@ export const learningPlans = {
             "reading": "The research team is meeting the director on Tuesday. They are going to present their findings, and they expect the new system will reduce waiting times. By the end of the month, they will have completed the first stage.",
             "listening": "The speaker introduces future probability and plans. One point highlighted is On Tuesday. The speaker also refers to Their findings. Another detail is Waiting times. The discussion concludes with The first stage.",
             "speakingLines": [
-              "The main issue is on tuesday.",
-              "One important point is their findings.",
-              "I would argue that waiting times."
+              "By the end of the project, we will have evaluated the main outcomes.",
+              "We are meeting the coordinator next week to discuss the schedule.",
+              "The results may influence our future plans."
             ],
             "speak": "ناقش موضوع \"Future probability and plans\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
             "task": "اكتب فقرة من 120–150 كلمة حول \"Future probability and plans\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
@@ -835,9 +835,9 @@ export const learningPlans = {
             "reading": "A school introduced a recycling programme after students suggested ways to reduce waste. If everyone separates materials correctly, the school will send less rubbish to landfill. If the building had more space, it would include a larger sorting area.",
             "listening": "The speaker introduces conditionals review. One point highlighted is Students suggested ways to reduce waste. The speaker also refers to Less rubbish goes to landfill. Another detail is A larger sorting area. The discussion concludes with Regular participation.",
             "speakingLines": [
-              "The main issue is students suggested ways to reduce waste.",
-              "One important point is less rubbish goes to landfill.",
-              "I would argue that a larger sorting area."
+              "If the proposal is approved, the team will begin the next stage.",
+              "If we had considered the risks earlier, we might have chosen a different approach.",
+              "A small change can lead to a significant consequence."
             ],
             "speak": "ناقش موضوع \"Conditionals review\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
             "task": "اكتب فقرة من 120–150 كلمة حول \"Conditionals review\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
@@ -1036,9 +1036,9 @@ export const learningPlans = {
             "reading": "The office is empty, but the lights are on and a laptop is still running. The manager must have left in a hurry. She might have gone to the meeting room, although she can't be far away because her phone is on the desk.",
             "listening": "The speaker introduces modals of deduction. One point highlighted is The laptop is still running and the office is empty. The speaker also refers to The meeting room. Another detail is Her phone is on the desk. The discussion concludes with An exam or workshop.",
             "speakingLines": [
-              "The main issue is the laptop is still running and the office is empty.",
-              "One important point is the meeting room.",
-              "I would argue that her phone is on the desk."
+              "The available evidence must point towards a clear explanation.",
+              "The office might have closed earlier than usual.",
+              "That explanation cannot be correct because it conflicts with the facts."
             ],
             "speak": "ناقش موضوع \"Modals of deduction\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
             "task": "اكتب فقرة من 120–150 كلمة حول \"Modals of deduction\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
@@ -1237,9 +1237,9 @@ export const learningPlans = {
             "reading": "The coastal town is known for its traditional markets. It is believed that the first market opened more than a century ago. Today, local products are sold to visitors, and the old buildings are being restored by the municipality.",
             "listening": "The speaker introduces passive reporting structures. One point highlighted is Its traditional markets. The speaker also refers to More than a century ago. Another detail is The old buildings. The discussion concludes with Next spring.",
             "speakingLines": [
-              "The main issue is its traditional markets.",
-              "One important point is more than a century ago.",
-              "I would argue that the old buildings."
+              "The new policy is expected to improve the service.",
+              "It is widely believed that the project began several decades ago.",
+              "The final decision was announced after the review."
             ],
             "speak": "ناقش موضوع \"Passive reporting structures\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
             "task": "اكتب فقرة من 120–150 كلمة حول \"Passive reporting structures\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
@@ -1438,9 +1438,9 @@ export const learningPlans = {
             "reading": "The community centre, which opened last year, offers free classes for residents who want to develop practical skills. The building has a room whose equipment can be used for digital training, and there is a quiet area where learners can read.",
             "listening": "The speaker introduces relative clauses. One point highlighted is Last year. The speaker also refers to Residents who want practical skills. Another detail is The room's equipment. The discussion concludes with Ramps.",
             "speakingLines": [
-              "The main issue is last year.",
-              "One important point is residents who want practical skills.",
-              "I would argue that the room's equipment."
+              "The colleague who prepared the report explained the main findings.",
+              "The centre, which opened recently, provides several useful services.",
+              "We visited the building where the research team works."
             ],
             "speak": "ناقش موضوع \"Relative clauses\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
             "task": "اكتب فقرة من 120–150 كلمة حول \"Relative clauses\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
@@ -1645,9 +1645,9 @@ export const learningPlans = {
             "reading": "The volunteers considered organising a weekend event, but they decided to postpone it until the weather improved. They recommended inviting local artists and agreed to prepare a simple schedule. Nobody wanted to risk disappointing visitors.",
             "listening": "The speaker introduces gerunds and infinitives. One point highlighted is A weekend event. The speaker also refers to Until the weather improved. Another detail is Local artists. The discussion concludes with Practise with a partner.",
             "speakingLines": [
-              "The main issue is a weekend event.",
-              "One important point is until the weather improved.",
-              "I would argue that local artists."
+              "I avoid making assumptions before checking the available evidence.",
+              "The team agreed to revise the original schedule.",
+              "I recommend considering both alternatives carefully."
             ],
             "speak": "ناقش موضوع \"Gerunds and infinitives\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
             "task": "اكتب فقرة من 120–150 كلمة حول \"Gerunds and infinitives\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
@@ -1846,9 +1846,9 @@ export const learningPlans = {
             "reading": "The report found that a few neighbourhoods have excellent public transport, while very few have reliable evening services. There is little information about weekend demand, but a small amount of new data has helped planners make a more accurate estimate.",
             "listening": "The speaker introduces articles and advanced quantifiers. One point highlighted is A few neighbourhoods. The speaker also refers to Evening services. Another detail is Weekend demand. The discussion concludes with A small amount of new data.",
             "speakingLines": [
-              "The main issue is a few neighbourhoods.",
-              "One important point is evening services.",
-              "I would argue that weekend demand."
+              "Only a few participants requested additional information.",
+              "There is little evidence to support that conclusion.",
+              "A number of practical suggestions were included in the report."
             ],
             "speak": "ناقش موضوع \"Articles and advanced quantifiers\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
             "task": "اكتب فقرة من 120–150 كلمة حول \"Articles and advanced quantifiers\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
@@ -2047,9 +2047,9 @@ export const learningPlans = {
             "reading": "The team reviewed the project after receiving mixed feedback. What mattered most was the quality of communication, not the number of meetings. It was the clear timetable that helped everyone understand their responsibilities.",
             "listening": "The speaker introduces cleft sentences and emphasis. One point highlighted is The quality of communication. The speaker also refers to The number of meetings. Another detail is The clear timetable. The discussion concludes with The speaker's colleague.",
             "speakingLines": [
-              "The main issue is the quality of communication.",
-              "One important point is the number of meetings.",
-              "I would argue that the clear timetable."
+              "What matters most is the quality of the final result.",
+              "It was the careful planning that prevented further delays.",
+              "What I find particularly useful is the feedback from experienced colleagues."
             ],
             "speak": "ناقش موضوع \"Cleft sentences and emphasis\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
             "task": "اكتب فقرة من 120–150 كلمة حول \"Cleft sentences and emphasis\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
@@ -2248,9 +2248,9 @@ export const learningPlans = {
             "reading": "The spokesperson confirmed that the service would resume on Monday. She explained that engineers had identified the fault and denied that customer data had been affected. The company advised users to update the application.",
             "listening": "The speaker introduces reported speech and reporting verbs. One point highlighted is On Monday. The speaker also refers to The fault. Another detail is That customer data had been affected. The discussion concludes with Submit the assignment by Thursday.",
             "speakingLines": [
-              "The main issue is on monday.",
-              "One important point is the fault.",
-              "I would argue that that customer data had been affected."
+              "The manager confirmed that the schedule had changed.",
+              "She advised the team to review the instructions.",
+              "The spokesperson denied that the service had been interrupted."
             ],
             "speak": "ناقش موضوع \"Reported speech and reporting verbs\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
             "task": "اكتب فقرة من 120–150 كلمة حول \"Reported speech and reporting verbs\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
@@ -2449,9 +2449,9 @@ export const learningPlans = {
             "reading": "The first proposal was inexpensive, whereas the second offered greater flexibility. Although the cheaper option seemed attractive, it required frequent maintenance. Despite the higher initial cost, the second proposal may save money in the long term.",
             "listening": "The speaker introduces linking and concession. One point highlighted is The first proposal. The speaker also refers to Greater flexibility. Another detail is It needs less frequent maintenance. The discussion concludes with Workplaces are not easily accessible by bus.",
             "speakingLines": [
-              "The main issue is the first proposal.",
-              "One important point is greater flexibility.",
-              "I would argue that it needs less frequent maintenance."
+              "Although the first option is cheaper, the second is more reliable.",
+              "Despite the initial delay, the project was completed successfully.",
+              "The two approaches differ considerably in terms of cost."
             ],
             "speak": "ناقش موضوع \"Linking and concession\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
             "task": "اكتب فقرة من 120–150 كلمة حول \"Linking and concession\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
@@ -2650,9 +2650,9 @@ export const learningPlans = {
             "reading": "The researchers carried out a survey to find out why residents were using the park less often. They came across several safety concerns and decided not to put off the improvements. The council will look into the suggestions next week.",
             "listening": "The speaker introduces phrasal verbs in context. One point highlighted is To find out why park use had fallen. The speaker also refers to Safety concerns. Another detail is The improvements. The discussion concludes with Next week.",
             "speakingLines": [
-              "The main issue is to find out why park use had fallen.",
-              "One important point is safety concerns.",
-              "I would argue that the improvements."
+              "The researchers carried out a detailed investigation.",
+              "We came across an unexpected problem during the review.",
+              "The committee decided to put off the final decision."
             ],
             "speak": "ناقش موضوع \"Phrasal verbs in context\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
             "task": "اكتب فقرة من 120–150 كلمة حول \"Phrasal verbs in context\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
@@ -2851,9 +2851,9 @@ export const learningPlans = {
             "reading": "The committee evaluated the proposal using clear criteria. It found a significant improvement in accuracy after the team introduced a new checking process. The final decision was based on reliable evidence rather than personal preference.",
             "listening": "The speaker introduces collocations and word formation. One point highlighted is The proposal. The speaker also refers to Accuracy. Another detail is Reliable evidence. The discussion concludes with Their claims.",
             "speakingLines": [
-              "The main issue is the proposal.",
-              "One important point is accuracy.",
-              "I would argue that reliable evidence."
+              "The report provides a significant improvement in accuracy.",
+              "The team made a decision based on reliable evidence.",
+              "Clear communication is an essential requirement for success."
             ],
             "speak": "ناقش موضوع \"Collocations and word formation\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
             "task": "اكتب فقرة من 120–150 كلمة حول \"Collocations and word formation\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
@@ -3058,9 +3058,9 @@ export const learningPlans = {
             "reading": "Some people argue that remote work increases productivity because employees avoid commuting. However, this claim depends on the type of job and the quality of communication. A recent survey supports the view that flexibility helps many workers, but it also reports difficulties for new employees who need guidance.",
             "listening": "The speaker introduces academic reading: argument and evidence. One point highlighted is It can increase productivity. The speaker also refers to Employees avoid commuting. Another detail is Difficulties for new employees. The discussion concludes with Teamwork.",
             "speakingLines": [
-              "The main issue is it can increase productivity.",
-              "One important point is employees avoid commuting.",
-              "I would argue that difficulties for new employees."
+              "The writer supports the main claim with relevant evidence.",
+              "A counterargument should be considered before reaching a conclusion.",
+              "The reliability of the source affects the strength of the argument."
             ],
             "speak": "ناقش موضوع \"Academic reading: argument and evidence\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
             "task": "اكتب فقرة من 120–150 كلمة حول \"Academic reading: argument and evidence\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
@@ -3259,9 +3259,9 @@ export const learningPlans = {
             "reading": "During the meeting, Lina praised the design but sounded hesitant about the delivery date. She implied that the team needed more time, although she did not directly request an extension. Her colleague understood the concern and suggested reviewing the schedule.",
             "listening": "The speaker introduces listening for attitude and implication. One point highlighted is The design. The speaker also refers to The delivery date. Another detail is The team needed more time. The discussion concludes with Reviewing the schedule.",
             "speakingLines": [
-              "The main issue is the design.",
-              "One important point is the delivery date.",
-              "I would argue that the team needed more time."
+              "Her tone suggested that she was not entirely convinced.",
+              "The speaker implied that more time might be needed.",
+              "I listened for emphasis rather than relying on individual words."
             ],
             "speak": "ناقش موضوع \"Listening for attitude and implication\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
             "task": "اكتب فقرة من 120–150 كلمة حول \"Listening for attitude and implication\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
@@ -3460,9 +3460,9 @@ export const learningPlans = {
             "reading": "The school had its computers upgraded during the holiday. Several devices were repaired by a specialist, and the network is being tested before students return. The administration will have the security system inspected next month.",
             "listening": "The speaker introduces the passive and causative. One point highlighted is Its computers. The speaker also refers to A specialist. Another detail is The network. The discussion concludes with Next month.",
             "speakingLines": [
-              "The main issue is its computers.",
-              "One important point is a specialist.",
-              "I would argue that the network."
+              "We had the equipment inspected before the event.",
+              "The network is being tested by a specialist.",
+              "I am having my laptop repaired this afternoon."
             ],
             "speak": "ناقش موضوع \"The passive and causative\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
             "task": "اكتب فقرة من 120–150 كلمة حول \"The passive and causative\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
@@ -3661,9 +3661,9 @@ export const learningPlans = {
             "reading": "The team submitted the report late because nobody checked the final date. They should have confirmed the deadline earlier. They needn't have printed every page, because the client had requested a digital copy.",
             "listening": "The speaker introduces advanced modal perfects. One point highlighted is Nobody checked the final date. The speaker also refers to Confirmed the deadline earlier. Another detail is A digital copy. The discussion concludes with Another task.",
             "speakingLines": [
-              "The main issue is nobody checked the final date.",
-              "One important point is confirmed the deadline earlier.",
-              "I would argue that a digital copy."
+              "You should have checked the figures before submitting the report.",
+              "We needn't have printed every page.",
+              "They could have avoided the delay by communicating earlier."
             ],
             "speak": "ناقش موضوع \"Advanced modal perfects\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
             "task": "اكتب فقرة من 120–150 كلمة حول \"Advanced modal perfects\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
@@ -3862,9 +3862,9 @@ export const learningPlans = {
             "reading": "The editor changed several informal expressions to make the report more appropriate for a professional audience. The meaning remained the same, but the revised wording sounded more precise and respectful. Choosing the right register depends on the reader and purpose.",
             "listening": "The speaker introduces vocabulary: nuance and register. One point highlighted is To suit a professional audience. The speaker also refers to The meaning. Another detail is More precise and respectful. The discussion concludes with Reader and purpose.",
             "speakingLines": [
-              "The main issue is to suit a professional audience.",
-              "One important point is the meaning.",
-              "I would argue that more precise and respectful."
+              "The formal expression is more appropriate in a professional email.",
+              "A small difference in wording can change the tone.",
+              "The most suitable phrase depends on the audience."
             ],
             "speak": "ناقش موضوع \"Vocabulary: nuance and register\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
             "task": "اكتب فقرة من 120–150 كلمة حول \"Vocabulary: nuance and register\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
@@ -4063,9 +4063,9 @@ export const learningPlans = {
             "reading": "A strong opinion essay presents a clear position and supports it with relevant reasons. Each paragraph should develop one main point, include an example and connect logically to the thesis. A balanced conclusion recognises limitations without weakening the central argument.",
             "listening": "The speaker introduces writing: opinion essay. One point highlighted is A clear position. The speaker also refers to One main point. Another detail is An example. The discussion concludes with Limitations.",
             "speakingLines": [
-              "The main issue is a clear position.",
-              "One important point is one main point.",
-              "I would argue that an example."
+              "A convincing opinion essay begins with a clear thesis.",
+              "Each paragraph should develop one central point.",
+              "The conclusion should reflect the evidence presented."
             ],
             "speak": "ناقش موضوع \"Writing: opinion essay\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
             "task": "اكتب فقرة من 120–150 كلمة حول \"Writing: opinion essay\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
@@ -4264,9 +4264,9 @@ export const learningPlans = {
             "reading": "Traffic congestion has increased around the school because many families arrive at the same time. One possible measure is to introduce staggered arrival times. As a result, vehicles would be spread across a longer period, reducing pressure at the entrance.",
             "listening": "The speaker introduces writing: problem and solution. One point highlighted is Traffic congestion. The speaker also refers to Many families arrive at the same time. Another detail is Staggered arrival times. The discussion concludes with Food waste.",
             "speakingLines": [
-              "The main issue is traffic congestion.",
-              "One important point is many families arrive at the same time.",
-              "I would argue that staggered arrival times."
+              "The first step is to identify the cause of the problem.",
+              "A practical measure could reduce the impact significantly.",
+              "Consequently, the proposed solution may be more sustainable."
             ],
             "speak": "ناقش موضوع \"Writing: problem and solution\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
             "task": "اكتب فقرة من 120–150 كلمة حول \"Writing: problem and solution\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
@@ -4471,9 +4471,9 @@ export const learningPlans = {
             "reading": "Effective discussion involves listening carefully, acknowledging useful points and explaining disagreement respectfully. Speakers can qualify their opinions by saying that a suggestion works in some situations but not in others.",
             "listening": "The speaker introduces speaking: agreeing and disagreeing. One point highlighted is Listening carefully. The speaker also refers to Respectfully. Another detail is Qualify them. The discussion concludes with Learners needing immediate support.",
             "speakingLines": [
-              "The main issue is listening carefully.",
-              "One important point is respectfully.",
-              "I would argue that qualify them."
+              "I see your point, although I would interpret the evidence differently.",
+              "To some extent, both perspectives are reasonable.",
+              "I agree with the principle, but I have reservations about its application."
             ],
             "speak": "ناقش موضوع \"Speaking: agreeing and disagreeing\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
             "task": "اكتب فقرة من 120–150 كلمة حول \"Speaking: agreeing and disagreeing\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
@@ -4672,9 +4672,9 @@ export const learningPlans = {
             "reading": "The presenter first explains the problem, then compares two possible approaches. In contrast to the first method, the second requires more preparation but produces more consistent results. In conclusion, the choice depends on available time and resources.",
             "listening": "The speaker introduces listening: following complex explanations. One point highlighted is The problem. The speaker also refers to More preparation. Another detail is More consistent results. The discussion concludes with Time and resources.",
             "speakingLines": [
-              "The main issue is the problem.",
-              "One important point is more preparation.",
-              "I would argue that more consistent results."
+              "The presenter first outlined the issue and then compared two solutions.",
+              "In contrast, the alternative requires more preparation.",
+              "The final recommendation depends on the available resources."
             ],
             "speak": "ناقش موضوع \"Listening: following complex explanations\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
             "task": "اكتب فقرة من 120–150 كلمة حول \"Listening: following complex explanations\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
@@ -4873,9 +4873,9 @@ export const learningPlans = {
             "reading": "A research summary should present the main findings in new wording while preserving the original meaning. Writers need to identify the central idea, remove minor details and acknowledge the source. Copying sentences without citation is not acceptable academic practice.",
             "listening": "The speaker introduces integrated skills: research and summary. One point highlighted is The main findings. The speaker also refers to The original meaning. Another detail is Minor details. The discussion concludes with To acknowledge the source.",
             "speakingLines": [
-              "The main issue is the main findings.",
-              "One important point is the original meaning.",
-              "I would argue that minor details."
+              "A useful summary preserves the central meaning of the source.",
+              "The findings suggest a relationship rather than proving a cause.",
+              "Any borrowed idea should be acknowledged appropriately."
             ],
             "speak": "ناقش موضوع \"Integrated skills: research and summary\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
             "task": "اكتب فقرة من 120–150 كلمة حول \"Integrated skills: research and summary\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
@@ -5074,9 +5074,9 @@ export const learningPlans = {
             "reading": "For the project, receiving honest feedback was a turning point. It helped the team see the problem from a different perspective and avoid a costly mistake. Although the deadline was tight, they kept an eye on quality.",
             "listening": "The speaker introduces advanced vocabulary: idioms and metaphor. One point highlighted is Receiving honest feedback. The speaker also refers to A costly mistake. Another detail is The deadline. The discussion concludes with The details.",
             "speakingLines": [
-              "The main issue is receiving honest feedback.",
-              "One important point is a costly mistake.",
-              "I would argue that the deadline."
+              "That experience was a turning point in the project.",
+              "We should keep an eye on the details.",
+              "The team overcame an obstacle by changing its approach."
             ],
             "speak": "ناقش موضوع \"Advanced vocabulary: idioms and metaphor\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
             "task": "اكتب فقرة من 120–150 كلمة حول \"Advanced vocabulary: idioms and metaphor\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
@@ -5275,9 +5275,9 @@ export const learningPlans = {
             "reading": "The editor revised the article because several sentences shifted between past and present without a clear reason. She also corrected subject-verb agreement and replaced vague expressions with precise language. The revised version was easier to follow.",
             "listening": "The speaker introduces mixed grammar and error correction. One point highlighted is Tense shifts and language errors. The speaker also refers to Subject-verb agreement. Another detail is Vague expressions. The discussion concludes with Awkward sentence structure.",
             "speakingLines": [
-              "The main issue is tense shifts and language errors.",
-              "One important point is subject-verb agreement.",
-              "I would argue that vague expressions."
+              "The revised paragraph is more coherent and precise.",
+              "The subject and verb must agree in every sentence.",
+              "Careful proofreading helps identify recurring errors."
             ],
             "speak": "ناقش موضوع \"Mixed grammar and error correction\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
             "task": "اكتب فقرة من 120–150 كلمة حول \"Mixed grammar and error correction\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
@@ -5476,9 +5476,9 @@ export const learningPlans = {
             "reading": "A successful language learner combines regular practice with reflection. After completing a task, the learner identifies what was effective, notices recurring errors and chooses a specific goal for the next session. Progress becomes clearer when evidence is collected over time.",
             "listening": "The speaker introduces b2 mock assessment and reflection. One point highlighted is Practice and reflection. The speaker also refers to What was effective. Another detail is By collecting evidence over time. The discussion concludes with Opinions.",
             "speakingLines": [
-              "The main issue is practice and reflection.",
-              "One important point is what was effective.",
-              "I would argue that by collecting evidence over time."
+              "Regular practice becomes more effective when it is followed by reflection.",
+              "My next goal is to improve accuracy without losing fluency.",
+              "I can justify my opinion by referring to relevant evidence."
             ],
             "speak": "ناقش موضوع \"B2 mock assessment and reflection\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
             "task": "اكتب فقرة من 120–150 كلمة حول \"B2 mock assessment and reflection\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
@@ -5635,9 +5635,9 @@ export const learningPlans = {
             "reading": "A regional education centre introduced a mentoring programme to help adult learners improve their digital skills. During the first six months, participants attended practical workshops and received individual feedback. Although some learners initially lacked confidence, most became more independent after completing real-world tasks. The evaluation found that regular support was more effective than occasional lectures. The centre now plans to expand the programme, provided that sufficient funding is available. Its next priority is to measure long-term outcomes rather than relying only on attendance figures.",
             "listening": "The speaker introduces b2 final integrated challenge. One point highlighted is Adult learners' digital skills. The speaker also refers to Regular practical support and feedback. Another detail is Long-term outcomes. The discussion concludes with Sufficient funding.",
             "speakingLines": [
-              "The strongest evidence comes from the evaluation results.",
-              "Although the programme was effective, further measurement is needed.",
-              "I would recommend expanding it if sufficient funding were available."
+              "The evaluation provides evidence of meaningful progress.",
+              "Although the programme was successful, further research is needed.",
+              "I would recommend expanding the project if sufficient funding were available."
             ],
             "speak": "قدّم عرضًا شفهيًا من دقيقتين إلى ثلاث دقائق: لخّص المشكلة، قيّم الحل، اذكر دليلًا، اعرض قيدًا أو وجهة نظر مخالفة، ثم قدم توصية مبررة.",
             "task": "اكتب مقالًا من 180–220 كلمة تقيّم فيه برنامجًا تعليميًا أو مبادرة مجتمعية. استخدم مقدمة واضحة، حجتين مدعومتين، وجهة نظر مخالفة، وخاتمة متوازنة.",
