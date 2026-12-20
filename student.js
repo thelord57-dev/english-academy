@@ -1,5 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { learningPlans } from "./curriculum.js?v=week1-question-completion-20261220";
+import { learningPlans } from "./curriculum.js?v=amer-speaking-lines-20261220";
 
 // Isolate all new learning records from the archived curriculum.
 const PLAN_VERSION = "foundation-v2";
@@ -399,9 +399,12 @@ async function renderLearningPlan(planId, studentId, uid, parentUid) {
         body=`<div class="station-content listening-station"><div class="listening-instructions"><strong>🎧 سؤال الفهم السماعي</strong><p>استمع إلى المقطع ثم أجب اعتمادًا على ما سمعت.</p><button type="button" id="station-listen-again" class="learning-secondary">🔊 أعد الاستماع</button></div><div class="comprehension-questions"><div class="grammar-slide-meta"><span>سؤال ${listeningQuestionIndex+1} من ${questions.length}</span><span>Listening</span></div><h3>${escapeHtml(q.prompt)}</h3><div class="comprehension-choice-list">${shuffledOptions(q.options, lesson.title + "|listening|" + listeningQuestionIndex).map(option=>`<button type="button" class="comprehension-choice" data-listening-answer="${escapeHtml(option)}">${escapeHtml(option)}</button>`).join("")}</div><p id="listening-feedback" aria-live="polite"></p><button type="button" id="listening-question-next" class="learning-complete" hidden>السؤال التالي ←</button></div><details class="listening-transcript"><summary>أظهر النص بعد المحاولة</summary><p class="learning-english" dir="ltr">${escapeHtml(lesson.listening||"")}</p></details></div>`;
       }
     } else if (station.kind === "speaking") {
-      const repeatLines = plan.level === "A1"
+      const defaultRepeatLines = plan.level === "A1"
         ? ["I am a student.","I live in Dammam.","I enjoy playing football."]
         : ["I have recently started listening to English podcasts.","I have practised twice a week since joining the group.","I am still working towards my goal."];
+      const repeatLines = Array.isArray(lesson.speakingLines) && lesson.speakingLines.length
+        ? lesson.speakingLines
+        : defaultRepeatLines;
       body = `<div class="station-content production-station"><p>${escapeHtml(lesson.speak)}</p><div class="production-prompt">استمع إلى كل جملة، ثم كررها بصوت واضح. حاول تقليد النطق والإيقاع.</div><div class="pronunciation-lines">${repeatLines.map((line,i)=>`<div class="pronunciation-line"><p dir="ltr">${escapeHtml(line)}</p><button type="button" class="learning-listen" data-speak-line="${i}">🔊 استمع</button><label><input type="checkbox"> كررتها بصوتي</label></div>`).join("")}</div><p class="station-tip">هذا تدريب نطق وتكرار صوتي باستخدام صوت الجهاز. لا نسجل صوت الطالب ولا ندّعي تقييم نطقه آليًا.</p></div>`;
     } else if (station.kind === "writing") {
       let tasks=[];
