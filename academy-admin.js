@@ -1,7 +1,7 @@
 import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, deleteUser } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import {
-  getFirestore, doc, collection, getDoc, getDocs, setDoc, updateDoc, writeBatch,
+  getFirestore, doc, collection, collectionGroup, getDoc, getDocs, setDoc, updateDoc, writeBatch,
   serverTimestamp, Timestamp
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
@@ -193,9 +193,80 @@ async function loadAdminData() {
       ? pending.map(s=>{const d=s.data();return `<article class="technical-test-card"><strong>طلب ربط: ${safe(d.learnerName || d.learnerId)}</strong><p>ولي الأمر: ${safe(d.parentEmail || d.parentUid)}</p><button type="button" class="login-submit" data-approve="${safe(s.id)}">اعتماد الربط</button></article>`;}).join("")
       : "<p>لا توجد طلبات معلقة حاليًا.</p>";
     $("invitation-acceptances").querySelectorAll("[data-approve]").forEach(b=>b.addEventListener("click",()=>approveAcceptance(b.dataset.approve,b)));
+    await loadPlacementReviews();
   } catch(error) {
     console.error("Admin data load failed:",error);
     message("admin-status","تعذر تحميل بيانات الإدارة. تحقق من قواعد Firestore.",true);
+  }
+}
+
+
+async function loadPlacementReviews() {
+  const host=$("placement-review-list");
+  if(!host) return;
+  host.innerHTML='<p class="student-loading">جارٍ تحميل نتائج تحديد المستوى...</p>';
+  try {
+    const attempts=await getDocs(collectionGroup(db,"placementAttempts"));
+    const pending=attempts.docs.filter(s=>s.data().status==="submitted_for_review");
+    if(!pending.length){host.innerHTML="<p>لا توجد نتائج تنتظر الاعتماد حاليًا.</p>";return;}
+    const cards=[];
+    for(const attempt of pending){
+      const parts=attempt.ref.path.split("/");
+      if(parts.length!==6 || parts[0]!=="parents" || parts[2]!=="students") continue;
+      const parentUid=parts[1], studentId=parts[3];
+      const profileSnap=await getDoc(doc(db,"parents",parentUid,"students",studentId));
+      const profile=profileSnap.exists()?profileSnap.data():{};
+      const d=attempt.data(), skills=d.skillScores||{};
+      const labels={grammar:"القواعد",vocabulary:"المفردات",reading:"القراءة",listening:"الاستماع"};
+      const skillHtml=Object.entries(labels).map(([key,label])=>`<span>${label}: <strong>${Number.isFinite(skills[key])?skills[key]+"%":"—"}</strong></span>`).join("");
+      const date=d.completedAt?.toDate?.()?.toLocaleString("ar-SA")||"—";
+      cards.push(`<article class="technical-test-card">
+        <h4>${safe(profile.name||"متعلم")}</h4><p>${safe(profile.grade||"")}</p>
+        <p>النتيجة: <strong>${Number.isFinite(d.overallScore)?d.overallScore+"%":"—"}</strong> · المستوى المقترح: <strong>${safe(d.provisionalLevel||"—")}</strong></p>
+        <div class="parent-skill-grid">${skillHtml}</div><small>تاريخ الاختبار: ${safe(date)}</small>
+        <p>حالة النتيجة: بانتظار اعتماد المشرف</p>
+        <button type="button" class="login-submit" data-approve-placement="B2" data-parent="${safe(parentUid)}" data-student="${safe(studentId)}" data-attempt="${safe(attempt.id)}">اعتماد B2 وبدء المسار</button>
+      </article>`);
+    }
+    host.innerHTML=cards.join("")||"<p>لا توجد نتائج معلقة قابلة للعرض.</p>";
+    host.querySelectorAll("[data-approve-placement]").forEach(button=>button.addEventListener("click",()=>approvePlacementLevel(button)));
+  } catch(error) {
+    console.error("Placement review load failed:",error);
+    host.innerHTML='<p class="error">تعذر تحميل النتائج. تأكد من نشر قواعد Firestore المحدّثة.</p>';
+  }
+}
+
+async function approvePlacementLevel(button) {
+  if(auth.currentUser?.uid!==ADMIN_UID){message("admin-status","اعتماد المستوى متاح للمشرف فقط.",true);return;}
+  const parentUid=button.dataset.parent, studentId=button.dataset.student, attemptId=button.dataset.attempt;
+  if(!parentUid||!studentId||!attemptId) return;
+  button.disabled=true;button.textContent="جارٍ اعتماد B2...";
+  try{
+    const profileRef=doc(db,"parents",parentUid,"students",studentId);
+    const attemptRef=doc(profileRef,"placementAttempts",attemptId);
+    const [profileSnap,attemptSnap]=await Promise.all([getDoc(profileRef),getDoc(attemptRef)]);
+    if(!profileSnap.exists()||!attemptSnap.exists())throw new Error("ملف الطالب أو محاولة الاختبار غير موجودة.");
+    if(attemptSnap.data().status!=="submitted_for_review")throw new Error("المحاولة ليست بانتظار المراجعة.");
+    const batch=writeBatch(db);
+    batch.update(profileRef,{
+      cefrLevel:"B2",assignedPlanLevel:"B2",
+      placementTestStatus:"reviewed",learningStatus:"active",
+      placementReviewedLevel:"B2",placementReviewedAt:serverTimestamp(),
+      placementReviewedBy:auth.currentUser.uid
+    });
+    batch.update(attemptRef,{
+      status:"reviewed",reviewedLevel:"B2",
+      reviewedAt:serverTimestamp(),reviewedBy:auth.currentUser.uid
+    });
+    await batch.commit();
+    message("admin-status","تم اعتماد مستوى B2 بنجاح. سيظهر مسار أحمد عند تحديث صفحة الطالب.");
+    await loadAdminData();
+  }catch(error){
+    console.error("Placement approval failed:",error);
+    message("admin-status",error.code==="permission-denied"
+      ?"رفضت قواعد Firestore عملية الاعتماد. انشر ملف firestore.rules المحدّث ثم أعد المحاولة."
+      :"تعذر اعتماد المستوى: "+(error.message||"خطأ غير معروف"),true);
+    button.disabled=false;button.textContent="إعادة محاولة اعتماد B2";
   }
 }
 
