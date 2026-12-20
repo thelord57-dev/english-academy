@@ -175,9 +175,9 @@ export const learningPlans = {
       ]}
     ]
   }
-  ahmed: {
+  ahmed:   ahmed: {
     "level": "B2",
-    "target": "مسار B2 مستقل لمدة 28 يومًا: تطوير الدقة والطلاقة والقراءة التحليلية والاستماع والكتابة الأكاديمية والتواصل",
+    "target": "مسار B2 مستقل لمدة 28 يومًا: تطوير الدقة والطلاقة والقراءة التحليلية والاستماع والكتابة الأكاديمية والتواصل.",
     "weeks": [
       {
         "title": "الأسبوع 1: التواصل المتقدم",
@@ -189,45 +189,48 @@ export const learningPlans = {
             "grammar": "present perfect simple vs continuous",
             "grammarQuestions": [
               {
-                "prompt": "since + starting point",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  "for + duration",
-                  null,
-                  null
+                  "present perfect simple vs continuous",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "answer": "for + duration",
-                "explanation": "present perfect simple vs continuous"
+                "answer": "present perfect simple vs continuous",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
-                "prompt": "I have been studying English for two years.",
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "for + duration",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "present perfect simple vs continuous"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  null,
-                  "for + duration",
-                  null
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "explanation": "present perfect simple vs continuous"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "How can you demonstrate independent control of today's grammar?",
                 "options": [
-                  "The team uses for + duration.",
-                  "The team not use for + duration.",
-                  "The team using for + duration."
+                  "Write an original sentence using it correctly",
+                  "Copy a sentence without understanding it",
+                  "Avoid using the structure"
                 ],
-                "answer": "The team uses for + duration.",
-                "explanation": "present perfect simple vs continuous"
+                "answer": "Write an original sentence using it correctly",
+                "explanation": "إنشاء مثال جديد يختبر قدرتك على استخدام القاعدة."
               }
             ],
             "reading": "Maha has been researching urban gardens for three months. She has interviewed residents, compared planting methods and collected photographs. She has already published a short report, but she has not finished evaluating the results. Her work shows how a small community project can create lasting change.",
-            "listening": "I have been working on a community project since October. I have interviewed six residents and collected their suggestions. I have not written the final report yet.",
+            "listening": "The speaker introduces advanced present perfect. One point highlighted is Three months. The speaker also refers to A short report. Another detail is Evaluating the results. The discussion concludes with Lasting change.",
             "speakingLines": [
               "The main issue is three months.",
               "One important point is a short report.",
@@ -276,30 +279,31 @@ export const learningPlans = {
             ],
             "listeningQuestions": [
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "for + duration",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "Advanced present perfect",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "for + duration"
+                "answer": "Advanced present perfect"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "since + starting point",
-                  "A past habit",
-                  "A place name"
+                  "Three months",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "since + starting point"
+                "answer": "Three months"
               },
               {
-                "prompt": "Which statement best matches the recording?",
+                "prompt": "Which detail is mentioned later in the recording?",
                 "options": [
-                  null,
-                  "The issue is impossible to solve",
-                  "No action is required"
-                ]
+                  "Evaluating the results",
+                  "A weather forecast",
+                  "A personal address"
+                ],
+                "answer": "Evaluating the results"
               }
             ],
             "reviewQuestions": [
@@ -322,59 +326,61 @@ export const learningPlans = {
                 "answer": "A short report"
               },
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What has she not finished?",
                 "options": [
-                  "for + duration",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "Evaluating the results",
+                  "A previous decision",
+                  "A new location"
                 ],
-                "answer": "for + duration"
+                "answer": "Evaluating the results"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "since + starting point",
-                  "A past habit",
-                  "A place name"
+                  "Advanced present perfect",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "since + starting point"
+                "answer": "Advanced present perfect"
               },
               {
-                "prompt": "since + starting point",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "for + duration",
-                  null,
-                  null
+                  "Three months",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "for + duration",
-                "explanation": "present perfect simple vs continuous"
+                "answer": "Three months"
               },
               {
-                "prompt": "I have been studying English for two years.",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  null,
-                  "for + duration",
-                  null
+                  "present perfect simple vs continuous",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "explanation": "present perfect simple vs continuous"
+                "answer": "present perfect simple vs continuous",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "for + duration",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "present perfect simple vs continuous"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  "The team uses for + duration.",
-                  "The team not use for + duration.",
-                  "The team using for + duration."
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "answer": "The team uses for + duration.",
-                "explanation": "present perfect simple vs continuous"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               }
             ]
           },
@@ -384,45 +390,48 @@ export const learningPlans = {
             "grammar": "past simple, past continuous and past perfect",
             "grammarQuestions": [
               {
-                "prompt": "past perfect shows earlier past",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  "past continuous shows background action",
-                  null,
-                  null
+                  "past simple, past continuous and past perfect",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "answer": "past continuous shows background action",
-                "explanation": "past simple, past continuous and past perfect"
+                "answer": "past simple, past continuous and past perfect",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
-                "prompt": "The train had left before we arrived.",
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "past continuous shows background action",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "past simple, past continuous and past perfect"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  null,
-                  "past continuous shows background action",
-                  null
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "explanation": "past simple, past continuous and past perfect"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "How can you demonstrate independent control of today's grammar?",
                 "options": [
-                  "The team uses past continuous shows background action.",
-                  "The team not use past continuous shows background action.",
-                  "The team using past continuous shows background action."
+                  "Write an original sentence using it correctly",
+                  "Copy a sentence without understanding it",
+                  "Avoid using the structure"
                 ],
-                "answer": "The team uses past continuous shows background action.",
-                "explanation": "past simple, past continuous and past perfect"
+                "answer": "Write an original sentence using it correctly",
+                "explanation": "إنشاء مثال جديد يختبر قدرتك على استخدام القاعدة."
               }
             ],
             "reading": "When the museum guide arrived, the visitors had already gathered in the entrance hall. A technician was checking the sound system when the lights suddenly went out. Nobody panicked because the staff had prepared an emergency plan.",
-            "listening": "I was waiting outside when the announcement began. The doors had been closed before I reached the entrance, so I asked a member of staff for help.",
+            "listening": "The speaker introduces narrative tenses. One point highlighted is In the entrance hall. The speaker also refers to The sound system. Another detail is They went out. The discussion concludes with The staff had prepared a plan.",
             "speakingLines": [
               "The main issue is in the entrance hall.",
               "One important point is the sound system.",
@@ -471,30 +480,31 @@ export const learningPlans = {
             ],
             "listeningQuestions": [
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "past continuous shows background action",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "Narrative tenses",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "past continuous shows background action"
+                "answer": "Narrative tenses"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "past perfect shows earlier past",
-                  "A past habit",
-                  "A place name"
+                  "In the entrance hall",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "past perfect shows earlier past"
+                "answer": "In the entrance hall"
               },
               {
-                "prompt": "Which statement best matches the recording?",
+                "prompt": "Which detail is mentioned later in the recording?",
                 "options": [
-                  null,
-                  "The issue is impossible to solve",
-                  "No action is required"
-                ]
+                  "They went out",
+                  "A weather forecast",
+                  "A personal address"
+                ],
+                "answer": "They went out"
               }
             ],
             "reviewQuestions": [
@@ -517,59 +527,61 @@ export const learningPlans = {
                 "answer": "The sound system"
               },
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What happened to the lights?",
                 "options": [
-                  "past continuous shows background action",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "They went out",
+                  "A previous decision",
+                  "A new location"
                 ],
-                "answer": "past continuous shows background action"
+                "answer": "They went out"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "past perfect shows earlier past",
-                  "A past habit",
-                  "A place name"
+                  "Narrative tenses",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "past perfect shows earlier past"
+                "answer": "Narrative tenses"
               },
               {
-                "prompt": "past perfect shows earlier past",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "past continuous shows background action",
-                  null,
-                  null
+                  "In the entrance hall",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "past continuous shows background action",
-                "explanation": "past simple, past continuous and past perfect"
+                "answer": "In the entrance hall"
               },
               {
-                "prompt": "The train had left before we arrived.",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  null,
-                  "past continuous shows background action",
-                  null
+                  "past simple, past continuous and past perfect",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "explanation": "past simple, past continuous and past perfect"
+                "answer": "past simple, past continuous and past perfect",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "past continuous shows background action",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "past simple, past continuous and past perfect"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  "The team uses past continuous shows background action.",
-                  "The team not use past continuous shows background action.",
-                  "The team using past continuous shows background action."
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "answer": "The team uses past continuous shows background action.",
-                "explanation": "past simple, past continuous and past perfect"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               }
             ]
           },
@@ -579,45 +591,48 @@ export const learningPlans = {
             "grammar": "will, going to, present continuous and future continuous",
             "grammarQuestions": [
               {
-                "prompt": "future perfect = completed before future time",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  "may expresses possibility",
-                  null,
-                  null
+                  "will, going to, present continuous and future continuous",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "answer": "may expresses possibility",
-                "explanation": "will, going to, present continuous and future continuous"
+                "answer": "will, going to, present continuous and future continuous",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
-                "prompt": "By June, I will have completed the course.",
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "may expresses possibility",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "will, going to, present continuous and future continuous"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  null,
-                  "may expresses possibility",
-                  null
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "explanation": "will, going to, present continuous and future continuous"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "How can you demonstrate independent control of today's grammar?",
                 "options": [
-                  "The team uses may expresses possibility.",
-                  "The team not use may expresses possibility.",
-                  "The team using may expresses possibility."
+                  "Write an original sentence using it correctly",
+                  "Copy a sentence without understanding it",
+                  "Avoid using the structure"
                 ],
-                "answer": "The team uses may expresses possibility.",
-                "explanation": "will, going to, present continuous and future continuous"
+                "answer": "Write an original sentence using it correctly",
+                "explanation": "إنشاء مثال جديد يختبر قدرتك على استخدام القاعدة."
               }
             ],
             "reading": "The research team is meeting the director on Tuesday. They are going to present their findings, and they expect the new system will reduce waiting times. By the end of the month, they will have completed the first stage.",
-            "listening": "We are meeting our tutor tomorrow. We may change the schedule if the data arrives late, but we will have finished the first draft by Friday.",
+            "listening": "The speaker introduces future probability and plans. One point highlighted is On Tuesday. The speaker also refers to Their findings. Another detail is Waiting times. The discussion concludes with The first stage.",
             "speakingLines": [
               "The main issue is on tuesday.",
               "One important point is their findings.",
@@ -666,30 +681,31 @@ export const learningPlans = {
             ],
             "listeningQuestions": [
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "may expresses possibility",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "Future probability and plans",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "may expresses possibility"
+                "answer": "Future probability and plans"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "future perfect = completed before future time",
-                  "A past habit",
-                  "A place name"
+                  "On Tuesday",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "future perfect = completed before future time"
+                "answer": "On Tuesday"
               },
               {
-                "prompt": "Which statement best matches the recording?",
+                "prompt": "Which detail is mentioned later in the recording?",
                 "options": [
-                  null,
-                  "The issue is impossible to solve",
-                  "No action is required"
-                ]
+                  "Waiting times",
+                  "A weather forecast",
+                  "A personal address"
+                ],
+                "answer": "Waiting times"
               }
             ],
             "reviewQuestions": [
@@ -712,59 +728,61 @@ export const learningPlans = {
                 "answer": "Their findings"
               },
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What may the new system reduce?",
                 "options": [
-                  "may expresses possibility",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "Waiting times",
+                  "A previous decision",
+                  "A new location"
                 ],
-                "answer": "may expresses possibility"
+                "answer": "Waiting times"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "future perfect = completed before future time",
-                  "A past habit",
-                  "A place name"
+                  "Future probability and plans",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "future perfect = completed before future time"
+                "answer": "Future probability and plans"
               },
               {
-                "prompt": "future perfect = completed before future time",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "may expresses possibility",
-                  null,
-                  null
+                  "On Tuesday",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "may expresses possibility",
-                "explanation": "will, going to, present continuous and future continuous"
+                "answer": "On Tuesday"
               },
               {
-                "prompt": "By June, I will have completed the course.",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  null,
-                  "may expresses possibility",
-                  null
+                  "will, going to, present continuous and future continuous",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "explanation": "will, going to, present continuous and future continuous"
+                "answer": "will, going to, present continuous and future continuous",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "may expresses possibility",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "will, going to, present continuous and future continuous"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  "The team uses may expresses possibility.",
-                  "The team not use may expresses possibility.",
-                  "The team using may expresses possibility."
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "answer": "The team uses may expresses possibility.",
-                "explanation": "will, going to, present continuous and future continuous"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               }
             ]
           },
@@ -774,45 +792,48 @@ export const learningPlans = {
             "grammar": "zero, first, second and third conditionals",
             "grammarQuestions": [
               {
-                "prompt": "third conditional = unreal past result",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  "second conditional = unreal present",
-                  null,
-                  null
+                  "zero, first, second and third conditionals",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "answer": "second conditional = unreal present",
-                "explanation": "zero, first, second and third conditionals"
+                "answer": "zero, first, second and third conditionals",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
-                "prompt": "If I had checked, I would have noticed the error.",
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "second conditional = unreal present",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "zero, first, second and third conditionals"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  null,
-                  "second conditional = unreal present",
-                  null
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "explanation": "zero, first, second and third conditionals"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "How can you demonstrate independent control of today's grammar?",
                 "options": [
-                  "The team uses second conditional = unreal present.",
-                  "The team not use second conditional = unreal present.",
-                  "The team using second conditional = unreal present."
+                  "Write an original sentence using it correctly",
+                  "Copy a sentence without understanding it",
+                  "Avoid using the structure"
                 ],
-                "answer": "The team uses second conditional = unreal present.",
-                "explanation": "zero, first, second and third conditionals"
+                "answer": "Write an original sentence using it correctly",
+                "explanation": "إنشاء مثال جديد يختبر قدرتك على استخدام القاعدة."
               }
             ],
             "reading": "A school introduced a recycling programme after students suggested ways to reduce waste. If everyone separates materials correctly, the school will send less rubbish to landfill. If the building had more space, it would include a larger sorting area.",
-            "listening": "If our school had introduced recycling earlier, we would have saved more materials. If students take part regularly, the programme will become more effective.",
+            "listening": "The speaker introduces conditionals review. One point highlighted is Students suggested ways to reduce waste. The speaker also refers to Less rubbish goes to landfill. Another detail is A larger sorting area. The discussion concludes with Regular participation.",
             "speakingLines": [
               "The main issue is students suggested ways to reduce waste.",
               "One important point is less rubbish goes to landfill.",
@@ -861,30 +882,31 @@ export const learningPlans = {
             ],
             "listeningQuestions": [
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "second conditional = unreal present",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "Conditionals review",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "second conditional = unreal present"
+                "answer": "Conditionals review"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "third conditional = unreal past result",
-                  "A past habit",
-                  "A place name"
+                  "Students suggested ways to reduce waste",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "third conditional = unreal past result"
+                "answer": "Students suggested ways to reduce waste"
               },
               {
-                "prompt": "Which statement best matches the recording?",
+                "prompt": "Which detail is mentioned later in the recording?",
                 "options": [
-                  null,
-                  "The issue is impossible to solve",
-                  "No action is required"
-                ]
+                  "A larger sorting area",
+                  "A weather forecast",
+                  "A personal address"
+                ],
+                "answer": "A larger sorting area"
               }
             ],
             "reviewQuestions": [
@@ -907,59 +929,61 @@ export const learningPlans = {
                 "answer": "Less rubbish goes to landfill"
               },
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What would the building include with more space?",
                 "options": [
-                  "second conditional = unreal present",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "A larger sorting area",
+                  "A previous decision",
+                  "A new location"
                 ],
-                "answer": "second conditional = unreal present"
+                "answer": "A larger sorting area"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "third conditional = unreal past result",
-                  "A past habit",
-                  "A place name"
+                  "Conditionals review",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "third conditional = unreal past result"
+                "answer": "Conditionals review"
               },
               {
-                "prompt": "third conditional = unreal past result",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "second conditional = unreal present",
-                  null,
-                  null
+                  "Students suggested ways to reduce waste",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "second conditional = unreal present",
-                "explanation": "zero, first, second and third conditionals"
+                "answer": "Students suggested ways to reduce waste"
               },
               {
-                "prompt": "If I had checked, I would have noticed the error.",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  null,
-                  "second conditional = unreal present",
-                  null
+                  "zero, first, second and third conditionals",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "explanation": "zero, first, second and third conditionals"
+                "answer": "zero, first, second and third conditionals",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "second conditional = unreal present",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "zero, first, second and third conditionals"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  "The team uses second conditional = unreal present.",
-                  "The team not use second conditional = unreal present.",
-                  "The team using second conditional = unreal present."
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "answer": "The team uses second conditional = unreal present.",
-                "explanation": "zero, first, second and third conditionals"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               }
             ]
           },
@@ -969,45 +993,48 @@ export const learningPlans = {
             "grammar": "must, might, could and can't for deduction",
             "grammarQuestions": [
               {
-                "prompt": "must = strong deduction",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  "might/could = possibility",
-                  null,
-                  null
+                  "must, might, could and can't for deduction",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "answer": "might/could = possibility",
-                "explanation": "must, might, could and can't for deduction"
+                "answer": "must, might, could and can't for deduction",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
-                "prompt": "He can't have missed the email; he replied to it.",
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "might/could = possibility",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "must, might, could and can't for deduction"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  null,
-                  "might/could = possibility",
-                  null
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "explanation": "must, might, could and can't for deduction"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "How can you demonstrate independent control of today's grammar?",
                 "options": [
-                  "The team uses might/could = possibility.",
-                  "The team not use might/could = possibility.",
-                  "The team using might/could = possibility."
+                  "Write an original sentence using it correctly",
+                  "Copy a sentence without understanding it",
+                  "Avoid using the structure"
                 ],
-                "answer": "The team uses might/could = possibility.",
-                "explanation": "must, might, could and can't for deduction"
+                "answer": "Write an original sentence using it correctly",
+                "explanation": "إنشاء مثال جديد يختبر قدرتك على استخدام القاعدة."
               }
             ],
             "reading": "The office is empty, but the lights are on and a laptop is still running. The manager must have left in a hurry. She might have gone to the meeting room, although she can't be far away because her phone is on the desk.",
-            "listening": "The library is unusually quiet today. The students must be taking an exam, or they might be attending a workshop in another room.",
+            "listening": "The speaker introduces modals of deduction. One point highlighted is The laptop is still running and the office is empty. The speaker also refers to The meeting room. Another detail is Her phone is on the desk. The discussion concludes with An exam or workshop.",
             "speakingLines": [
               "The main issue is the laptop is still running and the office is empty.",
               "One important point is the meeting room.",
@@ -1056,30 +1083,31 @@ export const learningPlans = {
             ],
             "listeningQuestions": [
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "might/could = possibility",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "Modals of deduction",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "might/could = possibility"
+                "answer": "Modals of deduction"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "must = strong deduction",
-                  "A past habit",
-                  "A place name"
+                  "The laptop is still running and the office is empty",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "must = strong deduction"
+                "answer": "The laptop is still running and the office is empty"
               },
               {
-                "prompt": "Which statement best matches the recording?",
+                "prompt": "Which detail is mentioned later in the recording?",
                 "options": [
-                  null,
-                  "The issue is impossible to solve",
-                  "No action is required"
-                ]
+                  "Her phone is on the desk",
+                  "A weather forecast",
+                  "A personal address"
+                ],
+                "answer": "Her phone is on the desk"
               }
             ],
             "reviewQuestions": [
@@ -1102,59 +1130,61 @@ export const learningPlans = {
                 "answer": "The meeting room"
               },
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "Why can't she be far away?",
                 "options": [
-                  "might/could = possibility",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "Her phone is on the desk",
+                  "A previous decision",
+                  "A new location"
                 ],
-                "answer": "might/could = possibility"
+                "answer": "Her phone is on the desk"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "must = strong deduction",
-                  "A past habit",
-                  "A place name"
+                  "Modals of deduction",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "must = strong deduction"
+                "answer": "Modals of deduction"
               },
               {
-                "prompt": "must = strong deduction",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "might/could = possibility",
-                  null,
-                  null
+                  "The laptop is still running and the office is empty",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "might/could = possibility",
-                "explanation": "must, might, could and can't for deduction"
+                "answer": "The laptop is still running and the office is empty"
               },
               {
-                "prompt": "He can't have missed the email; he replied to it.",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  null,
-                  "might/could = possibility",
-                  null
+                  "must, might, could and can't for deduction",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "explanation": "must, might, could and can't for deduction"
+                "answer": "must, might, could and can't for deduction",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "might/could = possibility",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "must, might, could and can't for deduction"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  "The team uses might/could = possibility.",
-                  "The team not use might/could = possibility.",
-                  "The team using might/could = possibility."
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "answer": "The team uses might/could = possibility.",
-                "explanation": "must, might, could and can't for deduction"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               }
             ]
           },
@@ -1164,45 +1194,48 @@ export const learningPlans = {
             "grammar": "It is said that / is believed to / is expected to",
             "grammarQuestions": [
               {
-                "prompt": "passive reporting avoids naming the source",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  "is believed to + infinitive",
-                  null,
-                  null
+                  "It is said that / is believed to / is expected to",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "answer": "is believed to + infinitive",
-                "explanation": "It is said that / is believed to / is expected to"
+                "answer": "It is said that / is believed to / is expected to",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
-                "prompt": "The plan is expected to reduce costs.",
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "is believed to + infinitive",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "It is said that / is believed to / is expected to"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  null,
-                  "is believed to + infinitive",
-                  null
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "explanation": "It is said that / is believed to / is expected to"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "How can you demonstrate independent control of today's grammar?",
                 "options": [
-                  "The team uses is believed to + infinitive.",
-                  "The team not use is believed to + infinitive.",
-                  "The team using is believed to + infinitive."
+                  "Write an original sentence using it correctly",
+                  "Copy a sentence without understanding it",
+                  "Avoid using the structure"
                 ],
-                "answer": "The team uses is believed to + infinitive.",
-                "explanation": "It is said that / is believed to / is expected to"
+                "answer": "Write an original sentence using it correctly",
+                "explanation": "إنشاء مثال جديد يختبر قدرتك على استخدام القاعدة."
               }
             ],
             "reading": "The coastal town is known for its traditional markets. It is believed that the first market opened more than a century ago. Today, local products are sold to visitors, and the old buildings are being restored by the municipality.",
-            "listening": "The new bridge is expected to open next spring. It is reported that the project has created hundreds of jobs, although the final figures have not been published.",
+            "listening": "The speaker introduces passive reporting structures. One point highlighted is Its traditional markets. The speaker also refers to More than a century ago. Another detail is The old buildings. The discussion concludes with Next spring.",
             "speakingLines": [
               "The main issue is its traditional markets.",
               "One important point is more than a century ago.",
@@ -1251,30 +1284,31 @@ export const learningPlans = {
             ],
             "listeningQuestions": [
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "is believed to + infinitive",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "Passive reporting structures",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "is believed to + infinitive"
+                "answer": "Passive reporting structures"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "passive reporting avoids naming the source",
-                  "A past habit",
-                  "A place name"
+                  "Its traditional markets",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "passive reporting avoids naming the source"
+                "answer": "Its traditional markets"
               },
               {
-                "prompt": "Which statement best matches the recording?",
+                "prompt": "Which detail is mentioned later in the recording?",
                 "options": [
-                  null,
-                  "The issue is impossible to solve",
-                  "No action is required"
-                ]
+                  "The old buildings",
+                  "A weather forecast",
+                  "A personal address"
+                ],
+                "answer": "The old buildings"
               }
             ],
             "reviewQuestions": [
@@ -1297,59 +1331,61 @@ export const learningPlans = {
                 "answer": "More than a century ago"
               },
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What is being restored?",
                 "options": [
-                  "is believed to + infinitive",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "The old buildings",
+                  "A previous decision",
+                  "A new location"
                 ],
-                "answer": "is believed to + infinitive"
+                "answer": "The old buildings"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "passive reporting avoids naming the source",
-                  "A past habit",
-                  "A place name"
+                  "Passive reporting structures",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "passive reporting avoids naming the source"
+                "answer": "Passive reporting structures"
               },
               {
-                "prompt": "passive reporting avoids naming the source",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "is believed to + infinitive",
-                  null,
-                  null
+                  "Its traditional markets",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "is believed to + infinitive",
-                "explanation": "It is said that / is believed to / is expected to"
+                "answer": "Its traditional markets"
               },
               {
-                "prompt": "The plan is expected to reduce costs.",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  null,
-                  "is believed to + infinitive",
-                  null
+                  "It is said that / is believed to / is expected to",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "explanation": "It is said that / is believed to / is expected to"
+                "answer": "It is said that / is believed to / is expected to",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "is believed to + infinitive",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "It is said that / is believed to / is expected to"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  "The team uses is believed to + infinitive.",
-                  "The team not use is believed to + infinitive.",
-                  "The team using is believed to + infinitive."
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "answer": "The team uses is believed to + infinitive.",
-                "explanation": "It is said that / is believed to / is expected to"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               }
             ]
           },
@@ -1359,45 +1395,48 @@ export const learningPlans = {
             "grammar": "defining and non-defining relative clauses",
             "grammarQuestions": [
               {
-                "prompt": "who = people; which = things",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  "whose = possession; where = place",
-                  null,
-                  null
+                  "defining and non-defining relative clauses",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "answer": "whose = possession; where = place",
-                "explanation": "defining and non-defining relative clauses"
+                "answer": "defining and non-defining relative clauses",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
-                "prompt": "The student whose project won is absent.",
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "whose = possession; where = place",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "defining and non-defining relative clauses"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  null,
-                  "whose = possession; where = place",
-                  null
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "explanation": "defining and non-defining relative clauses"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "How can you demonstrate independent control of today's grammar?",
                 "options": [
-                  "The team uses whose = possession; where = place.",
-                  "The team not use whose = possession; where = place.",
-                  "The team using whose = possession; where = place."
+                  "Write an original sentence using it correctly",
+                  "Copy a sentence without understanding it",
+                  "Avoid using the structure"
                 ],
-                "answer": "The team uses whose = possession; where = place.",
-                "explanation": "defining and non-defining relative clauses"
+                "answer": "Write an original sentence using it correctly",
+                "explanation": "إنشاء مثال جديد يختبر قدرتك على استخدام القاعدة."
               }
             ],
             "reading": "The community centre, which opened last year, offers free classes for residents who want to develop practical skills. The building has a room whose equipment can be used for digital training, and there is a quiet area where learners can read.",
-            "listening": "The engineer who designed the centre included ramps which make the entrance accessible. The town, where many families live, needed a shared space for activities.",
+            "listening": "The speaker introduces relative clauses. One point highlighted is Last year. The speaker also refers to Residents who want practical skills. Another detail is The room's equipment. The discussion concludes with Ramps.",
             "speakingLines": [
               "The main issue is last year.",
               "One important point is residents who want practical skills.",
@@ -1446,30 +1485,31 @@ export const learningPlans = {
             ],
             "listeningQuestions": [
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "whose = possession; where = place",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "Relative clauses",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "whose = possession; where = place"
+                "answer": "Relative clauses"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "who = people; which = things",
-                  "A past habit",
-                  "A place name"
+                  "Last year",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "who = people; which = things"
+                "answer": "Last year"
               },
               {
-                "prompt": "Which statement best matches the recording?",
+                "prompt": "Which detail is mentioned later in the recording?",
                 "options": [
-                  null,
-                  "The issue is impossible to solve",
-                  "No action is required"
-                ]
+                  "The room's equipment",
+                  "A weather forecast",
+                  "A personal address"
+                ],
+                "answer": "The room's equipment"
               }
             ],
             "reviewQuestions": [
@@ -1492,59 +1532,61 @@ export const learningPlans = {
                 "answer": "Residents who want practical skills"
               },
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What can be used for digital training?",
                 "options": [
-                  "whose = possession; where = place",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "The room's equipment",
+                  "A previous decision",
+                  "A new location"
                 ],
-                "answer": "whose = possession; where = place"
+                "answer": "The room's equipment"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "who = people; which = things",
-                  "A past habit",
-                  "A place name"
+                  "Relative clauses",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "who = people; which = things"
+                "answer": "Relative clauses"
               },
               {
-                "prompt": "who = people; which = things",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "whose = possession; where = place",
-                  null,
-                  null
+                  "Last year",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "whose = possession; where = place",
-                "explanation": "defining and non-defining relative clauses"
+                "answer": "Last year"
               },
               {
-                "prompt": "The student whose project won is absent.",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  null,
-                  "whose = possession; where = place",
-                  null
+                  "defining and non-defining relative clauses",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "explanation": "defining and non-defining relative clauses"
+                "answer": "defining and non-defining relative clauses",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "whose = possession; where = place",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "defining and non-defining relative clauses"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  "The team uses whose = possession; where = place.",
-                  "The team not use whose = possession; where = place.",
-                  "The team using whose = possession; where = place."
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "answer": "The team uses whose = possession; where = place.",
-                "explanation": "defining and non-defining relative clauses"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               }
             ]
           }
@@ -1560,45 +1602,48 @@ export const learningPlans = {
             "grammar": "verb patterns with -ing and to-infinitive",
             "grammarQuestions": [
               {
-                "prompt": "enjoy/avoid/consider + -ing",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  "decide/hope/agree + to-infinitive",
-                  null,
-                  null
+                  "verb patterns with -ing and to-infinitive",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "answer": "decide/hope/agree + to-infinitive",
-                "explanation": "verb patterns with -ing and to-infinitive"
+                "answer": "verb patterns with -ing and to-infinitive",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
-                "prompt": "She suggested taking a short break.",
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "decide/hope/agree + to-infinitive",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "verb patterns with -ing and to-infinitive"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  null,
-                  "decide/hope/agree + to-infinitive",
-                  null
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "explanation": "verb patterns with -ing and to-infinitive"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "How can you demonstrate independent control of today's grammar?",
                 "options": [
-                  "The team uses decide/hope/agree + to-infinitive.",
-                  "The team not use decide/hope/agree + to-infinitive.",
-                  "The team using decide/hope/agree + to-infinitive."
+                  "Write an original sentence using it correctly",
+                  "Copy a sentence without understanding it",
+                  "Avoid using the structure"
                 ],
-                "answer": "The team uses decide/hope/agree + to-infinitive.",
-                "explanation": "verb patterns with -ing and to-infinitive"
+                "answer": "Write an original sentence using it correctly",
+                "explanation": "إنشاء مثال جديد يختبر قدرتك على استخدام القاعدة."
               }
             ],
             "reading": "The volunteers considered organising a weekend event, but they decided to postpone it until the weather improved. They recommended inviting local artists and agreed to prepare a simple schedule. Nobody wanted to risk disappointing visitors.",
-            "listening": "I enjoy learning through projects, but I sometimes avoid speaking in large groups. I hope to become more confident, so I have decided to practise with a partner.",
+            "listening": "The speaker introduces gerunds and infinitives. One point highlighted is A weekend event. The speaker also refers to Until the weather improved. Another detail is Local artists. The discussion concludes with Practise with a partner.",
             "speakingLines": [
               "The main issue is a weekend event.",
               "One important point is until the weather improved.",
@@ -1647,30 +1692,31 @@ export const learningPlans = {
             ],
             "listeningQuestions": [
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "decide/hope/agree + to-infinitive",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "Gerunds and infinitives",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "decide/hope/agree + to-infinitive"
+                "answer": "Gerunds and infinitives"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "enjoy/avoid/consider + -ing",
-                  "A past habit",
-                  "A place name"
+                  "A weekend event",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "enjoy/avoid/consider + -ing"
+                "answer": "A weekend event"
               },
               {
-                "prompt": "Which statement best matches the recording?",
+                "prompt": "Which detail is mentioned later in the recording?",
                 "options": [
-                  null,
-                  "The issue is impossible to solve",
-                  "No action is required"
-                ]
+                  "Local artists",
+                  "A weather forecast",
+                  "A personal address"
+                ],
+                "answer": "Local artists"
               }
             ],
             "reviewQuestions": [
@@ -1693,59 +1739,61 @@ export const learningPlans = {
                 "answer": "Until the weather improved"
               },
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What did they recommend inviting?",
                 "options": [
-                  "decide/hope/agree + to-infinitive",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "Local artists",
+                  "A previous decision",
+                  "A new location"
                 ],
-                "answer": "decide/hope/agree + to-infinitive"
+                "answer": "Local artists"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "enjoy/avoid/consider + -ing",
-                  "A past habit",
-                  "A place name"
+                  "Gerunds and infinitives",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "enjoy/avoid/consider + -ing"
+                "answer": "Gerunds and infinitives"
               },
               {
-                "prompt": "enjoy/avoid/consider + -ing",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "decide/hope/agree + to-infinitive",
-                  null,
-                  null
+                  "A weekend event",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "decide/hope/agree + to-infinitive",
-                "explanation": "verb patterns with -ing and to-infinitive"
+                "answer": "A weekend event"
               },
               {
-                "prompt": "She suggested taking a short break.",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  null,
-                  "decide/hope/agree + to-infinitive",
-                  null
+                  "verb patterns with -ing and to-infinitive",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "explanation": "verb patterns with -ing and to-infinitive"
+                "answer": "verb patterns with -ing and to-infinitive",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "decide/hope/agree + to-infinitive",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "verb patterns with -ing and to-infinitive"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  "The team uses decide/hope/agree + to-infinitive.",
-                  "The team not use decide/hope/agree + to-infinitive.",
-                  "The team using decide/hope/agree + to-infinitive."
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "answer": "The team uses decide/hope/agree + to-infinitive.",
-                "explanation": "verb patterns with -ing and to-infinitive"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               }
             ]
           },
@@ -1755,45 +1803,48 @@ export const learningPlans = {
             "grammar": "articles, few/a few, little/a little, amount/number",
             "grammarQuestions": [
               {
-                "prompt": "a few = some countable items",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  "little = almost none with uncountable nouns",
-                  null,
-                  null
+                  "articles, few/a few, little/a little, amount/number",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "answer": "little = almost none with uncountable nouns",
-                "explanation": "articles, few/a few, little/a little, amount/number"
+                "answer": "articles, few/a few, little/a little, amount/number",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
-                "prompt": "There is little evidence, but a few examples exist.",
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "little = almost none with uncountable nouns",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "articles, few/a few, little/a little, amount/number"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  null,
-                  "little = almost none with uncountable nouns",
-                  null
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "explanation": "articles, few/a few, little/a little, amount/number"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "How can you demonstrate independent control of today's grammar?",
                 "options": [
-                  "The team uses little = almost none with uncountable nouns.",
-                  "The team not use little = almost none with uncountable nouns.",
-                  "The team using little = almost none with uncountable nouns."
+                  "Write an original sentence using it correctly",
+                  "Copy a sentence without understanding it",
+                  "Avoid using the structure"
                 ],
-                "answer": "The team uses little = almost none with uncountable nouns.",
-                "explanation": "articles, few/a few, little/a little, amount/number"
+                "answer": "Write an original sentence using it correctly",
+                "explanation": "إنشاء مثال جديد يختبر قدرتك على استخدام القاعدة."
               }
             ],
             "reading": "The report found that a few neighbourhoods have excellent public transport, while very few have reliable evening services. There is little information about weekend demand, but a small amount of new data has helped planners make a more accurate estimate.",
-            "listening": "We have a little time before the meeting, but few people have read the report. A number of suggestions are useful, and the amount of evidence is sufficient for an initial decision.",
+            "listening": "The speaker introduces articles and advanced quantifiers. One point highlighted is A few neighbourhoods. The speaker also refers to Evening services. Another detail is Weekend demand. The discussion concludes with A small amount of new data.",
             "speakingLines": [
               "The main issue is a few neighbourhoods.",
               "One important point is evening services.",
@@ -1842,30 +1893,31 @@ export const learningPlans = {
             ],
             "listeningQuestions": [
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "little = almost none with uncountable nouns",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "Articles and advanced quantifiers",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "little = almost none with uncountable nouns"
+                "answer": "Articles and advanced quantifiers"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "a few = some countable items",
-                  "A past habit",
-                  "A place name"
+                  "A few neighbourhoods",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "a few = some countable items"
+                "answer": "A few neighbourhoods"
               },
               {
-                "prompt": "Which statement best matches the recording?",
+                "prompt": "Which detail is mentioned later in the recording?",
                 "options": [
-                  null,
-                  "The issue is impossible to solve",
-                  "No action is required"
-                ]
+                  "Weekend demand",
+                  "A weather forecast",
+                  "A personal address"
+                ],
+                "answer": "Weekend demand"
               }
             ],
             "reviewQuestions": [
@@ -1888,59 +1940,61 @@ export const learningPlans = {
                 "answer": "Evening services"
               },
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What is there little information about?",
                 "options": [
-                  "little = almost none with uncountable nouns",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "Weekend demand",
+                  "A previous decision",
+                  "A new location"
                 ],
-                "answer": "little = almost none with uncountable nouns"
+                "answer": "Weekend demand"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "a few = some countable items",
-                  "A past habit",
-                  "A place name"
+                  "Articles and advanced quantifiers",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "a few = some countable items"
+                "answer": "Articles and advanced quantifiers"
               },
               {
-                "prompt": "a few = some countable items",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "little = almost none with uncountable nouns",
-                  null,
-                  null
+                  "A few neighbourhoods",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "little = almost none with uncountable nouns",
-                "explanation": "articles, few/a few, little/a little, amount/number"
+                "answer": "A few neighbourhoods"
               },
               {
-                "prompt": "There is little evidence, but a few examples exist.",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  null,
-                  "little = almost none with uncountable nouns",
-                  null
+                  "articles, few/a few, little/a little, amount/number",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "explanation": "articles, few/a few, little/a little, amount/number"
+                "answer": "articles, few/a few, little/a little, amount/number",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "little = almost none with uncountable nouns",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "articles, few/a few, little/a little, amount/number"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  "The team uses little = almost none with uncountable nouns.",
-                  "The team not use little = almost none with uncountable nouns.",
-                  "The team using little = almost none with uncountable nouns."
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "answer": "The team uses little = almost none with uncountable nouns.",
-                "explanation": "articles, few/a few, little/a little, amount/number"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               }
             ]
           },
@@ -1950,45 +2004,48 @@ export const learningPlans = {
             "grammar": "What-clause and It-cleft for emphasis",
             "grammarQuestions": [
               {
-                "prompt": "What-clause highlights information",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  "It-cleft emphasizes a specific element",
-                  null,
-                  null
+                  "What-clause and It-cleft for emphasis",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "answer": "It-cleft emphasizes a specific element",
-                "explanation": "What-clause and It-cleft for emphasis"
+                "answer": "What-clause and It-cleft for emphasis",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
-                "prompt": "What we need is a realistic deadline.",
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "It-cleft emphasizes a specific element",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "What-clause and It-cleft for emphasis"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  null,
-                  "It-cleft emphasizes a specific element",
-                  null
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "explanation": "What-clause and It-cleft for emphasis"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "How can you demonstrate independent control of today's grammar?",
                 "options": [
-                  "The team uses it-cleft emphasizes a specific element.",
-                  "The team not use it-cleft emphasizes a specific element.",
-                  "The team using it-cleft emphasizes a specific element."
+                  "Write an original sentence using it correctly",
+                  "Copy a sentence without understanding it",
+                  "Avoid using the structure"
                 ],
-                "answer": "The team uses it-cleft emphasizes a specific element.",
-                "explanation": "What-clause and It-cleft for emphasis"
+                "answer": "Write an original sentence using it correctly",
+                "explanation": "إنشاء مثال جديد يختبر قدرتك على استخدام القاعدة."
               }
             ],
             "reading": "The team reviewed the project after receiving mixed feedback. What mattered most was the quality of communication, not the number of meetings. It was the clear timetable that helped everyone understand their responsibilities.",
-            "listening": "What I value most is constructive feedback. It was my colleague who suggested a simpler method, and that change improved the final result.",
+            "listening": "The speaker introduces cleft sentences and emphasis. One point highlighted is The quality of communication. The speaker also refers to The number of meetings. Another detail is The clear timetable. The discussion concludes with The speaker's colleague.",
             "speakingLines": [
               "The main issue is the quality of communication.",
               "One important point is the number of meetings.",
@@ -2037,30 +2094,31 @@ export const learningPlans = {
             ],
             "listeningQuestions": [
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "It-cleft emphasizes a specific element",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "Cleft sentences and emphasis",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "It-cleft emphasizes a specific element"
+                "answer": "Cleft sentences and emphasis"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "What-clause highlights information",
-                  "A past habit",
-                  "A place name"
+                  "The quality of communication",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "What-clause highlights information"
+                "answer": "The quality of communication"
               },
               {
-                "prompt": "Which statement best matches the recording?",
+                "prompt": "Which detail is mentioned later in the recording?",
                 "options": [
-                  null,
-                  "The issue is impossible to solve",
-                  "No action is required"
-                ]
+                  "The clear timetable",
+                  "A weather forecast",
+                  "A personal address"
+                ],
+                "answer": "The clear timetable"
               }
             ],
             "reviewQuestions": [
@@ -2083,59 +2141,61 @@ export const learningPlans = {
                 "answer": "The number of meetings"
               },
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What helped everyone understand responsibilities?",
                 "options": [
-                  "It-cleft emphasizes a specific element",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "The clear timetable",
+                  "A previous decision",
+                  "A new location"
                 ],
-                "answer": "It-cleft emphasizes a specific element"
+                "answer": "The clear timetable"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "What-clause highlights information",
-                  "A past habit",
-                  "A place name"
+                  "Cleft sentences and emphasis",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "What-clause highlights information"
+                "answer": "Cleft sentences and emphasis"
               },
               {
-                "prompt": "What-clause highlights information",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "It-cleft emphasizes a specific element",
-                  null,
-                  null
+                  "The quality of communication",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "It-cleft emphasizes a specific element",
-                "explanation": "What-clause and It-cleft for emphasis"
+                "answer": "The quality of communication"
               },
               {
-                "prompt": "What we need is a realistic deadline.",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  null,
-                  "It-cleft emphasizes a specific element",
-                  null
+                  "What-clause and It-cleft for emphasis",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "explanation": "What-clause and It-cleft for emphasis"
+                "answer": "What-clause and It-cleft for emphasis",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "It-cleft emphasizes a specific element",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "What-clause and It-cleft for emphasis"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  "The team uses it-cleft emphasizes a specific element.",
-                  "The team not use it-cleft emphasizes a specific element.",
-                  "The team using it-cleft emphasizes a specific element."
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "answer": "The team uses it-cleft emphasizes a specific element.",
-                "explanation": "What-clause and It-cleft for emphasis"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               }
             ]
           },
@@ -2145,45 +2205,48 @@ export const learningPlans = {
             "grammar": "reported statements, questions and reporting verbs",
             "grammarQuestions": [
               {
-                "prompt": "reporting verbs change structure",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  "advise + object + to-infinitive",
-                  null,
-                  null
+                  "reported statements, questions and reporting verbs",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "answer": "advise + object + to-infinitive",
-                "explanation": "reported statements, questions and reporting verbs"
+                "answer": "reported statements, questions and reporting verbs",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
-                "prompt": "She denied sharing the document.",
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "advise + object + to-infinitive",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "reported statements, questions and reporting verbs"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  null,
-                  "advise + object + to-infinitive",
-                  null
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "explanation": "reported statements, questions and reporting verbs"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "How can you demonstrate independent control of today's grammar?",
                 "options": [
-                  "The team uses advise + object + to-infinitive.",
-                  "The team not use advise + object + to-infinitive.",
-                  "The team using advise + object + to-infinitive."
+                  "Write an original sentence using it correctly",
+                  "Copy a sentence without understanding it",
+                  "Avoid using the structure"
                 ],
-                "answer": "The team uses advise + object + to-infinitive.",
-                "explanation": "reported statements, questions and reporting verbs"
+                "answer": "Write an original sentence using it correctly",
+                "explanation": "إنشاء مثال جديد يختبر قدرتك على استخدام القاعدة."
               }
             ],
             "reading": "The spokesperson confirmed that the service would resume on Monday. She explained that engineers had identified the fault and denied that customer data had been affected. The company advised users to update the application.",
-            "listening": "The teacher reminded us to submit the assignment by Thursday. He suggested reviewing the examples first and warned that late work might not be accepted.",
+            "listening": "The speaker introduces reported speech and reporting verbs. One point highlighted is On Monday. The speaker also refers to The fault. Another detail is That customer data had been affected. The discussion concludes with Submit the assignment by Thursday.",
             "speakingLines": [
               "The main issue is on monday.",
               "One important point is the fault.",
@@ -2232,30 +2295,31 @@ export const learningPlans = {
             ],
             "listeningQuestions": [
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "advise + object + to-infinitive",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "Reported speech and reporting verbs",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "advise + object + to-infinitive"
+                "answer": "Reported speech and reporting verbs"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "reporting verbs change structure",
-                  "A past habit",
-                  "A place name"
+                  "On Monday",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "reporting verbs change structure"
+                "answer": "On Monday"
               },
               {
-                "prompt": "Which statement best matches the recording?",
+                "prompt": "Which detail is mentioned later in the recording?",
                 "options": [
-                  null,
-                  "The issue is impossible to solve",
-                  "No action is required"
-                ]
+                  "That customer data had been affected",
+                  "A weather forecast",
+                  "A personal address"
+                ],
+                "answer": "That customer data had been affected"
               }
             ],
             "reviewQuestions": [
@@ -2278,59 +2342,61 @@ export const learningPlans = {
                 "answer": "The fault"
               },
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What did the spokesperson deny?",
                 "options": [
-                  "advise + object + to-infinitive",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "That customer data had been affected",
+                  "A previous decision",
+                  "A new location"
                 ],
-                "answer": "advise + object + to-infinitive"
+                "answer": "That customer data had been affected"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "reporting verbs change structure",
-                  "A past habit",
-                  "A place name"
+                  "Reported speech and reporting verbs",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "reporting verbs change structure"
+                "answer": "Reported speech and reporting verbs"
               },
               {
-                "prompt": "reporting verbs change structure",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "advise + object + to-infinitive",
-                  null,
-                  null
+                  "On Monday",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "advise + object + to-infinitive",
-                "explanation": "reported statements, questions and reporting verbs"
+                "answer": "On Monday"
               },
               {
-                "prompt": "She denied sharing the document.",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  null,
-                  "advise + object + to-infinitive",
-                  null
+                  "reported statements, questions and reporting verbs",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "explanation": "reported statements, questions and reporting verbs"
+                "answer": "reported statements, questions and reporting verbs",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "advise + object + to-infinitive",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "reported statements, questions and reporting verbs"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  "The team uses advise + object + to-infinitive.",
-                  "The team not use advise + object + to-infinitive.",
-                  "The team using advise + object + to-infinitive."
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "answer": "The team uses advise + object + to-infinitive.",
-                "explanation": "reported statements, questions and reporting verbs"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               }
             ]
           },
@@ -2340,45 +2406,48 @@ export const learningPlans = {
             "grammar": "although, despite, whereas, nevertheless",
             "grammarQuestions": [
               {
-                "prompt": "although + clause",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  "despite + noun or -ing",
-                  null,
-                  null
+                  "although, despite, whereas, nevertheless",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "answer": "despite + noun or -ing",
-                "explanation": "although, despite, whereas, nevertheless"
+                "answer": "although, despite, whereas, nevertheless",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
-                "prompt": "Despite being tired, she completed the task.",
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "despite + noun or -ing",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "although, despite, whereas, nevertheless"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  null,
-                  "despite + noun or -ing",
-                  null
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "explanation": "although, despite, whereas, nevertheless"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "How can you demonstrate independent control of today's grammar?",
                 "options": [
-                  "The team uses despite + noun or -ing.",
-                  "The team not use despite + noun or -ing.",
-                  "The team using despite + noun or -ing."
+                  "Write an original sentence using it correctly",
+                  "Copy a sentence without understanding it",
+                  "Avoid using the structure"
                 ],
-                "answer": "The team uses despite + noun or -ing.",
-                "explanation": "although, despite, whereas, nevertheless"
+                "answer": "Write an original sentence using it correctly",
+                "explanation": "إنشاء مثال جديد يختبر قدرتك على استخدام القاعدة."
               }
             ],
             "reading": "The first proposal was inexpensive, whereas the second offered greater flexibility. Although the cheaper option seemed attractive, it required frequent maintenance. Despite the higher initial cost, the second proposal may save money in the long term.",
-            "listening": "Public transport is cheaper than driving. Nevertheless, some residents prefer cars because their workplaces are not easily accessible by bus.",
+            "listening": "The speaker introduces linking and concession. One point highlighted is The first proposal. The speaker also refers to Greater flexibility. Another detail is It needs less frequent maintenance. The discussion concludes with Workplaces are not easily accessible by bus.",
             "speakingLines": [
               "The main issue is the first proposal.",
               "One important point is greater flexibility.",
@@ -2427,30 +2496,31 @@ export const learningPlans = {
             ],
             "listeningQuestions": [
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "despite + noun or -ing",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "Linking and concession",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "despite + noun or -ing"
+                "answer": "Linking and concession"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "although + clause",
-                  "A past habit",
-                  "A place name"
+                  "The first proposal",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "although + clause"
+                "answer": "The first proposal"
               },
               {
-                "prompt": "Which statement best matches the recording?",
+                "prompt": "Which detail is mentioned later in the recording?",
                 "options": [
-                  null,
-                  "The issue is impossible to solve",
-                  "No action is required"
-                ]
+                  "It needs less frequent maintenance",
+                  "A weather forecast",
+                  "A personal address"
+                ],
+                "answer": "It needs less frequent maintenance"
               }
             ],
             "reviewQuestions": [
@@ -2473,59 +2543,61 @@ export const learningPlans = {
                 "answer": "Greater flexibility"
               },
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "Why might the second proposal save money?",
                 "options": [
-                  "despite + noun or -ing",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "It needs less frequent maintenance",
+                  "A previous decision",
+                  "A new location"
                 ],
-                "answer": "despite + noun or -ing"
+                "answer": "It needs less frequent maintenance"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "although + clause",
-                  "A past habit",
-                  "A place name"
+                  "Linking and concession",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "although + clause"
+                "answer": "Linking and concession"
               },
               {
-                "prompt": "although + clause",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "despite + noun or -ing",
-                  null,
-                  null
+                  "The first proposal",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "despite + noun or -ing",
-                "explanation": "although, despite, whereas, nevertheless"
+                "answer": "The first proposal"
               },
               {
-                "prompt": "Despite being tired, she completed the task.",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  null,
-                  "despite + noun or -ing",
-                  null
+                  "although, despite, whereas, nevertheless",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "explanation": "although, despite, whereas, nevertheless"
+                "answer": "although, despite, whereas, nevertheless",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "despite + noun or -ing",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "although, despite, whereas, nevertheless"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  "The team uses despite + noun or -ing.",
-                  "The team not use despite + noun or -ing.",
-                  "The team using despite + noun or -ing."
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "answer": "The team uses despite + noun or -ing.",
-                "explanation": "although, despite, whereas, nevertheless"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               }
             ]
           },
@@ -2535,45 +2607,48 @@ export const learningPlans = {
             "grammar": "separable and inseparable phrasal verbs",
             "grammarQuestions": [
               {
-                "prompt": "carry out = conduct",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  "put off = postpone",
-                  null,
-                  null
+                  "separable and inseparable phrasal verbs",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "answer": "put off = postpone",
-                "explanation": "separable and inseparable phrasal verbs"
+                "answer": "separable and inseparable phrasal verbs",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
-                "prompt": "They looked into the complaint immediately.",
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "put off = postpone",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "separable and inseparable phrasal verbs"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  null,
-                  "put off = postpone",
-                  null
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "explanation": "separable and inseparable phrasal verbs"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "How can you demonstrate independent control of today's grammar?",
                 "options": [
-                  "The team uses put off = postpone.",
-                  "The team not use put off = postpone.",
-                  "The team using put off = postpone."
+                  "Write an original sentence using it correctly",
+                  "Copy a sentence without understanding it",
+                  "Avoid using the structure"
                 ],
-                "answer": "The team uses put off = postpone.",
-                "explanation": "separable and inseparable phrasal verbs"
+                "answer": "Write an original sentence using it correctly",
+                "explanation": "إنشاء مثال جديد يختبر قدرتك على استخدام القاعدة."
               }
             ],
             "reading": "The researchers carried out a survey to find out why residents were using the park less often. They came across several safety concerns and decided not to put off the improvements. The council will look into the suggestions next week.",
-            "listening": "We need to carry out the plan carefully. If a problem comes up, we should look into it rather than put off the decision.",
+            "listening": "The speaker introduces phrasal verbs in context. One point highlighted is To find out why park use had fallen. The speaker also refers to Safety concerns. Another detail is The improvements. The discussion concludes with Next week.",
             "speakingLines": [
               "The main issue is to find out why park use had fallen.",
               "One important point is safety concerns.",
@@ -2622,30 +2697,31 @@ export const learningPlans = {
             ],
             "listeningQuestions": [
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "put off = postpone",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "Phrasal verbs in context",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "put off = postpone"
+                "answer": "Phrasal verbs in context"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "carry out = conduct",
-                  "A past habit",
-                  "A place name"
+                  "To find out why park use had fallen",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "carry out = conduct"
+                "answer": "To find out why park use had fallen"
               },
               {
-                "prompt": "Which statement best matches the recording?",
+                "prompt": "Which detail is mentioned later in the recording?",
                 "options": [
-                  null,
-                  "The issue is impossible to solve",
-                  "No action is required"
-                ]
+                  "The improvements",
+                  "A weather forecast",
+                  "A personal address"
+                ],
+                "answer": "The improvements"
               }
             ],
             "reviewQuestions": [
@@ -2668,59 +2744,61 @@ export const learningPlans = {
                 "answer": "Safety concerns"
               },
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What did they decide not to postpone?",
                 "options": [
-                  "put off = postpone",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "The improvements",
+                  "A previous decision",
+                  "A new location"
                 ],
-                "answer": "put off = postpone"
+                "answer": "The improvements"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "carry out = conduct",
-                  "A past habit",
-                  "A place name"
+                  "Phrasal verbs in context",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "carry out = conduct"
+                "answer": "Phrasal verbs in context"
               },
               {
-                "prompt": "carry out = conduct",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "put off = postpone",
-                  null,
-                  null
+                  "To find out why park use had fallen",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "put off = postpone",
-                "explanation": "separable and inseparable phrasal verbs"
+                "answer": "To find out why park use had fallen"
               },
               {
-                "prompt": "They looked into the complaint immediately.",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  null,
-                  "put off = postpone",
-                  null
+                  "separable and inseparable phrasal verbs",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "explanation": "separable and inseparable phrasal verbs"
+                "answer": "separable and inseparable phrasal verbs",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "put off = postpone",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "separable and inseparable phrasal verbs"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  "The team uses put off = postpone.",
-                  "The team not use put off = postpone.",
-                  "The team using put off = postpone."
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "answer": "The team uses put off = postpone.",
-                "explanation": "separable and inseparable phrasal verbs"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               }
             ]
           },
@@ -2730,45 +2808,48 @@ export const learningPlans = {
             "grammar": "common academic collocations and prefixes/suffixes",
             "grammarQuestions": [
               {
-                "prompt": "collocation = words commonly used together",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  "-ity forms nouns; -ive often forms adjectives",
-                  null,
-                  null
+                  "common academic collocations and prefixes/suffixes",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "answer": "-ity forms nouns; -ive often forms adjectives",
-                "explanation": "common academic collocations and prefixes/suffixes"
+                "answer": "common academic collocations and prefixes/suffixes",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
-                "prompt": "The analysis was accurate and the accuracy improved.",
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "-ity forms nouns; -ive often forms adjectives",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "common academic collocations and prefixes/suffixes"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  null,
-                  "-ity forms nouns; -ive often forms adjectives",
-                  null
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "explanation": "common academic collocations and prefixes/suffixes"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "How can you demonstrate independent control of today's grammar?",
                 "options": [
-                  "The team uses -ity forms nouns; -ive often forms adjectives.",
-                  "The team not use -ity forms nouns; -ive often forms adjectives.",
-                  "The team using -ity forms nouns; -ive often forms adjectives."
+                  "Write an original sentence using it correctly",
+                  "Copy a sentence without understanding it",
+                  "Avoid using the structure"
                 ],
-                "answer": "The team uses -ity forms nouns; -ive often forms adjectives.",
-                "explanation": "common academic collocations and prefixes/suffixes"
+                "answer": "Write an original sentence using it correctly",
+                "explanation": "إنشاء مثال جديد يختبر قدرتك على استخدام القاعدة."
               }
             ],
             "reading": "The committee evaluated the proposal using clear criteria. It found a significant improvement in accuracy after the team introduced a new checking process. The final decision was based on reliable evidence rather than personal preference.",
-            "listening": "A successful presentation requires careful preparation, clear communication and a strong conclusion. Speakers should make eye contact and support their claims with relevant examples.",
+            "listening": "The speaker introduces collocations and word formation. One point highlighted is The proposal. The speaker also refers to Accuracy. Another detail is Reliable evidence. The discussion concludes with Their claims.",
             "speakingLines": [
               "The main issue is the proposal.",
               "One important point is accuracy.",
@@ -2817,30 +2898,31 @@ export const learningPlans = {
             ],
             "listeningQuestions": [
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "-ity forms nouns; -ive often forms adjectives",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "Collocations and word formation",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "-ity forms nouns; -ive often forms adjectives"
+                "answer": "Collocations and word formation"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "collocation = words commonly used together",
-                  "A past habit",
-                  "A place name"
+                  "The proposal",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "collocation = words commonly used together"
+                "answer": "The proposal"
               },
               {
-                "prompt": "Which statement best matches the recording?",
+                "prompt": "Which detail is mentioned later in the recording?",
                 "options": [
-                  null,
-                  "The issue is impossible to solve",
-                  "No action is required"
-                ]
+                  "Reliable evidence",
+                  "A weather forecast",
+                  "A personal address"
+                ],
+                "answer": "Reliable evidence"
               }
             ],
             "reviewQuestions": [
@@ -2863,59 +2945,61 @@ export const learningPlans = {
                 "answer": "Accuracy"
               },
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What was the decision based on?",
                 "options": [
-                  "-ity forms nouns; -ive often forms adjectives",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "Reliable evidence",
+                  "A previous decision",
+                  "A new location"
                 ],
-                "answer": "-ity forms nouns; -ive often forms adjectives"
+                "answer": "Reliable evidence"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "collocation = words commonly used together",
-                  "A past habit",
-                  "A place name"
+                  "Collocations and word formation",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "collocation = words commonly used together"
+                "answer": "Collocations and word formation"
               },
               {
-                "prompt": "collocation = words commonly used together",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "-ity forms nouns; -ive often forms adjectives",
-                  null,
-                  null
+                  "The proposal",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "-ity forms nouns; -ive often forms adjectives",
-                "explanation": "common academic collocations and prefixes/suffixes"
+                "answer": "The proposal"
               },
               {
-                "prompt": "The analysis was accurate and the accuracy improved.",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  null,
-                  "-ity forms nouns; -ive often forms adjectives",
-                  null
+                  "common academic collocations and prefixes/suffixes",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "explanation": "common academic collocations and prefixes/suffixes"
+                "answer": "common academic collocations and prefixes/suffixes",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "-ity forms nouns; -ive often forms adjectives",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "common academic collocations and prefixes/suffixes"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  "The team uses -ity forms nouns; -ive often forms adjectives.",
-                  "The team not use -ity forms nouns; -ive often forms adjectives.",
-                  "The team using -ity forms nouns; -ive often forms adjectives."
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "answer": "The team uses -ity forms nouns; -ive often forms adjectives.",
-                "explanation": "common academic collocations and prefixes/suffixes"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               }
             ]
           }
@@ -2931,45 +3015,48 @@ export const learningPlans = {
             "grammar": "distinguishing claims, reasons and evidence",
             "grammarQuestions": [
               {
-                "prompt": "identify claim vs evidence",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  "counterargument presents another view",
-                  null,
-                  null
+                  "distinguishing claims, reasons and evidence",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "answer": "counterargument presents another view",
-                "explanation": "distinguishing claims, reasons and evidence"
+                "answer": "distinguishing claims, reasons and evidence",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
-                "prompt": "A reliable source supports a claim with evidence.",
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "counterargument presents another view",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "distinguishing claims, reasons and evidence"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  null,
-                  "counterargument presents another view",
-                  null
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "explanation": "distinguishing claims, reasons and evidence"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "How can you demonstrate independent control of today's grammar?",
                 "options": [
-                  "The team uses counterargument presents another view.",
-                  "The team not use counterargument presents another view.",
-                  "The team using counterargument presents another view."
+                  "Write an original sentence using it correctly",
+                  "Copy a sentence without understanding it",
+                  "Avoid using the structure"
                 ],
-                "answer": "The team uses counterargument presents another view.",
-                "explanation": "distinguishing claims, reasons and evidence"
+                "answer": "Write an original sentence using it correctly",
+                "explanation": "إنشاء مثال جديد يختبر قدرتك على استخدام القاعدة."
               }
             ],
             "reading": "Some people argue that remote work increases productivity because employees avoid commuting. However, this claim depends on the type of job and the quality of communication. A recent survey supports the view that flexibility helps many workers, but it also reports difficulties for new employees who need guidance.",
-            "listening": "The article presents two perspectives. It claims that flexible schedules improve satisfaction, but it also acknowledges that teamwork can become more difficult without regular contact.",
+            "listening": "The speaker introduces academic reading: argument and evidence. One point highlighted is It can increase productivity. The speaker also refers to Employees avoid commuting. Another detail is Difficulties for new employees. The discussion concludes with Teamwork.",
             "speakingLines": [
               "The main issue is it can increase productivity.",
               "One important point is employees avoid commuting.",
@@ -3018,30 +3105,31 @@ export const learningPlans = {
             ],
             "listeningQuestions": [
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "counterargument presents another view",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "Academic reading: argument and evidence",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "counterargument presents another view"
+                "answer": "Academic reading: argument and evidence"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "identify claim vs evidence",
-                  "A past habit",
-                  "A place name"
+                  "It can increase productivity",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "identify claim vs evidence"
+                "answer": "It can increase productivity"
               },
               {
-                "prompt": "Which statement best matches the recording?",
+                "prompt": "Which detail is mentioned later in the recording?",
                 "options": [
-                  null,
-                  "The issue is impossible to solve",
-                  "No action is required"
-                ]
+                  "Difficulties for new employees",
+                  "A weather forecast",
+                  "A personal address"
+                ],
+                "answer": "Difficulties for new employees"
               }
             ],
             "reviewQuestions": [
@@ -3064,59 +3152,61 @@ export const learningPlans = {
                 "answer": "Employees avoid commuting"
               },
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What does the survey also report?",
                 "options": [
-                  "counterargument presents another view",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "Difficulties for new employees",
+                  "A previous decision",
+                  "A new location"
                 ],
-                "answer": "counterargument presents another view"
+                "answer": "Difficulties for new employees"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "identify claim vs evidence",
-                  "A past habit",
-                  "A place name"
+                  "Academic reading: argument and evidence",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "identify claim vs evidence"
+                "answer": "Academic reading: argument and evidence"
               },
               {
-                "prompt": "identify claim vs evidence",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "counterargument presents another view",
-                  null,
-                  null
+                  "It can increase productivity",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "counterargument presents another view",
-                "explanation": "distinguishing claims, reasons and evidence"
+                "answer": "It can increase productivity"
               },
               {
-                "prompt": "A reliable source supports a claim with evidence.",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  null,
-                  "counterargument presents another view",
-                  null
+                  "distinguishing claims, reasons and evidence",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "explanation": "distinguishing claims, reasons and evidence"
+                "answer": "distinguishing claims, reasons and evidence",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "counterargument presents another view",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "distinguishing claims, reasons and evidence"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  "The team uses counterargument presents another view.",
-                  "The team not use counterargument presents another view.",
-                  "The team using counterargument presents another view."
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "answer": "The team uses counterargument presents another view.",
-                "explanation": "distinguishing claims, reasons and evidence"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               }
             ]
           },
@@ -3126,45 +3216,48 @@ export const learningPlans = {
             "grammar": "inference, tone and speaker attitude",
             "grammarQuestions": [
               {
-                "prompt": "infer meaning from tone and context",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  "hedging softens disagreement",
-                  null,
-                  null
+                  "inference, tone and speaker attitude",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "answer": "hedging softens disagreement",
-                "explanation": "inference, tone and speaker attitude"
+                "answer": "inference, tone and speaker attitude",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
-                "prompt": "I'm not entirely convinced by that explanation.",
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "hedging softens disagreement",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "inference, tone and speaker attitude"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  null,
-                  "hedging softens disagreement",
-                  null
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "explanation": "inference, tone and speaker attitude"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "How can you demonstrate independent control of today's grammar?",
                 "options": [
-                  "The team uses hedging softens disagreement.",
-                  "The team not use hedging softens disagreement.",
-                  "The team using hedging softens disagreement."
+                  "Write an original sentence using it correctly",
+                  "Copy a sentence without understanding it",
+                  "Avoid using the structure"
                 ],
-                "answer": "The team uses hedging softens disagreement.",
-                "explanation": "inference, tone and speaker attitude"
+                "answer": "Write an original sentence using it correctly",
+                "explanation": "إنشاء مثال جديد يختبر قدرتك على استخدام القاعدة."
               }
             ],
             "reading": "During the meeting, Lina praised the design but sounded hesitant about the delivery date. She implied that the team needed more time, although she did not directly request an extension. Her colleague understood the concern and suggested reviewing the schedule.",
-            "listening": "I appreciate the proposal, and the idea is promising. However, I am not entirely convinced that the current timetable is realistic. We may need to reconsider the final stage.",
+            "listening": "The speaker introduces listening for attitude and implication. One point highlighted is The design. The speaker also refers to The delivery date. Another detail is The team needed more time. The discussion concludes with Reviewing the schedule.",
             "speakingLines": [
               "The main issue is the design.",
               "One important point is the delivery date.",
@@ -3213,30 +3306,31 @@ export const learningPlans = {
             ],
             "listeningQuestions": [
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "hedging softens disagreement",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "Listening for attitude and implication",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "hedging softens disagreement"
+                "answer": "Listening for attitude and implication"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "infer meaning from tone and context",
-                  "A past habit",
-                  "A place name"
+                  "The design",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "infer meaning from tone and context"
+                "answer": "The design"
               },
               {
-                "prompt": "Which statement best matches the recording?",
+                "prompt": "Which detail is mentioned later in the recording?",
                 "options": [
-                  null,
-                  "The issue is impossible to solve",
-                  "No action is required"
-                ]
+                  "The team needed more time",
+                  "A weather forecast",
+                  "A personal address"
+                ],
+                "answer": "The team needed more time"
               }
             ],
             "reviewQuestions": [
@@ -3259,59 +3353,61 @@ export const learningPlans = {
                 "answer": "The delivery date"
               },
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What did she imply?",
                 "options": [
-                  "hedging softens disagreement",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "The team needed more time",
+                  "A previous decision",
+                  "A new location"
                 ],
-                "answer": "hedging softens disagreement"
+                "answer": "The team needed more time"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "infer meaning from tone and context",
-                  "A past habit",
-                  "A place name"
+                  "Listening for attitude and implication",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "infer meaning from tone and context"
+                "answer": "Listening for attitude and implication"
               },
               {
-                "prompt": "infer meaning from tone and context",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "hedging softens disagreement",
-                  null,
-                  null
+                  "The design",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "hedging softens disagreement",
-                "explanation": "inference, tone and speaker attitude"
+                "answer": "The design"
               },
               {
-                "prompt": "I'm not entirely convinced by that explanation.",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  null,
-                  "hedging softens disagreement",
-                  null
+                  "inference, tone and speaker attitude",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "explanation": "inference, tone and speaker attitude"
+                "answer": "inference, tone and speaker attitude",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "hedging softens disagreement",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "inference, tone and speaker attitude"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  "The team uses hedging softens disagreement.",
-                  "The team not use hedging softens disagreement.",
-                  "The team using hedging softens disagreement."
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "answer": "The team uses hedging softens disagreement.",
-                "explanation": "inference, tone and speaker attitude"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               }
             ]
           },
@@ -3321,45 +3417,48 @@ export const learningPlans = {
             "grammar": "have/get something done",
             "grammarQuestions": [
               {
-                "prompt": "have + object + past participle",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  "passive focuses on action/result",
-                  null,
-                  null
+                  "have/get something done",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "answer": "passive focuses on action/result",
-                "explanation": "have/get something done"
+                "answer": "have/get something done",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
-                "prompt": "We are having the office painted.",
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "passive focuses on action/result",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "have/get something done"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  null,
-                  "passive focuses on action/result",
-                  null
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "explanation": "have/get something done"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "How can you demonstrate independent control of today's grammar?",
                 "options": [
-                  "The team uses passive focuses on action/result.",
-                  "The team not use passive focuses on action/result.",
-                  "The team using passive focuses on action/result."
+                  "Write an original sentence using it correctly",
+                  "Copy a sentence without understanding it",
+                  "Avoid using the structure"
                 ],
-                "answer": "The team uses passive focuses on action/result.",
-                "explanation": "have/get something done"
+                "answer": "Write an original sentence using it correctly",
+                "explanation": "إنشاء مثال جديد يختبر قدرتك على استخدام القاعدة."
               }
             ],
             "reading": "The school had its computers upgraded during the holiday. Several devices were repaired by a specialist, and the network is being tested before students return. The administration will have the security system inspected next month.",
-            "listening": "I had my laptop repaired last week. The technician replaced the battery and checked the software, so the device is working more reliably now.",
+            "listening": "The speaker introduces the passive and causative. One point highlighted is Its computers. The speaker also refers to A specialist. Another detail is The network. The discussion concludes with Next month.",
             "speakingLines": [
               "The main issue is its computers.",
               "One important point is a specialist.",
@@ -3408,30 +3507,31 @@ export const learningPlans = {
             ],
             "listeningQuestions": [
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "passive focuses on action/result",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "The passive and causative",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "passive focuses on action/result"
+                "answer": "The passive and causative"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "have + object + past participle",
-                  "A past habit",
-                  "A place name"
+                  "Its computers",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "have + object + past participle"
+                "answer": "Its computers"
               },
               {
-                "prompt": "Which statement best matches the recording?",
+                "prompt": "Which detail is mentioned later in the recording?",
                 "options": [
-                  null,
-                  "The issue is impossible to solve",
-                  "No action is required"
-                ]
+                  "The network",
+                  "A weather forecast",
+                  "A personal address"
+                ],
+                "answer": "The network"
               }
             ],
             "reviewQuestions": [
@@ -3454,59 +3554,61 @@ export const learningPlans = {
                 "answer": "A specialist"
               },
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What is being tested?",
                 "options": [
-                  "passive focuses on action/result",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "The network",
+                  "A previous decision",
+                  "A new location"
                 ],
-                "answer": "passive focuses on action/result"
+                "answer": "The network"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "have + object + past participle",
-                  "A past habit",
-                  "A place name"
+                  "The passive and causative",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "have + object + past participle"
+                "answer": "The passive and causative"
               },
               {
-                "prompt": "have + object + past participle",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "passive focuses on action/result",
-                  null,
-                  null
+                  "Its computers",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "passive focuses on action/result",
-                "explanation": "have/get something done"
+                "answer": "Its computers"
               },
               {
-                "prompt": "We are having the office painted.",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  null,
-                  "passive focuses on action/result",
-                  null
+                  "have/get something done",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "explanation": "have/get something done"
+                "answer": "have/get something done",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "passive focuses on action/result",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "have/get something done"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  "The team uses passive focuses on action/result.",
-                  "The team not use passive focuses on action/result.",
-                  "The team using passive focuses on action/result."
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "answer": "The team uses passive focuses on action/result.",
-                "explanation": "have/get something done"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               }
             ]
           },
@@ -3516,45 +3618,48 @@ export const learningPlans = {
             "grammar": "should have, could have, needn't have",
             "grammarQuestions": [
               {
-                "prompt": "should have = past criticism/regret",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  "needn't have = action was unnecessary",
-                  null,
-                  null
+                  "should have, could have, needn't have",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "answer": "needn't have = action was unnecessary",
-                "explanation": "should have, could have, needn't have"
+                "answer": "should have, could have, needn't have",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
-                "prompt": "You needn't have brought all the documents.",
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "needn't have = action was unnecessary",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "should have, could have, needn't have"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  null,
-                  "needn't have = action was unnecessary",
-                  null
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "explanation": "should have, could have, needn't have"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "How can you demonstrate independent control of today's grammar?",
                 "options": [
-                  "The team uses needn't have = action was unnecessary.",
-                  "The team not use needn't have = action was unnecessary.",
-                  "The team using needn't have = action was unnecessary."
+                  "Write an original sentence using it correctly",
+                  "Copy a sentence without understanding it",
+                  "Avoid using the structure"
                 ],
-                "answer": "The team uses needn't have = action was unnecessary.",
-                "explanation": "should have, could have, needn't have"
+                "answer": "Write an original sentence using it correctly",
+                "explanation": "إنشاء مثال جديد يختبر قدرتك على استخدام القاعدة."
               }
             ],
             "reading": "The team submitted the report late because nobody checked the final date. They should have confirmed the deadline earlier. They needn't have printed every page, because the client had requested a digital copy.",
-            "listening": "I could have joined the discussion, but I was dealing with another task. I should have sent a message to explain why I was absent.",
+            "listening": "The speaker introduces advanced modal perfects. One point highlighted is Nobody checked the final date. The speaker also refers to Confirmed the deadline earlier. Another detail is A digital copy. The discussion concludes with Another task.",
             "speakingLines": [
               "The main issue is nobody checked the final date.",
               "One important point is confirmed the deadline earlier.",
@@ -3603,30 +3708,31 @@ export const learningPlans = {
             ],
             "listeningQuestions": [
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "needn't have = action was unnecessary",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "Advanced modal perfects",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "needn't have = action was unnecessary"
+                "answer": "Advanced modal perfects"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "should have = past criticism/regret",
-                  "A past habit",
-                  "A place name"
+                  "Nobody checked the final date",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "should have = past criticism/regret"
+                "answer": "Nobody checked the final date"
               },
               {
-                "prompt": "Which statement best matches the recording?",
+                "prompt": "Which detail is mentioned later in the recording?",
                 "options": [
-                  null,
-                  "The issue is impossible to solve",
-                  "No action is required"
-                ]
+                  "A digital copy",
+                  "A weather forecast",
+                  "A personal address"
+                ],
+                "answer": "A digital copy"
               }
             ],
             "reviewQuestions": [
@@ -3649,59 +3755,61 @@ export const learningPlans = {
                 "answer": "Confirmed the deadline earlier"
               },
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What did the client request?",
                 "options": [
-                  "needn't have = action was unnecessary",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "A digital copy",
+                  "A previous decision",
+                  "A new location"
                 ],
-                "answer": "needn't have = action was unnecessary"
+                "answer": "A digital copy"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "should have = past criticism/regret",
-                  "A past habit",
-                  "A place name"
+                  "Advanced modal perfects",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "should have = past criticism/regret"
+                "answer": "Advanced modal perfects"
               },
               {
-                "prompt": "should have = past criticism/regret",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "needn't have = action was unnecessary",
-                  null,
-                  null
+                  "Nobody checked the final date",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "needn't have = action was unnecessary",
-                "explanation": "should have, could have, needn't have"
+                "answer": "Nobody checked the final date"
               },
               {
-                "prompt": "You needn't have brought all the documents.",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  null,
-                  "needn't have = action was unnecessary",
-                  null
+                  "should have, could have, needn't have",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "explanation": "should have, could have, needn't have"
+                "answer": "should have, could have, needn't have",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "needn't have = action was unnecessary",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "should have, could have, needn't have"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  "The team uses needn't have = action was unnecessary.",
-                  "The team not use needn't have = action was unnecessary.",
-                  "The team using needn't have = action was unnecessary."
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "answer": "The team uses needn't have = action was unnecessary.",
-                "explanation": "should have, could have, needn't have"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               }
             ]
           },
@@ -3711,45 +3819,48 @@ export const learningPlans = {
             "grammar": "formal, neutral and informal choices",
             "grammarQuestions": [
               {
-                "prompt": "formal language suits professional contexts",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  "choose synonyms by context",
-                  null,
-                  null
+                  "formal, neutral and informal choices",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "answer": "choose synonyms by context",
-                "explanation": "formal, neutral and informal choices"
+                "answer": "formal, neutral and informal choices",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
-                "prompt": "Could you assist me with this request?",
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "choose synonyms by context",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "formal, neutral and informal choices"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  null,
-                  "choose synonyms by context",
-                  null
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "explanation": "formal, neutral and informal choices"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "How can you demonstrate independent control of today's grammar?",
                 "options": [
-                  "The team uses choose synonyms by context.",
-                  "The team not use choose synonyms by context.",
-                  "The team using choose synonyms by context."
+                  "Write an original sentence using it correctly",
+                  "Copy a sentence without understanding it",
+                  "Avoid using the structure"
                 ],
-                "answer": "The team uses choose synonyms by context.",
-                "explanation": "formal, neutral and informal choices"
+                "answer": "Write an original sentence using it correctly",
+                "explanation": "إنشاء مثال جديد يختبر قدرتك على استخدام القاعدة."
               }
             ],
             "reading": "The editor changed several informal expressions to make the report more appropriate for a professional audience. The meaning remained the same, but the revised wording sounded more precise and respectful. Choosing the right register depends on the reader and purpose.",
-            "listening": "In a formal email, avoid slang and use a clear subject line. In a message to a close friend, a more relaxed style may be suitable.",
+            "listening": "The speaker introduces vocabulary: nuance and register. One point highlighted is To suit a professional audience. The speaker also refers to The meaning. Another detail is More precise and respectful. The discussion concludes with Reader and purpose.",
             "speakingLines": [
               "The main issue is to suit a professional audience.",
               "One important point is the meaning.",
@@ -3798,30 +3909,31 @@ export const learningPlans = {
             ],
             "listeningQuestions": [
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "choose synonyms by context",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "Vocabulary: nuance and register",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "choose synonyms by context"
+                "answer": "Vocabulary: nuance and register"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "formal language suits professional contexts",
-                  "A past habit",
-                  "A place name"
+                  "To suit a professional audience",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "formal language suits professional contexts"
+                "answer": "To suit a professional audience"
               },
               {
-                "prompt": "Which statement best matches the recording?",
+                "prompt": "Which detail is mentioned later in the recording?",
                 "options": [
-                  null,
-                  "The issue is impossible to solve",
-                  "No action is required"
-                ]
+                  "More precise and respectful",
+                  "A weather forecast",
+                  "A personal address"
+                ],
+                "answer": "More precise and respectful"
               }
             ],
             "reviewQuestions": [
@@ -3844,59 +3956,61 @@ export const learningPlans = {
                 "answer": "The meaning"
               },
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "How did the revised wording sound?",
                 "options": [
-                  "choose synonyms by context",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "More precise and respectful",
+                  "A previous decision",
+                  "A new location"
                 ],
-                "answer": "choose synonyms by context"
+                "answer": "More precise and respectful"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "formal language suits professional contexts",
-                  "A past habit",
-                  "A place name"
+                  "Vocabulary: nuance and register",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "formal language suits professional contexts"
+                "answer": "Vocabulary: nuance and register"
               },
               {
-                "prompt": "formal language suits professional contexts",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "choose synonyms by context",
-                  null,
-                  null
+                  "To suit a professional audience",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "choose synonyms by context",
-                "explanation": "formal, neutral and informal choices"
+                "answer": "To suit a professional audience"
               },
               {
-                "prompt": "Could you assist me with this request?",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  null,
-                  "choose synonyms by context",
-                  null
+                  "formal, neutral and informal choices",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "explanation": "formal, neutral and informal choices"
+                "answer": "formal, neutral and informal choices",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "choose synonyms by context",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "formal, neutral and informal choices"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  "The team uses choose synonyms by context.",
-                  "The team not use choose synonyms by context.",
-                  "The team using choose synonyms by context."
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "answer": "The team uses choose synonyms by context.",
-                "explanation": "formal, neutral and informal choices"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               }
             ]
           },
@@ -3906,45 +4020,48 @@ export const learningPlans = {
             "grammar": "thesis, topic sentences and supporting evidence",
             "grammarQuestions": [
               {
-                "prompt": "thesis states the central position",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  "topic sentence controls paragraph focus",
-                  null,
-                  null
+                  "thesis, topic sentences and supporting evidence",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "answer": "topic sentence controls paragraph focus",
-                "explanation": "thesis, topic sentences and supporting evidence"
+                "answer": "thesis, topic sentences and supporting evidence",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
-                "prompt": "On balance, the benefits outweigh the drawbacks.",
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "topic sentence controls paragraph focus",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "thesis, topic sentences and supporting evidence"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  null,
-                  "topic sentence controls paragraph focus",
-                  null
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "explanation": "thesis, topic sentences and supporting evidence"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "How can you demonstrate independent control of today's grammar?",
                 "options": [
-                  "The team uses topic sentence controls paragraph focus.",
-                  "The team not use topic sentence controls paragraph focus.",
-                  "The team using topic sentence controls paragraph focus."
+                  "Write an original sentence using it correctly",
+                  "Copy a sentence without understanding it",
+                  "Avoid using the structure"
                 ],
-                "answer": "The team uses topic sentence controls paragraph focus.",
-                "explanation": "thesis, topic sentences and supporting evidence"
+                "answer": "Write an original sentence using it correctly",
+                "explanation": "إنشاء مثال جديد يختبر قدرتك على استخدام القاعدة."
               }
             ],
             "reading": "A strong opinion essay presents a clear position and supports it with relevant reasons. Each paragraph should develop one main point, include an example and connect logically to the thesis. A balanced conclusion recognises limitations without weakening the central argument.",
-            "listening": "A clear argument is more convincing when each claim is supported by an example. Writers should consider an opposing view and explain why their position remains reasonable.",
+            "listening": "The speaker introduces writing: opinion essay. One point highlighted is A clear position. The speaker also refers to One main point. Another detail is An example. The discussion concludes with Limitations.",
             "speakingLines": [
               "The main issue is a clear position.",
               "One important point is one main point.",
@@ -3993,30 +4110,31 @@ export const learningPlans = {
             ],
             "listeningQuestions": [
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "topic sentence controls paragraph focus",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "Writing: opinion essay",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "topic sentence controls paragraph focus"
+                "answer": "Writing: opinion essay"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "thesis states the central position",
-                  "A past habit",
-                  "A place name"
+                  "A clear position",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "thesis states the central position"
+                "answer": "A clear position"
               },
               {
-                "prompt": "Which statement best matches the recording?",
+                "prompt": "Which detail is mentioned later in the recording?",
                 "options": [
-                  null,
-                  "The issue is impossible to solve",
-                  "No action is required"
-                ]
+                  "An example",
+                  "A weather forecast",
+                  "A personal address"
+                ],
+                "answer": "An example"
               }
             ],
             "reviewQuestions": [
@@ -4039,59 +4157,61 @@ export const learningPlans = {
                 "answer": "One main point"
               },
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What should support each claim?",
                 "options": [
-                  "topic sentence controls paragraph focus",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "An example",
+                  "A previous decision",
+                  "A new location"
                 ],
-                "answer": "topic sentence controls paragraph focus"
+                "answer": "An example"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "thesis states the central position",
-                  "A past habit",
-                  "A place name"
+                  "Writing: opinion essay",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "thesis states the central position"
+                "answer": "Writing: opinion essay"
               },
               {
-                "prompt": "thesis states the central position",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "topic sentence controls paragraph focus",
-                  null,
-                  null
+                  "A clear position",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "topic sentence controls paragraph focus",
-                "explanation": "thesis, topic sentences and supporting evidence"
+                "answer": "A clear position"
               },
               {
-                "prompt": "On balance, the benefits outweigh the drawbacks.",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  null,
-                  "topic sentence controls paragraph focus",
-                  null
+                  "thesis, topic sentences and supporting evidence",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "explanation": "thesis, topic sentences and supporting evidence"
+                "answer": "thesis, topic sentences and supporting evidence",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "topic sentence controls paragraph focus",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "thesis, topic sentences and supporting evidence"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  "The team uses topic sentence controls paragraph focus.",
-                  "The team not use topic sentence controls paragraph focus.",
-                  "The team using topic sentence controls paragraph focus."
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "answer": "The team uses topic sentence controls paragraph focus.",
-                "explanation": "thesis, topic sentences and supporting evidence"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               }
             ]
           },
@@ -4101,45 +4221,48 @@ export const learningPlans = {
             "grammar": "problem-solution structure and cause/effect",
             "grammarQuestions": [
               {
-                "prompt": "problem-solution essay identifies cause and remedy",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  "consequently introduces a result",
-                  null,
-                  null
+                  "problem-solution structure and cause/effect",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "answer": "consequently introduces a result",
-                "explanation": "problem-solution structure and cause/effect"
+                "answer": "problem-solution structure and cause/effect",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
-                "prompt": "As a result, waiting times fell.",
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "consequently introduces a result",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "problem-solution structure and cause/effect"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  null,
-                  "consequently introduces a result",
-                  null
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "explanation": "problem-solution structure and cause/effect"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "How can you demonstrate independent control of today's grammar?",
                 "options": [
-                  "The team uses consequently introduces a result.",
-                  "The team not use consequently introduces a result.",
-                  "The team using consequently introduces a result."
+                  "Write an original sentence using it correctly",
+                  "Copy a sentence without understanding it",
+                  "Avoid using the structure"
                 ],
-                "answer": "The team uses consequently introduces a result.",
-                "explanation": "problem-solution structure and cause/effect"
+                "answer": "Write an original sentence using it correctly",
+                "explanation": "إنشاء مثال جديد يختبر قدرتك على استخدام القاعدة."
               }
             ],
             "reading": "Traffic congestion has increased around the school because many families arrive at the same time. One possible measure is to introduce staggered arrival times. As a result, vehicles would be spread across a longer period, reducing pressure at the entrance.",
-            "listening": "The main challenge is excessive food waste. Schools could measure what is thrown away and adjust portions. This would reduce waste and help students understand responsible consumption.",
+            "listening": "The speaker introduces writing: problem and solution. One point highlighted is Traffic congestion. The speaker also refers to Many families arrive at the same time. Another detail is Staggered arrival times. The discussion concludes with Food waste.",
             "speakingLines": [
               "The main issue is traffic congestion.",
               "One important point is many families arrive at the same time.",
@@ -4188,30 +4311,31 @@ export const learningPlans = {
             ],
             "listeningQuestions": [
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "consequently introduces a result",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "Writing: problem and solution",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "consequently introduces a result"
+                "answer": "Writing: problem and solution"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "problem-solution essay identifies cause and remedy",
-                  "A past habit",
-                  "A place name"
+                  "Traffic congestion",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "problem-solution essay identifies cause and remedy"
+                "answer": "Traffic congestion"
               },
               {
-                "prompt": "Which statement best matches the recording?",
+                "prompt": "Which detail is mentioned later in the recording?",
                 "options": [
-                  null,
-                  "The issue is impossible to solve",
-                  "No action is required"
-                ]
+                  "Staggered arrival times",
+                  "A weather forecast",
+                  "A personal address"
+                ],
+                "answer": "Staggered arrival times"
               }
             ],
             "reviewQuestions": [
@@ -4234,59 +4358,61 @@ export const learningPlans = {
                 "answer": "Many families arrive at the same time"
               },
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What measure is suggested?",
                 "options": [
-                  "consequently introduces a result",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "Staggered arrival times",
+                  "A previous decision",
+                  "A new location"
                 ],
-                "answer": "consequently introduces a result"
+                "answer": "Staggered arrival times"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "problem-solution essay identifies cause and remedy",
-                  "A past habit",
-                  "A place name"
+                  "Writing: problem and solution",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "problem-solution essay identifies cause and remedy"
+                "answer": "Writing: problem and solution"
               },
               {
-                "prompt": "problem-solution essay identifies cause and remedy",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "consequently introduces a result",
-                  null,
-                  null
+                  "Traffic congestion",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "consequently introduces a result",
-                "explanation": "problem-solution structure and cause/effect"
+                "answer": "Traffic congestion"
               },
               {
-                "prompt": "As a result, waiting times fell.",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  null,
-                  "consequently introduces a result",
-                  null
+                  "problem-solution structure and cause/effect",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "explanation": "problem-solution structure and cause/effect"
+                "answer": "problem-solution structure and cause/effect",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "consequently introduces a result",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "problem-solution structure and cause/effect"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  "The team uses consequently introduces a result.",
-                  "The team not use consequently introduces a result.",
-                  "The team using consequently introduces a result."
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "answer": "The team uses consequently introduces a result.",
-                "explanation": "problem-solution structure and cause/effect"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               }
             ]
           }
@@ -4302,45 +4428,48 @@ export const learningPlans = {
             "grammar": "polite disagreement and qualifying opinions",
             "grammarQuestions": [
               {
-                "prompt": "acknowledge before disagreeing",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  "qualifiers avoid absolute claims",
-                  null,
-                  null
+                  "polite disagreement and qualifying opinions",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "answer": "qualifiers avoid absolute claims",
-                "explanation": "polite disagreement and qualifying opinions"
+                "answer": "polite disagreement and qualifying opinions",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
-                "prompt": "I agree up to a point, although there are exceptions.",
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "qualifiers avoid absolute claims",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "polite disagreement and qualifying opinions"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  null,
-                  "qualifiers avoid absolute claims",
-                  null
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "explanation": "polite disagreement and qualifying opinions"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "How can you demonstrate independent control of today's grammar?",
                 "options": [
-                  "The team uses qualifiers avoid absolute claims.",
-                  "The team not use qualifiers avoid absolute claims.",
-                  "The team using qualifiers avoid absolute claims."
+                  "Write an original sentence using it correctly",
+                  "Copy a sentence without understanding it",
+                  "Avoid using the structure"
                 ],
-                "answer": "The team uses qualifiers avoid absolute claims.",
-                "explanation": "polite disagreement and qualifying opinions"
+                "answer": "Write an original sentence using it correctly",
+                "explanation": "إنشاء مثال جديد يختبر قدرتك على استخدام القاعدة."
               }
             ],
             "reading": "Effective discussion involves listening carefully, acknowledging useful points and explaining disagreement respectfully. Speakers can qualify their opinions by saying that a suggestion works in some situations but not in others.",
-            "listening": "I see your point about online lessons. To some extent, they offer flexibility; however, they may not suit learners who need immediate support.",
+            "listening": "The speaker introduces speaking: agreeing and disagreeing. One point highlighted is Listening carefully. The speaker also refers to Respectfully. Another detail is Qualify them. The discussion concludes with Learners needing immediate support.",
             "speakingLines": [
               "The main issue is listening carefully.",
               "One important point is respectfully.",
@@ -4389,30 +4518,31 @@ export const learningPlans = {
             ],
             "listeningQuestions": [
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "qualifiers avoid absolute claims",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "Speaking: agreeing and disagreeing",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "qualifiers avoid absolute claims"
+                "answer": "Speaking: agreeing and disagreeing"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "acknowledge before disagreeing",
-                  "A past habit",
-                  "A place name"
+                  "Listening carefully",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "acknowledge before disagreeing"
+                "answer": "Listening carefully"
               },
               {
-                "prompt": "Which statement best matches the recording?",
+                "prompt": "Which detail is mentioned later in the recording?",
                 "options": [
-                  null,
-                  "The issue is impossible to solve",
-                  "No action is required"
-                ]
+                  "Qualify them",
+                  "A weather forecast",
+                  "A personal address"
+                ],
+                "answer": "Qualify them"
               }
             ],
             "reviewQuestions": [
@@ -4435,59 +4565,61 @@ export const learningPlans = {
                 "answer": "Respectfully"
               },
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What can speakers do to their opinions?",
                 "options": [
-                  "qualifiers avoid absolute claims",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "Qualify them",
+                  "A previous decision",
+                  "A new location"
                 ],
-                "answer": "qualifiers avoid absolute claims"
+                "answer": "Qualify them"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "acknowledge before disagreeing",
-                  "A past habit",
-                  "A place name"
+                  "Speaking: agreeing and disagreeing",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "acknowledge before disagreeing"
+                "answer": "Speaking: agreeing and disagreeing"
               },
               {
-                "prompt": "acknowledge before disagreeing",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "qualifiers avoid absolute claims",
-                  null,
-                  null
+                  "Listening carefully",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "qualifiers avoid absolute claims",
-                "explanation": "polite disagreement and qualifying opinions"
+                "answer": "Listening carefully"
               },
               {
-                "prompt": "I agree up to a point, although there are exceptions.",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  null,
-                  "qualifiers avoid absolute claims",
-                  null
+                  "polite disagreement and qualifying opinions",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "explanation": "polite disagreement and qualifying opinions"
+                "answer": "polite disagreement and qualifying opinions",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "qualifiers avoid absolute claims",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "polite disagreement and qualifying opinions"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  "The team uses qualifiers avoid absolute claims.",
-                  "The team not use qualifiers avoid absolute claims.",
-                  "The team using qualifiers avoid absolute claims."
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "answer": "The team uses qualifiers avoid absolute claims.",
-                "explanation": "polite disagreement and qualifying opinions"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               }
             ]
           },
@@ -4497,45 +4629,48 @@ export const learningPlans = {
             "grammar": "signposting and summarising",
             "grammarQuestions": [
               {
-                "prompt": "listen for signposting phrases",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  "note sequence and contrast",
-                  null,
-                  null
+                  "signposting and summarising",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "answer": "note sequence and contrast",
-                "explanation": "signposting and summarising"
+                "answer": "signposting and summarising",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
-                "prompt": "In conclusion, the evidence supports a cautious approach.",
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "note sequence and contrast",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "signposting and summarising"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  null,
-                  "note sequence and contrast",
-                  null
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "explanation": "signposting and summarising"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "How can you demonstrate independent control of today's grammar?",
                 "options": [
-                  "The team uses note sequence and contrast.",
-                  "The team not use note sequence and contrast.",
-                  "The team using note sequence and contrast."
+                  "Write an original sentence using it correctly",
+                  "Copy a sentence without understanding it",
+                  "Avoid using the structure"
                 ],
-                "answer": "The team uses note sequence and contrast.",
-                "explanation": "signposting and summarising"
+                "answer": "Write an original sentence using it correctly",
+                "explanation": "إنشاء مثال جديد يختبر قدرتك على استخدام القاعدة."
               }
             ],
             "reading": "The presenter first explains the problem, then compares two possible approaches. In contrast to the first method, the second requires more preparation but produces more consistent results. In conclusion, the choice depends on available time and resources.",
-            "listening": "The speaker begins with the background, moves to the main findings and ends with two recommendations. The final point is that planning should be reviewed regularly.",
+            "listening": "The speaker introduces listening: following complex explanations. One point highlighted is The problem. The speaker also refers to More preparation. Another detail is More consistent results. The discussion concludes with Time and resources.",
             "speakingLines": [
               "The main issue is the problem.",
               "One important point is more preparation.",
@@ -4584,30 +4719,31 @@ export const learningPlans = {
             ],
             "listeningQuestions": [
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "note sequence and contrast",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "Listening: following complex explanations",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "note sequence and contrast"
+                "answer": "Listening: following complex explanations"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "listen for signposting phrases",
-                  "A past habit",
-                  "A place name"
+                  "The problem",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "listen for signposting phrases"
+                "answer": "The problem"
               },
               {
-                "prompt": "Which statement best matches the recording?",
+                "prompt": "Which detail is mentioned later in the recording?",
                 "options": [
-                  null,
-                  "The issue is impossible to solve",
-                  "No action is required"
-                ]
+                  "More consistent results",
+                  "A weather forecast",
+                  "A personal address"
+                ],
+                "answer": "More consistent results"
               }
             ],
             "reviewQuestions": [
@@ -4630,59 +4766,61 @@ export const learningPlans = {
                 "answer": "More preparation"
               },
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What does it produce?",
                 "options": [
-                  "note sequence and contrast",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "More consistent results",
+                  "A previous decision",
+                  "A new location"
                 ],
-                "answer": "note sequence and contrast"
+                "answer": "More consistent results"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "listen for signposting phrases",
-                  "A past habit",
-                  "A place name"
+                  "Listening: following complex explanations",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "listen for signposting phrases"
+                "answer": "Listening: following complex explanations"
               },
               {
-                "prompt": "listen for signposting phrases",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "note sequence and contrast",
-                  null,
-                  null
+                  "The problem",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "note sequence and contrast",
-                "explanation": "signposting and summarising"
+                "answer": "The problem"
               },
               {
-                "prompt": "In conclusion, the evidence supports a cautious approach.",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  null,
-                  "note sequence and contrast",
-                  null
+                  "signposting and summarising",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "explanation": "signposting and summarising"
+                "answer": "signposting and summarising",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "note sequence and contrast",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "signposting and summarising"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  "The team uses note sequence and contrast.",
-                  "The team not use note sequence and contrast.",
-                  "The team using note sequence and contrast."
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "answer": "The team uses note sequence and contrast.",
-                "explanation": "signposting and summarising"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               }
             ]
           },
@@ -4692,45 +4830,48 @@ export const learningPlans = {
             "grammar": "paraphrasing and avoiding plagiarism",
             "grammarQuestions": [
               {
-                "prompt": "paraphrase meaning, not individual words",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  "cite ideas taken from sources",
-                  null,
-                  null
+                  "paraphrasing and avoiding plagiarism",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "answer": "cite ideas taken from sources",
-                "explanation": "paraphrasing and avoiding plagiarism"
+                "answer": "paraphrasing and avoiding plagiarism",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
-                "prompt": "The findings suggest a link, not proof of cause.",
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "cite ideas taken from sources",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "paraphrasing and avoiding plagiarism"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  null,
-                  "cite ideas taken from sources",
-                  null
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "explanation": "paraphrasing and avoiding plagiarism"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "How can you demonstrate independent control of today's grammar?",
                 "options": [
-                  "The team uses cite ideas taken from sources.",
-                  "The team not use cite ideas taken from sources.",
-                  "The team using cite ideas taken from sources."
+                  "Write an original sentence using it correctly",
+                  "Copy a sentence without understanding it",
+                  "Avoid using the structure"
                 ],
-                "answer": "The team uses cite ideas taken from sources.",
-                "explanation": "paraphrasing and avoiding plagiarism"
+                "answer": "Write an original sentence using it correctly",
+                "explanation": "إنشاء مثال جديد يختبر قدرتك على استخدام القاعدة."
               }
             ],
             "reading": "A research summary should present the main findings in new wording while preserving the original meaning. Writers need to identify the central idea, remove minor details and acknowledge the source. Copying sentences without citation is not acceptable academic practice.",
-            "listening": "The report suggests that regular exercise can improve concentration. It also notes that the effect varies between individuals, so further research is needed.",
+            "listening": "The speaker introduces integrated skills: research and summary. One point highlighted is The main findings. The speaker also refers to The original meaning. Another detail is Minor details. The discussion concludes with To acknowledge the source.",
             "speakingLines": [
               "The main issue is the main findings.",
               "One important point is the original meaning.",
@@ -4779,30 +4920,31 @@ export const learningPlans = {
             ],
             "listeningQuestions": [
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "cite ideas taken from sources",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "Integrated skills: research and summary",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "cite ideas taken from sources"
+                "answer": "Integrated skills: research and summary"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "paraphrase meaning, not individual words",
-                  "A past habit",
-                  "A place name"
+                  "The main findings",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "paraphrase meaning, not individual words"
+                "answer": "The main findings"
               },
               {
-                "prompt": "Which statement best matches the recording?",
+                "prompt": "Which detail is mentioned later in the recording?",
                 "options": [
-                  null,
-                  "The issue is impossible to solve",
-                  "No action is required"
-                ]
+                  "Minor details",
+                  "A weather forecast",
+                  "A personal address"
+                ],
+                "answer": "Minor details"
               }
             ],
             "reviewQuestions": [
@@ -4825,59 +4967,61 @@ export const learningPlans = {
                 "answer": "The original meaning"
               },
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What should writers remove?",
                 "options": [
-                  "cite ideas taken from sources",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "Minor details",
+                  "A previous decision",
+                  "A new location"
                 ],
-                "answer": "cite ideas taken from sources"
+                "answer": "Minor details"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "paraphrase meaning, not individual words",
-                  "A past habit",
-                  "A place name"
+                  "Integrated skills: research and summary",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "paraphrase meaning, not individual words"
+                "answer": "Integrated skills: research and summary"
               },
               {
-                "prompt": "paraphrase meaning, not individual words",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "cite ideas taken from sources",
-                  null,
-                  null
+                  "The main findings",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "cite ideas taken from sources",
-                "explanation": "paraphrasing and avoiding plagiarism"
+                "answer": "The main findings"
               },
               {
-                "prompt": "The findings suggest a link, not proof of cause.",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  null,
-                  "cite ideas taken from sources",
-                  null
+                  "paraphrasing and avoiding plagiarism",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "explanation": "paraphrasing and avoiding plagiarism"
+                "answer": "paraphrasing and avoiding plagiarism",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "cite ideas taken from sources",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "paraphrasing and avoiding plagiarism"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  "The team uses cite ideas taken from sources.",
-                  "The team not use cite ideas taken from sources.",
-                  "The team using cite ideas taken from sources."
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "answer": "The team uses cite ideas taken from sources.",
-                "explanation": "paraphrasing and avoiding plagiarism"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               }
             ]
           },
@@ -4887,45 +5031,48 @@ export const learningPlans = {
             "grammar": "idioms in context and figurative meaning",
             "grammarQuestions": [
               {
-                "prompt": "interpret idioms from context",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  "figurative phrases are not always literal",
-                  null,
-                  null
+                  "idioms in context and figurative meaning",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "answer": "figurative phrases are not always literal",
-                "explanation": "idioms in context and figurative meaning"
+                "answer": "idioms in context and figurative meaning",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
-                "prompt": "That experience was a turning point in my career.",
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "figurative phrases are not always literal",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "idioms in context and figurative meaning"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  null,
-                  "figurative phrases are not always literal",
-                  null
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "explanation": "idioms in context and figurative meaning"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "How can you demonstrate independent control of today's grammar?",
                 "options": [
-                  "The team uses figurative phrases are not always literal.",
-                  "The team not use figurative phrases are not always literal.",
-                  "The team using figurative phrases are not always literal."
+                  "Write an original sentence using it correctly",
+                  "Copy a sentence without understanding it",
+                  "Avoid using the structure"
                 ],
-                "answer": "The team uses figurative phrases are not always literal.",
-                "explanation": "idioms in context and figurative meaning"
+                "answer": "Write an original sentence using it correctly",
+                "explanation": "إنشاء مثال جديد يختبر قدرتك على استخدام القاعدة."
               }
             ],
             "reading": "For the project, receiving honest feedback was a turning point. It helped the team see the problem from a different perspective and avoid a costly mistake. Although the deadline was tight, they kept an eye on quality.",
-            "listening": "The first attempt was not successful, but it gave us valuable insight. We learned to keep an eye on the details and deal with obstacles early.",
+            "listening": "The speaker introduces advanced vocabulary: idioms and metaphor. One point highlighted is Receiving honest feedback. The speaker also refers to A costly mistake. Another detail is The deadline. The discussion concludes with The details.",
             "speakingLines": [
               "The main issue is receiving honest feedback.",
               "One important point is a costly mistake.",
@@ -4974,30 +5121,31 @@ export const learningPlans = {
             ],
             "listeningQuestions": [
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "figurative phrases are not always literal",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "Advanced vocabulary: idioms and metaphor",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "figurative phrases are not always literal"
+                "answer": "Advanced vocabulary: idioms and metaphor"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "interpret idioms from context",
-                  "A past habit",
-                  "A place name"
+                  "Receiving honest feedback",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "interpret idioms from context"
+                "answer": "Receiving honest feedback"
               },
               {
-                "prompt": "Which statement best matches the recording?",
+                "prompt": "Which detail is mentioned later in the recording?",
                 "options": [
-                  null,
-                  "The issue is impossible to solve",
-                  "No action is required"
-                ]
+                  "The deadline",
+                  "A weather forecast",
+                  "A personal address"
+                ],
+                "answer": "The deadline"
               }
             ],
             "reviewQuestions": [
@@ -5020,59 +5168,61 @@ export const learningPlans = {
                 "answer": "A costly mistake"
               },
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What was tight?",
                 "options": [
-                  "figurative phrases are not always literal",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "The deadline",
+                  "A previous decision",
+                  "A new location"
                 ],
-                "answer": "figurative phrases are not always literal"
+                "answer": "The deadline"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "interpret idioms from context",
-                  "A past habit",
-                  "A place name"
+                  "Advanced vocabulary: idioms and metaphor",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "interpret idioms from context"
+                "answer": "Advanced vocabulary: idioms and metaphor"
               },
               {
-                "prompt": "interpret idioms from context",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "figurative phrases are not always literal",
-                  null,
-                  null
+                  "Receiving honest feedback",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "figurative phrases are not always literal",
-                "explanation": "idioms in context and figurative meaning"
+                "answer": "Receiving honest feedback"
               },
               {
-                "prompt": "That experience was a turning point in my career.",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  null,
-                  "figurative phrases are not always literal",
-                  null
+                  "idioms in context and figurative meaning",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "explanation": "idioms in context and figurative meaning"
+                "answer": "idioms in context and figurative meaning",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "figurative phrases are not always literal",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "idioms in context and figurative meaning"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  "The team uses figurative phrases are not always literal.",
-                  "The team not use figurative phrases are not always literal.",
-                  "The team using figurative phrases are not always literal."
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "answer": "The team uses figurative phrases are not always literal.",
-                "explanation": "idioms in context and figurative meaning"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               }
             ]
           },
@@ -5082,45 +5232,48 @@ export const learningPlans = {
             "grammar": "tense consistency, agreement and sentence structure",
             "grammarQuestions": [
               {
-                "prompt": "keep tense consistent unless meaning changes",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  "subject and verb must agree",
-                  null,
-                  null
+                  "tense consistency, agreement and sentence structure",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "answer": "subject and verb must agree",
-                "explanation": "tense consistency, agreement and sentence structure"
+                "answer": "tense consistency, agreement and sentence structure",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
-                "prompt": "The results were clear, although one detail was missing.",
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "subject and verb must agree",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "tense consistency, agreement and sentence structure"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  null,
-                  "subject and verb must agree",
-                  null
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "explanation": "tense consistency, agreement and sentence structure"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "How can you demonstrate independent control of today's grammar?",
                 "options": [
-                  "The team uses subject and verb must agree.",
-                  "The team not use subject and verb must agree.",
-                  "The team using subject and verb must agree."
+                  "Write an original sentence using it correctly",
+                  "Copy a sentence without understanding it",
+                  "Avoid using the structure"
                 ],
-                "answer": "The team uses subject and verb must agree.",
-                "explanation": "tense consistency, agreement and sentence structure"
+                "answer": "Write an original sentence using it correctly",
+                "explanation": "إنشاء مثال جديد يختبر قدرتك على استخدام القاعدة."
               }
             ],
             "reading": "The editor revised the article because several sentences shifted between past and present without a clear reason. She also corrected subject-verb agreement and replaced vague expressions with precise language. The revised version was easier to follow.",
-            "listening": "Careful proofreading helps writers notice missing articles, incorrect verb forms and unclear references. Reading a text aloud can reveal awkward sentence structure.",
+            "listening": "The speaker introduces mixed grammar and error correction. One point highlighted is Tense shifts and language errors. The speaker also refers to Subject-verb agreement. Another detail is Vague expressions. The discussion concludes with Awkward sentence structure.",
             "speakingLines": [
               "The main issue is tense shifts and language errors.",
               "One important point is subject-verb agreement.",
@@ -5169,30 +5322,31 @@ export const learningPlans = {
             ],
             "listeningQuestions": [
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "subject and verb must agree",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "Mixed grammar and error correction",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "subject and verb must agree"
+                "answer": "Mixed grammar and error correction"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "keep tense consistent unless meaning changes",
-                  "A past habit",
-                  "A place name"
+                  "Tense shifts and language errors",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "keep tense consistent unless meaning changes"
+                "answer": "Tense shifts and language errors"
               },
               {
-                "prompt": "Which statement best matches the recording?",
+                "prompt": "Which detail is mentioned later in the recording?",
                 "options": [
-                  null,
-                  "The issue is impossible to solve",
-                  "No action is required"
-                ]
+                  "Vague expressions",
+                  "A weather forecast",
+                  "A personal address"
+                ],
+                "answer": "Vague expressions"
               }
             ],
             "reviewQuestions": [
@@ -5215,59 +5369,61 @@ export const learningPlans = {
                 "answer": "Subject-verb agreement"
               },
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What did she replace?",
                 "options": [
-                  "subject and verb must agree",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "Vague expressions",
+                  "A previous decision",
+                  "A new location"
                 ],
-                "answer": "subject and verb must agree"
+                "answer": "Vague expressions"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "keep tense consistent unless meaning changes",
-                  "A past habit",
-                  "A place name"
+                  "Mixed grammar and error correction",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "keep tense consistent unless meaning changes"
+                "answer": "Mixed grammar and error correction"
               },
               {
-                "prompt": "keep tense consistent unless meaning changes",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "subject and verb must agree",
-                  null,
-                  null
+                  "Tense shifts and language errors",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "subject and verb must agree",
-                "explanation": "tense consistency, agreement and sentence structure"
+                "answer": "Tense shifts and language errors"
               },
               {
-                "prompt": "The results were clear, although one detail was missing.",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  null,
-                  "subject and verb must agree",
-                  null
+                  "tense consistency, agreement and sentence structure",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "explanation": "tense consistency, agreement and sentence structure"
+                "answer": "tense consistency, agreement and sentence structure",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "subject and verb must agree",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "tense consistency, agreement and sentence structure"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  "The team uses subject and verb must agree.",
-                  "The team not use subject and verb must agree.",
-                  "The team using subject and verb must agree."
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "answer": "The team uses subject and verb must agree.",
-                "explanation": "tense consistency, agreement and sentence structure"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               }
             ]
           },
@@ -5277,45 +5433,48 @@ export const learningPlans = {
             "grammar": "integrated B2 grammar and communication",
             "grammarQuestions": [
               {
-                "prompt": "review grammar in meaningful contexts",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  "reflect on recurring errors",
-                  null,
-                  null
+                  "integrated B2 grammar and communication",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "answer": "reflect on recurring errors",
-                "explanation": "integrated B2 grammar and communication"
+                "answer": "integrated B2 grammar and communication",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
-                "prompt": "My next goal is to use a wider range of linking expressions.",
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "reflect on recurring errors",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "integrated B2 grammar and communication"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  null,
-                  "reflect on recurring errors",
-                  null
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "explanation": "integrated B2 grammar and communication"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "How can you demonstrate independent control of today's grammar?",
                 "options": [
-                  "The team uses reflect on recurring errors.",
-                  "The team not use reflect on recurring errors.",
-                  "The team using reflect on recurring errors."
+                  "Write an original sentence using it correctly",
+                  "Copy a sentence without understanding it",
+                  "Avoid using the structure"
                 ],
-                "answer": "The team uses reflect on recurring errors.",
-                "explanation": "integrated B2 grammar and communication"
+                "answer": "Write an original sentence using it correctly",
+                "explanation": "إنشاء مثال جديد يختبر قدرتك على استخدام القاعدة."
               }
             ],
             "reading": "A successful language learner combines regular practice with reflection. After completing a task, the learner identifies what was effective, notices recurring errors and chooses a specific goal for the next session. Progress becomes clearer when evidence is collected over time.",
-            "listening": "Before the assessment, review your notes and practise listening for key ideas. During the speaking task, organise your answer, support opinions with reasons and use a range of structures accurately.",
+            "listening": "The speaker introduces b2 mock assessment and reflection. One point highlighted is Practice and reflection. The speaker also refers to What was effective. Another detail is By collecting evidence over time. The discussion concludes with Opinions.",
             "speakingLines": [
               "The main issue is practice and reflection.",
               "One important point is what was effective.",
@@ -5364,30 +5523,31 @@ export const learningPlans = {
             ],
             "listeningQuestions": [
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "reflect on recurring errors",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "B2 mock assessment and reflection",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "reflect on recurring errors"
+                "answer": "B2 mock assessment and reflection"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "review grammar in meaningful contexts",
-                  "A past habit",
-                  "A place name"
+                  "Practice and reflection",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "review grammar in meaningful contexts"
+                "answer": "Practice and reflection"
               },
               {
-                "prompt": "Which statement best matches the recording?",
+                "prompt": "Which detail is mentioned later in the recording?",
                 "options": [
-                  null,
-                  "The issue is impossible to solve",
-                  "No action is required"
-                ]
+                  "By collecting evidence over time",
+                  "A weather forecast",
+                  "A personal address"
+                ],
+                "answer": "By collecting evidence over time"
               }
             ],
             "reviewQuestions": [
@@ -5410,59 +5570,262 @@ export const learningPlans = {
                 "answer": "What was effective"
               },
               {
-                "prompt": "What is the main point in the recording?",
+                "prompt": "How does progress become clearer?",
                 "options": [
-                  "reflect on recurring errors",
-                  "The speaker rejects the idea",
-                  "The speaker changes the subject"
+                  "By collecting evidence over time",
+                  "A previous decision",
+                  "A new location"
                 ],
-                "answer": "reflect on recurring errors"
+                "answer": "By collecting evidence over time"
               },
               {
-                "prompt": "Which expression is mentioned in the lesson focus?",
+                "prompt": "What topic does the speaker introduce?",
                 "options": [
-                  "review grammar in meaningful contexts",
-                  "A past habit",
-                  "A place name"
+                  "B2 mock assessment and reflection",
+                  "A sports result",
+                  "A travel advertisement"
                 ],
-                "answer": "review grammar in meaningful contexts"
+                "answer": "B2 mock assessment and reflection"
               },
               {
-                "prompt": "review grammar in meaningful contexts",
+                "prompt": "Which point does the speaker highlight?",
                 "options": [
-                  "reflect on recurring errors",
-                  null,
-                  null
+                  "Practice and reflection",
+                  "An unrelated event",
+                  "A different subject"
                 ],
-                "answer": "reflect on recurring errors",
-                "explanation": "integrated B2 grammar and communication"
+                "answer": "Practice and reflection"
               },
               {
-                "prompt": "My next goal is to use a wider range of linking expressions.",
+                "prompt": "Which grammar focus is being practised in this lesson?",
                 "options": [
-                  null,
-                  "reflect on recurring errors",
-                  null
+                  "integrated B2 grammar and communication",
+                  "Unrelated vocabulary practice",
+                  "Pronunciation only"
                 ],
-                "explanation": "integrated B2 grammar and communication"
+                "answer": "integrated B2 grammar and communication",
+                "explanation": "هذا هو محور القاعدة المحدد لهذا الدرس."
               },
               {
+                "prompt": "What should guide your choice of this structure?",
                 "options": [
-                  null,
-                  "reflect on recurring errors",
-                  null
+                  "The meaning and context of the sentence",
+                  "The length of the word only",
+                  "The first option you see"
                 ],
-                "explanation": "integrated B2 grammar and communication"
+                "answer": "The meaning and context of the sentence",
+                "explanation": "اختيار التراكيب في مستوى B2 يعتمد على المعنى والسياق."
               },
               {
-                "prompt": "Which sentence best demonstrates the target structure?",
+                "prompt": "What is the best way to check whether you have used the target structure accurately?",
                 "options": [
-                  "The team uses reflect on recurring errors.",
-                  "The team not use reflect on recurring errors.",
-                  "The team using reflect on recurring errors."
+                  "Read the complete sentence and check its meaning",
+                  "Ignore the subject and tense",
+                  "Choose a form without reading"
                 ],
-                "answer": "The team uses reflect on recurring errors.",
-                "explanation": "integrated B2 grammar and communication"
+                "answer": "Read the complete sentence and check its meaning",
+                "explanation": "راجع الجملة كاملة وتحقق من توافق الصيغة مع المعنى."
+              }
+            ]
+          },
+          {
+            "title": "B2 final integrated challenge",
+            "words": "synthesise (يلخص ويربط) · evaluate (يقيّم) · justify (يبرر) · coherent (مترابط) · refine (يحسّن)",
+            "grammar": "ادمج التراكيب التي تعلمتها خلال المسار: الأزمنة المتقدمة، الشرط، المبني للمجهول، الجمل الموصولة، أدوات الربط، الأفعال الناقصة، والتعبير عن الرأي. اختر التركيب وفق المعنى والسياق، وراجع الدقة والاتساق.",
+            "reading": "A regional education centre introduced a mentoring programme to help adult learners improve their digital skills. During the first six months, participants attended practical workshops and received individual feedback. Although some learners initially lacked confidence, most became more independent after completing real-world tasks. The evaluation found that regular support was more effective than occasional lectures. The centre now plans to expand the programme, provided that sufficient funding is available. Its next priority is to measure long-term outcomes rather than relying only on attendance figures.",
+            "listening": "The centre reviewed its mentoring programme after six months. The evaluation suggested that practical workshops and individual feedback had helped learners become more independent. However, the team noted that attendance alone could not demonstrate long-term success. They recommended tracking how confidently participants use digital tools in everyday situations.",
+            "speakingLines": [
+              "The strongest evidence comes from the evaluation results.",
+              "Although the programme was effective, further measurement is needed.",
+              "I would recommend expanding it if sufficient funding were available."
+            ],
+            "speak": "قدّم عرضًا شفهيًا من دقيقتين إلى ثلاث دقائق: لخّص المشكلة، قيّم الحل، اذكر دليلًا، اعرض قيدًا أو وجهة نظر مخالفة، ثم قدم توصية مبررة.",
+            "task": "اكتب مقالًا من 180–220 كلمة تقيّم فيه برنامجًا تعليميًا أو مبادرة مجتمعية. استخدم مقدمة واضحة، حجتين مدعومتين، وجهة نظر مخالفة، وخاتمة متوازنة.",
+            "check": "راجع فقرتك وحدد مثالًا واحدًا على تركيب متقدم، وأداة ربط، وجملة تعبر عن احتمال أو نتيجة.",
+            "readingQuestions": [
+              {
+                "prompt": "What was the programme designed to improve?",
+                "options": [
+                  "Adult learners' digital skills",
+                  "Children's sports performance",
+                  "The centre's transport system"
+                ],
+                "answer": "Adult learners' digital skills"
+              },
+              {
+                "prompt": "What helped learners become more independent?",
+                "options": [
+                  "Regular practical support and feedback",
+                  "Occasional lectures only",
+                  "Attendance without activities"
+                ],
+                "answer": "Regular practical support and feedback"
+              },
+              {
+                "prompt": "What does the centre want to measure next?",
+                "options": [
+                  "Long-term outcomes",
+                  "The number of posters",
+                  "The length of each workshop"
+                ],
+                "answer": "Long-term outcomes"
+              },
+              {
+                "prompt": "What condition is attached to expanding the programme?",
+                "options": [
+                  "Sufficient funding",
+                  "A new building in another city",
+                  "Fewer participants"
+                ],
+                "answer": "Sufficient funding"
+              }
+            ],
+            "listeningQuestions": [
+              {
+                "prompt": "What did the team review?",
+                "options": [
+                  "The mentoring programme",
+                  "A sports competition",
+                  "A transport service"
+                ],
+                "answer": "The mentoring programme"
+              },
+              {
+                "prompt": "What could not demonstrate long-term success on its own?",
+                "options": [
+                  "Attendance figures",
+                  "Individual feedback",
+                  "Practical workshops"
+                ],
+                "answer": "Attendance figures"
+              },
+              {
+                "prompt": "What did the team recommend tracking?",
+                "options": [
+                  "How confidently participants use digital tools",
+                  "How many rooms the centre has",
+                  "How long the lectures last"
+                ],
+                "answer": "How confidently participants use digital tools"
+              }
+            ],
+            "grammarQuestions": [
+              {
+                "prompt": "Which sentence expresses a condition for a future plan?",
+                "options": [
+                  "The centre will expand if funding is available.",
+                  "The centre expanded yesterday.",
+                  "The centre is larger than before."
+                ],
+                "answer": "The centre will expand if funding is available.",
+                "explanation": "نستخدم الشرط الأول لشرط محتمل في المستقبل."
+              },
+              {
+                "prompt": "Which phrase introduces a contrast?",
+                "options": [
+                  "Although the programme was effective",
+                  "Because the programme was effective",
+                  "For example the programme"
+                ],
+                "answer": "Although the programme was effective",
+                "explanation": "Although تقدم جملة تنازلية تبين التباين."
+              },
+              {
+                "prompt": "Which sentence uses the passive voice?",
+                "options": [
+                  "The programme was evaluated after six months.",
+                  "The team evaluates the programme.",
+                  "Learners attend workshops."
+                ],
+                "answer": "The programme was evaluated after six months.",
+                "explanation": "was evaluated مبني للمجهول."
+              },
+              {
+                "prompt": "Which expression gives a recommendation?",
+                "options": [
+                  "I would recommend expanding it.",
+                  "It was expanded last year.",
+                  "It is located nearby."
+                ],
+                "answer": "I would recommend expanding it.",
+                "explanation": "I would recommend صيغة مهذبة لتقديم توصية."
+              }
+            ],
+            "reviewQuestions": [
+              {
+                "prompt": "What was the programme designed to improve?",
+                "options": [
+                  "Adult learners' digital skills",
+                  "Children's sports performance",
+                  "The centre's transport system"
+                ],
+                "answer": "Adult learners' digital skills"
+              },
+              {
+                "prompt": "What helped learners become more independent?",
+                "options": [
+                  "Regular practical support and feedback",
+                  "Occasional lectures only",
+                  "Attendance without activities"
+                ],
+                "answer": "Regular practical support and feedback"
+              },
+              {
+                "prompt": "What does the centre want to measure next?",
+                "options": [
+                  "Long-term outcomes",
+                  "The number of posters",
+                  "The length of each workshop"
+                ],
+                "answer": "Long-term outcomes"
+              },
+              {
+                "prompt": "What did the team review?",
+                "options": [
+                  "The mentoring programme",
+                  "A sports competition",
+                  "A transport service"
+                ],
+                "answer": "The mentoring programme"
+              },
+              {
+                "prompt": "What could not demonstrate long-term success on its own?",
+                "options": [
+                  "Attendance figures",
+                  "Individual feedback",
+                  "Practical workshops"
+                ],
+                "answer": "Attendance figures"
+              },
+              {
+                "prompt": "Which sentence expresses a condition for a future plan?",
+                "options": [
+                  "The centre will expand if funding is available.",
+                  "The centre expanded yesterday.",
+                  "The centre is larger than before."
+                ],
+                "answer": "The centre will expand if funding is available.",
+                "explanation": "نستخدم الشرط الأول لشرط محتمل في المستقبل."
+              },
+              {
+                "prompt": "Which phrase introduces a contrast?",
+                "options": [
+                  "Although the programme was effective",
+                  "Because the programme was effective",
+                  "For example the programme"
+                ],
+                "answer": "Although the programme was effective",
+                "explanation": "Although تقدم جملة تنازلية تبين التباين."
+              },
+              {
+                "prompt": "Which sentence uses the passive voice?",
+                "options": [
+                  "The programme was evaluated after six months.",
+                  "The team evaluates the programme.",
+                  "Learners attend workshops."
+                ],
+                "answer": "The programme was evaluated after six months.",
+                "explanation": "was evaluated مبني للمجهول."
               }
             ]
           }
