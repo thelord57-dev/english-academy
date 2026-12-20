@@ -1,5 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { learningPlans } from "./curriculum.js?v=week1-assessment-20261220";
+import { learningPlans } from "./curriculum.js?v=ahmed-b2-28day-20261220";
 
 // Isolate all new learning records from the archived curriculum.
 const PLAN_VERSION = "foundation-v2";
@@ -473,7 +473,7 @@ async function renderLearningPlan(planId, studentId, uid, parentUid) {
           ["Which sentence describes a finished time?",["I have visited London.","I visited London last year."],"I visited London last year.","last year وقت ماضٍ محدد ومنتهٍ؛ نستخدم past simple."]
         ]}
       };
-      const set=sets[lesson.title];
+      const set=sets[lesson.title] || (Array.isArray(lesson.grammarQuestions) && lesson.grammarQuestions.length ? {title:lesson.title,slides:[[lesson.title,`<p>${escapeHtml(lesson.grammar)}</p><p class="station-tip">اقرأ القاعدة، ثم أكمل التدريبات التطبيقية.</p>`]],drills:lesson.grammarQuestions.map(q=>[q.prompt,q.options,q.answer,q.explanation||lesson.grammar])} : null);
       if(set){const n=set.slides.length,di=grammarSlideIndex-n,isDrill=di>=0,d=isDrill?set.drills[di]:null,total=n+set.drills.length,slide=isDrill?null:set.slides[grammarSlideIndex];var grammarCorrectAnswer=isDrill?d[2]:null,grammarExplanation=isDrill?d[3]:"",grammarExampleToRead=slide?.[2]||"",grammarTotalSlides=total;
         body=`<div class="grammar-learning-card grammar-slide-card"><div class="grammar-slide-meta"><span>الشريحة ${grammarSlideIndex+1} من ${total}</span><span>${isDrill?"تدرب بنفسك":"افهم القاعدة"}</span></div><div class="grammar-slide-progress"><i style="width:${((grammarSlideIndex+1)/total)*100}%"></i></div><section class="grammar-slide-content">${isDrill?`<span class="grammar-kicker">تدريب ${di+1} من ${set.drills.length}</span><h3 dir="ltr">${escapeHtml(d[0])}</h3><div class="grammar-options">${d[1].map(o=>`<button type="button" class="grammar-option" data-answer="${escapeHtml(o)}">${escapeHtml(o)}</button>`).join("")}</div><div id="grammar-feedback" aria-live="polite"></div>`:`<span class="grammar-kicker">${escapeHtml(set.title)}</span><h3>${escapeHtml(slide[0])}</h3><div class="grammar-slide-explanation">${slide[1]}</div>${slide[2]?`<button type="button" id="grammar-say-example" class="learning-listen">🔊 استمع إلى المثال</button>`:""}`}</section><div class="grammar-slide-controls"><button type="button" id="grammar-slide-prev" class="learning-secondary" ${grammarSlideIndex===0?"disabled":""}>السابق</button><button type="button" id="grammar-slide-next" class="learning-complete" ${isDrill?"disabled":""}>${grammarSlideIndex===total-1?"إنهاء القاعدة ✓":"التالي ←"}</button></div></div>`;
       }else{body=`<div class="grammar-learning-card"><p>${escapeHtml(lesson.grammar)}</p><p class="station-tip">لم تُجهز هذه القاعدة بعد بشرائح وأمثلة وتدريبات معتمدة؛ لذلك لن تُحتسب مكتملة.</p></div>`;var grammarCorrectAnswer=null,grammarExplanation="",grammarExampleToRead="",grammarTotalSlides=0;}
@@ -841,7 +841,8 @@ async function loadStudentSpace(user) {
     }
 
     const profile = profileSnap.data();
-    await renderLearningPlan(account.planId || account.studentId, account.studentId, user.uid, account.parentUid);
+    const selectedPlanId = account.planId || (String(profile.cefrLevel || "").toUpperCase() === "B2" ? "ahmed" : account.studentId);
+    await renderLearningPlan(selectedPlanId, account.studentId, user.uid, account.parentUid);
 
     document.getElementById("student-greeting").textContent =
       "مرحبًا يا " + (profile.name || "طالبنا المبدع");
