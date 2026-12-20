@@ -175,4 +175,5299 @@ export const learningPlans = {
       ]}
     ]
   }
+  ahmed: {
+    "level": "B2",
+    "target": "مسار B2 مستقل لمدة 28 يومًا: تطوير الدقة والطلاقة والقراءة التحليلية والاستماع والكتابة الأكاديمية والتواصل",
+    "weeks": [
+      {
+        "title": "الأسبوع 1: التواصل المتقدم",
+        "focus": "الدقة والتراكيب المتقدمة",
+        "days": [
+          {
+            "title": "Advanced present perfect",
+            "words": "experience (خبرة) · achievement (إنجاز) · ongoing (مستمر) · evidence (دليل)",
+            "grammar": "present perfect simple vs continuous",
+            "grammarQuestions": [
+              {
+                "prompt": "since + starting point",
+                "options": [
+                  "for + duration",
+                  null,
+                  null
+                ],
+                "answer": "for + duration",
+                "explanation": "present perfect simple vs continuous"
+              },
+              {
+                "prompt": "I have been studying English for two years.",
+                "options": [
+                  null,
+                  "for + duration",
+                  null
+                ],
+                "explanation": "present perfect simple vs continuous"
+              },
+              {
+                "options": [
+                  null,
+                  "for + duration",
+                  null
+                ],
+                "explanation": "present perfect simple vs continuous"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses for + duration.",
+                  "The team not use for + duration.",
+                  "The team using for + duration."
+                ],
+                "answer": "The team uses for + duration.",
+                "explanation": "present perfect simple vs continuous"
+              }
+            ],
+            "reading": "Maha has been researching urban gardens for three months. She has interviewed residents, compared planting methods and collected photographs. She has already published a short report, but she has not finished evaluating the results. Her work shows how a small community project can create lasting change.",
+            "listening": "I have been working on a community project since October. I have interviewed six residents and collected their suggestions. I have not written the final report yet.",
+            "speakingLines": [
+              "The main issue is three months.",
+              "One important point is a short report.",
+              "I would argue that evaluating the results."
+            ],
+            "speak": "ناقش موضوع \"Advanced present perfect\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
+            "task": "اكتب فقرة من 120–150 كلمة حول \"Advanced present perfect\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+            "check": "اشرح باختصار متى تستخدم القاعدة التالية: present perfect simple vs continuous.",
+            "readingQuestions": [
+              {
+                "prompt": "How long has Maha been researching?",
+                "options": [
+                  "Three months",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "Three months"
+              },
+              {
+                "prompt": "What has she already published?",
+                "options": [
+                  "A short report",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "A short report"
+              },
+              {
+                "prompt": "What has she not finished?",
+                "options": [
+                  "Evaluating the results",
+                  "A previous decision",
+                  "A new location"
+                ],
+                "answer": "Evaluating the results"
+              },
+              {
+                "prompt": "What can the project create?",
+                "options": [
+                  "Lasting change",
+                  "A personal preference",
+                  "An unrelated event"
+                ],
+                "answer": "Lasting change"
+              }
+            ],
+            "listeningQuestions": [
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "for + duration",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "for + duration"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "since + starting point",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "since + starting point"
+              },
+              {
+                "prompt": "Which statement best matches the recording?",
+                "options": [
+                  null,
+                  "The issue is impossible to solve",
+                  "No action is required"
+                ]
+              }
+            ],
+            "reviewQuestions": [
+              {
+                "prompt": "How long has Maha been researching?",
+                "options": [
+                  "Three months",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "Three months"
+              },
+              {
+                "prompt": "What has she already published?",
+                "options": [
+                  "A short report",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "A short report"
+              },
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "for + duration",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "for + duration"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "since + starting point",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "since + starting point"
+              },
+              {
+                "prompt": "since + starting point",
+                "options": [
+                  "for + duration",
+                  null,
+                  null
+                ],
+                "answer": "for + duration",
+                "explanation": "present perfect simple vs continuous"
+              },
+              {
+                "prompt": "I have been studying English for two years.",
+                "options": [
+                  null,
+                  "for + duration",
+                  null
+                ],
+                "explanation": "present perfect simple vs continuous"
+              },
+              {
+                "options": [
+                  null,
+                  "for + duration",
+                  null
+                ],
+                "explanation": "present perfect simple vs continuous"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses for + duration.",
+                  "The team not use for + duration.",
+                  "The team using for + duration."
+                ],
+                "answer": "The team uses for + duration.",
+                "explanation": "present perfect simple vs continuous"
+              }
+            ]
+          },
+          {
+            "title": "Narrative tenses",
+            "words": "incident (حادثة) · witness (شاهد) · sequence (تسلسل) · unexpected (غير متوقع)",
+            "grammar": "past simple, past continuous and past perfect",
+            "grammarQuestions": [
+              {
+                "prompt": "past perfect shows earlier past",
+                "options": [
+                  "past continuous shows background action",
+                  null,
+                  null
+                ],
+                "answer": "past continuous shows background action",
+                "explanation": "past simple, past continuous and past perfect"
+              },
+              {
+                "prompt": "The train had left before we arrived.",
+                "options": [
+                  null,
+                  "past continuous shows background action",
+                  null
+                ],
+                "explanation": "past simple, past continuous and past perfect"
+              },
+              {
+                "options": [
+                  null,
+                  "past continuous shows background action",
+                  null
+                ],
+                "explanation": "past simple, past continuous and past perfect"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses past continuous shows background action.",
+                  "The team not use past continuous shows background action.",
+                  "The team using past continuous shows background action."
+                ],
+                "answer": "The team uses past continuous shows background action.",
+                "explanation": "past simple, past continuous and past perfect"
+              }
+            ],
+            "reading": "When the museum guide arrived, the visitors had already gathered in the entrance hall. A technician was checking the sound system when the lights suddenly went out. Nobody panicked because the staff had prepared an emergency plan.",
+            "listening": "I was waiting outside when the announcement began. The doors had been closed before I reached the entrance, so I asked a member of staff for help.",
+            "speakingLines": [
+              "The main issue is in the entrance hall.",
+              "One important point is the sound system.",
+              "I would argue that they went out."
+            ],
+            "speak": "ناقش موضوع \"Narrative tenses\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
+            "task": "اكتب فقرة من 120–150 كلمة حول \"Narrative tenses\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+            "check": "اشرح باختصار متى تستخدم القاعدة التالية: past simple, past continuous and past perfect.",
+            "readingQuestions": [
+              {
+                "prompt": "Where had the visitors gathered?",
+                "options": [
+                  "In the entrance hall",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "In the entrance hall"
+              },
+              {
+                "prompt": "What was the technician checking?",
+                "options": [
+                  "The sound system",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "The sound system"
+              },
+              {
+                "prompt": "What happened to the lights?",
+                "options": [
+                  "They went out",
+                  "A previous decision",
+                  "A new location"
+                ],
+                "answer": "They went out"
+              },
+              {
+                "prompt": "Why did nobody panic?",
+                "options": [
+                  "The staff had prepared a plan",
+                  "A personal preference",
+                  "An unrelated event"
+                ],
+                "answer": "The staff had prepared a plan"
+              }
+            ],
+            "listeningQuestions": [
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "past continuous shows background action",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "past continuous shows background action"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "past perfect shows earlier past",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "past perfect shows earlier past"
+              },
+              {
+                "prompt": "Which statement best matches the recording?",
+                "options": [
+                  null,
+                  "The issue is impossible to solve",
+                  "No action is required"
+                ]
+              }
+            ],
+            "reviewQuestions": [
+              {
+                "prompt": "Where had the visitors gathered?",
+                "options": [
+                  "In the entrance hall",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "In the entrance hall"
+              },
+              {
+                "prompt": "What was the technician checking?",
+                "options": [
+                  "The sound system",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "The sound system"
+              },
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "past continuous shows background action",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "past continuous shows background action"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "past perfect shows earlier past",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "past perfect shows earlier past"
+              },
+              {
+                "prompt": "past perfect shows earlier past",
+                "options": [
+                  "past continuous shows background action",
+                  null,
+                  null
+                ],
+                "answer": "past continuous shows background action",
+                "explanation": "past simple, past continuous and past perfect"
+              },
+              {
+                "prompt": "The train had left before we arrived.",
+                "options": [
+                  null,
+                  "past continuous shows background action",
+                  null
+                ],
+                "explanation": "past simple, past continuous and past perfect"
+              },
+              {
+                "options": [
+                  null,
+                  "past continuous shows background action",
+                  null
+                ],
+                "explanation": "past simple, past continuous and past perfect"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses past continuous shows background action.",
+                  "The team not use past continuous shows background action.",
+                  "The team using past continuous shows background action."
+                ],
+                "answer": "The team uses past continuous shows background action.",
+                "explanation": "past simple, past continuous and past perfect"
+              }
+            ]
+          },
+          {
+            "title": "Future probability and plans",
+            "words": "forecast (توقع) · deadline (موعد نهائي) · arrangement (ترتيب) · possibility (احتمال)",
+            "grammar": "will, going to, present continuous and future continuous",
+            "grammarQuestions": [
+              {
+                "prompt": "future perfect = completed before future time",
+                "options": [
+                  "may expresses possibility",
+                  null,
+                  null
+                ],
+                "answer": "may expresses possibility",
+                "explanation": "will, going to, present continuous and future continuous"
+              },
+              {
+                "prompt": "By June, I will have completed the course.",
+                "options": [
+                  null,
+                  "may expresses possibility",
+                  null
+                ],
+                "explanation": "will, going to, present continuous and future continuous"
+              },
+              {
+                "options": [
+                  null,
+                  "may expresses possibility",
+                  null
+                ],
+                "explanation": "will, going to, present continuous and future continuous"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses may expresses possibility.",
+                  "The team not use may expresses possibility.",
+                  "The team using may expresses possibility."
+                ],
+                "answer": "The team uses may expresses possibility.",
+                "explanation": "will, going to, present continuous and future continuous"
+              }
+            ],
+            "reading": "The research team is meeting the director on Tuesday. They are going to present their findings, and they expect the new system will reduce waiting times. By the end of the month, they will have completed the first stage.",
+            "listening": "We are meeting our tutor tomorrow. We may change the schedule if the data arrives late, but we will have finished the first draft by Friday.",
+            "speakingLines": [
+              "The main issue is on tuesday.",
+              "One important point is their findings.",
+              "I would argue that waiting times."
+            ],
+            "speak": "ناقش موضوع \"Future probability and plans\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
+            "task": "اكتب فقرة من 120–150 كلمة حول \"Future probability and plans\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+            "check": "اشرح باختصار متى تستخدم القاعدة التالية: will, going to, present continuous and future continuous.",
+            "readingQuestions": [
+              {
+                "prompt": "When is the team meeting the director?",
+                "options": [
+                  "On Tuesday",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "On Tuesday"
+              },
+              {
+                "prompt": "What are they going to present?",
+                "options": [
+                  "Their findings",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "Their findings"
+              },
+              {
+                "prompt": "What may the new system reduce?",
+                "options": [
+                  "Waiting times",
+                  "A previous decision",
+                  "A new location"
+                ],
+                "answer": "Waiting times"
+              },
+              {
+                "prompt": "What will they have completed by month end?",
+                "options": [
+                  "The first stage",
+                  "A personal preference",
+                  "An unrelated event"
+                ],
+                "answer": "The first stage"
+              }
+            ],
+            "listeningQuestions": [
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "may expresses possibility",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "may expresses possibility"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "future perfect = completed before future time",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "future perfect = completed before future time"
+              },
+              {
+                "prompt": "Which statement best matches the recording?",
+                "options": [
+                  null,
+                  "The issue is impossible to solve",
+                  "No action is required"
+                ]
+              }
+            ],
+            "reviewQuestions": [
+              {
+                "prompt": "When is the team meeting the director?",
+                "options": [
+                  "On Tuesday",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "On Tuesday"
+              },
+              {
+                "prompt": "What are they going to present?",
+                "options": [
+                  "Their findings",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "Their findings"
+              },
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "may expresses possibility",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "may expresses possibility"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "future perfect = completed before future time",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "future perfect = completed before future time"
+              },
+              {
+                "prompt": "future perfect = completed before future time",
+                "options": [
+                  "may expresses possibility",
+                  null,
+                  null
+                ],
+                "answer": "may expresses possibility",
+                "explanation": "will, going to, present continuous and future continuous"
+              },
+              {
+                "prompt": "By June, I will have completed the course.",
+                "options": [
+                  null,
+                  "may expresses possibility",
+                  null
+                ],
+                "explanation": "will, going to, present continuous and future continuous"
+              },
+              {
+                "options": [
+                  null,
+                  "may expresses possibility",
+                  null
+                ],
+                "explanation": "will, going to, present continuous and future continuous"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses may expresses possibility.",
+                  "The team not use may expresses possibility.",
+                  "The team using may expresses possibility."
+                ],
+                "answer": "The team uses may expresses possibility.",
+                "explanation": "will, going to, present continuous and future continuous"
+              }
+            ]
+          },
+          {
+            "title": "Conditionals review",
+            "words": "consequence (نتيجة) · alternative (بديل) · regret (ندم) · outcome (حصيلة)",
+            "grammar": "zero, first, second and third conditionals",
+            "grammarQuestions": [
+              {
+                "prompt": "third conditional = unreal past result",
+                "options": [
+                  "second conditional = unreal present",
+                  null,
+                  null
+                ],
+                "answer": "second conditional = unreal present",
+                "explanation": "zero, first, second and third conditionals"
+              },
+              {
+                "prompt": "If I had checked, I would have noticed the error.",
+                "options": [
+                  null,
+                  "second conditional = unreal present",
+                  null
+                ],
+                "explanation": "zero, first, second and third conditionals"
+              },
+              {
+                "options": [
+                  null,
+                  "second conditional = unreal present",
+                  null
+                ],
+                "explanation": "zero, first, second and third conditionals"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses second conditional = unreal present.",
+                  "The team not use second conditional = unreal present.",
+                  "The team using second conditional = unreal present."
+                ],
+                "answer": "The team uses second conditional = unreal present.",
+                "explanation": "zero, first, second and third conditionals"
+              }
+            ],
+            "reading": "A school introduced a recycling programme after students suggested ways to reduce waste. If everyone separates materials correctly, the school will send less rubbish to landfill. If the building had more space, it would include a larger sorting area.",
+            "listening": "If our school had introduced recycling earlier, we would have saved more materials. If students take part regularly, the programme will become more effective.",
+            "speakingLines": [
+              "The main issue is students suggested ways to reduce waste.",
+              "One important point is less rubbish goes to landfill.",
+              "I would argue that a larger sorting area."
+            ],
+            "speak": "ناقش موضوع \"Conditionals review\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
+            "task": "اكتب فقرة من 120–150 كلمة حول \"Conditionals review\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+            "check": "اشرح باختصار متى تستخدم القاعدة التالية: zero, first, second and third conditionals.",
+            "readingQuestions": [
+              {
+                "prompt": "Why did the school introduce the programme?",
+                "options": [
+                  "Students suggested ways to reduce waste",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "Students suggested ways to reduce waste"
+              },
+              {
+                "prompt": "What happens if everyone separates materials?",
+                "options": [
+                  "Less rubbish goes to landfill",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "Less rubbish goes to landfill"
+              },
+              {
+                "prompt": "What would the building include with more space?",
+                "options": [
+                  "A larger sorting area",
+                  "A previous decision",
+                  "A new location"
+                ],
+                "answer": "A larger sorting area"
+              },
+              {
+                "prompt": "What makes the programme more effective?",
+                "options": [
+                  "Regular participation",
+                  "A personal preference",
+                  "An unrelated event"
+                ],
+                "answer": "Regular participation"
+              }
+            ],
+            "listeningQuestions": [
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "second conditional = unreal present",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "second conditional = unreal present"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "third conditional = unreal past result",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "third conditional = unreal past result"
+              },
+              {
+                "prompt": "Which statement best matches the recording?",
+                "options": [
+                  null,
+                  "The issue is impossible to solve",
+                  "No action is required"
+                ]
+              }
+            ],
+            "reviewQuestions": [
+              {
+                "prompt": "Why did the school introduce the programme?",
+                "options": [
+                  "Students suggested ways to reduce waste",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "Students suggested ways to reduce waste"
+              },
+              {
+                "prompt": "What happens if everyone separates materials?",
+                "options": [
+                  "Less rubbish goes to landfill",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "Less rubbish goes to landfill"
+              },
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "second conditional = unreal present",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "second conditional = unreal present"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "third conditional = unreal past result",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "third conditional = unreal past result"
+              },
+              {
+                "prompt": "third conditional = unreal past result",
+                "options": [
+                  "second conditional = unreal present",
+                  null,
+                  null
+                ],
+                "answer": "second conditional = unreal present",
+                "explanation": "zero, first, second and third conditionals"
+              },
+              {
+                "prompt": "If I had checked, I would have noticed the error.",
+                "options": [
+                  null,
+                  "second conditional = unreal present",
+                  null
+                ],
+                "explanation": "zero, first, second and third conditionals"
+              },
+              {
+                "options": [
+                  null,
+                  "second conditional = unreal present",
+                  null
+                ],
+                "explanation": "zero, first, second and third conditionals"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses second conditional = unreal present.",
+                  "The team not use second conditional = unreal present.",
+                  "The team using second conditional = unreal present."
+                ],
+                "answer": "The team uses second conditional = unreal present.",
+                "explanation": "zero, first, second and third conditionals"
+              }
+            ]
+          },
+          {
+            "title": "Modals of deduction",
+            "words": "deduction (استنتاج) · clue (قرينة) · likely (مرجح) · unlikely (مستبعد)",
+            "grammar": "must, might, could and can't for deduction",
+            "grammarQuestions": [
+              {
+                "prompt": "must = strong deduction",
+                "options": [
+                  "might/could = possibility",
+                  null,
+                  null
+                ],
+                "answer": "might/could = possibility",
+                "explanation": "must, might, could and can't for deduction"
+              },
+              {
+                "prompt": "He can't have missed the email; he replied to it.",
+                "options": [
+                  null,
+                  "might/could = possibility",
+                  null
+                ],
+                "explanation": "must, might, could and can't for deduction"
+              },
+              {
+                "options": [
+                  null,
+                  "might/could = possibility",
+                  null
+                ],
+                "explanation": "must, might, could and can't for deduction"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses might/could = possibility.",
+                  "The team not use might/could = possibility.",
+                  "The team using might/could = possibility."
+                ],
+                "answer": "The team uses might/could = possibility.",
+                "explanation": "must, might, could and can't for deduction"
+              }
+            ],
+            "reading": "The office is empty, but the lights are on and a laptop is still running. The manager must have left in a hurry. She might have gone to the meeting room, although she can't be far away because her phone is on the desk.",
+            "listening": "The library is unusually quiet today. The students must be taking an exam, or they might be attending a workshop in another room.",
+            "speakingLines": [
+              "The main issue is the laptop is still running and the office is empty.",
+              "One important point is the meeting room.",
+              "I would argue that her phone is on the desk."
+            ],
+            "speak": "ناقش موضوع \"Modals of deduction\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
+            "task": "اكتب فقرة من 120–150 كلمة حول \"Modals of deduction\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+            "check": "اشرح باختصار متى تستخدم القاعدة التالية: must, might, could and can't for deduction.",
+            "readingQuestions": [
+              {
+                "prompt": "Why does the manager probably leave quickly?",
+                "options": [
+                  "The laptop is still running and the office is empty",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "The laptop is still running and the office is empty"
+              },
+              {
+                "prompt": "Where might she have gone?",
+                "options": [
+                  "The meeting room",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "The meeting room"
+              },
+              {
+                "prompt": "Why can't she be far away?",
+                "options": [
+                  "Her phone is on the desk",
+                  "A previous decision",
+                  "A new location"
+                ],
+                "answer": "Her phone is on the desk"
+              },
+              {
+                "prompt": "What is one possible reason the library is quiet?",
+                "options": [
+                  "An exam or workshop",
+                  "A personal preference",
+                  "An unrelated event"
+                ],
+                "answer": "An exam or workshop"
+              }
+            ],
+            "listeningQuestions": [
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "might/could = possibility",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "might/could = possibility"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "must = strong deduction",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "must = strong deduction"
+              },
+              {
+                "prompt": "Which statement best matches the recording?",
+                "options": [
+                  null,
+                  "The issue is impossible to solve",
+                  "No action is required"
+                ]
+              }
+            ],
+            "reviewQuestions": [
+              {
+                "prompt": "Why does the manager probably leave quickly?",
+                "options": [
+                  "The laptop is still running and the office is empty",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "The laptop is still running and the office is empty"
+              },
+              {
+                "prompt": "Where might she have gone?",
+                "options": [
+                  "The meeting room",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "The meeting room"
+              },
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "might/could = possibility",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "might/could = possibility"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "must = strong deduction",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "must = strong deduction"
+              },
+              {
+                "prompt": "must = strong deduction",
+                "options": [
+                  "might/could = possibility",
+                  null,
+                  null
+                ],
+                "answer": "might/could = possibility",
+                "explanation": "must, might, could and can't for deduction"
+              },
+              {
+                "prompt": "He can't have missed the email; he replied to it.",
+                "options": [
+                  null,
+                  "might/could = possibility",
+                  null
+                ],
+                "explanation": "must, might, could and can't for deduction"
+              },
+              {
+                "options": [
+                  null,
+                  "might/could = possibility",
+                  null
+                ],
+                "explanation": "must, might, could and can't for deduction"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses might/could = possibility.",
+                  "The team not use might/could = possibility.",
+                  "The team using might/could = possibility."
+                ],
+                "answer": "The team uses might/could = possibility.",
+                "explanation": "must, might, could and can't for deduction"
+              }
+            ]
+          },
+          {
+            "title": "Passive reporting structures",
+            "words": "reputation (سمعة) · claim (ادعاء) · source (مصدر) · evidence (أدلة)",
+            "grammar": "It is said that / is believed to / is expected to",
+            "grammarQuestions": [
+              {
+                "prompt": "passive reporting avoids naming the source",
+                "options": [
+                  "is believed to + infinitive",
+                  null,
+                  null
+                ],
+                "answer": "is believed to + infinitive",
+                "explanation": "It is said that / is believed to / is expected to"
+              },
+              {
+                "prompt": "The plan is expected to reduce costs.",
+                "options": [
+                  null,
+                  "is believed to + infinitive",
+                  null
+                ],
+                "explanation": "It is said that / is believed to / is expected to"
+              },
+              {
+                "options": [
+                  null,
+                  "is believed to + infinitive",
+                  null
+                ],
+                "explanation": "It is said that / is believed to / is expected to"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses is believed to + infinitive.",
+                  "The team not use is believed to + infinitive.",
+                  "The team using is believed to + infinitive."
+                ],
+                "answer": "The team uses is believed to + infinitive.",
+                "explanation": "It is said that / is believed to / is expected to"
+              }
+            ],
+            "reading": "The coastal town is known for its traditional markets. It is believed that the first market opened more than a century ago. Today, local products are sold to visitors, and the old buildings are being restored by the municipality.",
+            "listening": "The new bridge is expected to open next spring. It is reported that the project has created hundreds of jobs, although the final figures have not been published.",
+            "speakingLines": [
+              "The main issue is its traditional markets.",
+              "One important point is more than a century ago.",
+              "I would argue that the old buildings."
+            ],
+            "speak": "ناقش موضوع \"Passive reporting structures\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
+            "task": "اكتب فقرة من 120–150 كلمة حول \"Passive reporting structures\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+            "check": "اشرح باختصار متى تستخدم القاعدة التالية: It is said that / is believed to / is expected to.",
+            "readingQuestions": [
+              {
+                "prompt": "What is the town known for?",
+                "options": [
+                  "Its traditional markets",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "Its traditional markets"
+              },
+              {
+                "prompt": "When is the first market believed to have opened?",
+                "options": [
+                  "More than a century ago",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "More than a century ago"
+              },
+              {
+                "prompt": "What is being restored?",
+                "options": [
+                  "The old buildings",
+                  "A previous decision",
+                  "A new location"
+                ],
+                "answer": "The old buildings"
+              },
+              {
+                "prompt": "When is the bridge expected to open?",
+                "options": [
+                  "Next spring",
+                  "A personal preference",
+                  "An unrelated event"
+                ],
+                "answer": "Next spring"
+              }
+            ],
+            "listeningQuestions": [
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "is believed to + infinitive",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "is believed to + infinitive"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "passive reporting avoids naming the source",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "passive reporting avoids naming the source"
+              },
+              {
+                "prompt": "Which statement best matches the recording?",
+                "options": [
+                  null,
+                  "The issue is impossible to solve",
+                  "No action is required"
+                ]
+              }
+            ],
+            "reviewQuestions": [
+              {
+                "prompt": "What is the town known for?",
+                "options": [
+                  "Its traditional markets",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "Its traditional markets"
+              },
+              {
+                "prompt": "When is the first market believed to have opened?",
+                "options": [
+                  "More than a century ago",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "More than a century ago"
+              },
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "is believed to + infinitive",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "is believed to + infinitive"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "passive reporting avoids naming the source",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "passive reporting avoids naming the source"
+              },
+              {
+                "prompt": "passive reporting avoids naming the source",
+                "options": [
+                  "is believed to + infinitive",
+                  null,
+                  null
+                ],
+                "answer": "is believed to + infinitive",
+                "explanation": "It is said that / is believed to / is expected to"
+              },
+              {
+                "prompt": "The plan is expected to reduce costs.",
+                "options": [
+                  null,
+                  "is believed to + infinitive",
+                  null
+                ],
+                "explanation": "It is said that / is believed to / is expected to"
+              },
+              {
+                "options": [
+                  null,
+                  "is believed to + infinitive",
+                  null
+                ],
+                "explanation": "It is said that / is believed to / is expected to"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses is believed to + infinitive.",
+                  "The team not use is believed to + infinitive.",
+                  "The team using is believed to + infinitive."
+                ],
+                "answer": "The team uses is believed to + infinitive.",
+                "explanation": "It is said that / is believed to / is expected to"
+              }
+            ]
+          },
+          {
+            "title": "Relative clauses",
+            "words": "feature (ميزة) · resident (مقيم) · facility (مرفق) · accessible (سهل الوصول)",
+            "grammar": "defining and non-defining relative clauses",
+            "grammarQuestions": [
+              {
+                "prompt": "who = people; which = things",
+                "options": [
+                  "whose = possession; where = place",
+                  null,
+                  null
+                ],
+                "answer": "whose = possession; where = place",
+                "explanation": "defining and non-defining relative clauses"
+              },
+              {
+                "prompt": "The student whose project won is absent.",
+                "options": [
+                  null,
+                  "whose = possession; where = place",
+                  null
+                ],
+                "explanation": "defining and non-defining relative clauses"
+              },
+              {
+                "options": [
+                  null,
+                  "whose = possession; where = place",
+                  null
+                ],
+                "explanation": "defining and non-defining relative clauses"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses whose = possession; where = place.",
+                  "The team not use whose = possession; where = place.",
+                  "The team using whose = possession; where = place."
+                ],
+                "answer": "The team uses whose = possession; where = place.",
+                "explanation": "defining and non-defining relative clauses"
+              }
+            ],
+            "reading": "The community centre, which opened last year, offers free classes for residents who want to develop practical skills. The building has a room whose equipment can be used for digital training, and there is a quiet area where learners can read.",
+            "listening": "The engineer who designed the centre included ramps which make the entrance accessible. The town, where many families live, needed a shared space for activities.",
+            "speakingLines": [
+              "The main issue is last year.",
+              "One important point is residents who want practical skills.",
+              "I would argue that the room's equipment."
+            ],
+            "speak": "ناقش موضوع \"Relative clauses\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
+            "task": "اكتب فقرة من 120–150 كلمة حول \"Relative clauses\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+            "check": "اشرح باختصار متى تستخدم القاعدة التالية: defining and non-defining relative clauses.",
+            "readingQuestions": [
+              {
+                "prompt": "When did the centre open?",
+                "options": [
+                  "Last year",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "Last year"
+              },
+              {
+                "prompt": "Who can attend the classes?",
+                "options": [
+                  "Residents who want practical skills",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "Residents who want practical skills"
+              },
+              {
+                "prompt": "What can be used for digital training?",
+                "options": [
+                  "The room's equipment",
+                  "A previous decision",
+                  "A new location"
+                ],
+                "answer": "The room's equipment"
+              },
+              {
+                "prompt": "What makes the entrance accessible?",
+                "options": [
+                  "Ramps",
+                  "A personal preference",
+                  "An unrelated event"
+                ],
+                "answer": "Ramps"
+              }
+            ],
+            "listeningQuestions": [
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "whose = possession; where = place",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "whose = possession; where = place"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "who = people; which = things",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "who = people; which = things"
+              },
+              {
+                "prompt": "Which statement best matches the recording?",
+                "options": [
+                  null,
+                  "The issue is impossible to solve",
+                  "No action is required"
+                ]
+              }
+            ],
+            "reviewQuestions": [
+              {
+                "prompt": "When did the centre open?",
+                "options": [
+                  "Last year",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "Last year"
+              },
+              {
+                "prompt": "Who can attend the classes?",
+                "options": [
+                  "Residents who want practical skills",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "Residents who want practical skills"
+              },
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "whose = possession; where = place",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "whose = possession; where = place"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "who = people; which = things",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "who = people; which = things"
+              },
+              {
+                "prompt": "who = people; which = things",
+                "options": [
+                  "whose = possession; where = place",
+                  null,
+                  null
+                ],
+                "answer": "whose = possession; where = place",
+                "explanation": "defining and non-defining relative clauses"
+              },
+              {
+                "prompt": "The student whose project won is absent.",
+                "options": [
+                  null,
+                  "whose = possession; where = place",
+                  null
+                ],
+                "explanation": "defining and non-defining relative clauses"
+              },
+              {
+                "options": [
+                  null,
+                  "whose = possession; where = place",
+                  null
+                ],
+                "explanation": "defining and non-defining relative clauses"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses whose = possession; where = place.",
+                  "The team not use whose = possession; where = place.",
+                  "The team using whose = possession; where = place."
+                ],
+                "answer": "The team uses whose = possession; where = place.",
+                "explanation": "defining and non-defining relative clauses"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "الأسبوع 2: التفكير والتحليل",
+        "focus": "التحليل والاستدلال وفهم النصوص",
+        "days": [
+          {
+            "title": "Gerunds and infinitives",
+            "words": "commitment (التزام) · attempt (محاولة) · consider (يفكر في) · recommend (يوصي)",
+            "grammar": "verb patterns with -ing and to-infinitive",
+            "grammarQuestions": [
+              {
+                "prompt": "enjoy/avoid/consider + -ing",
+                "options": [
+                  "decide/hope/agree + to-infinitive",
+                  null,
+                  null
+                ],
+                "answer": "decide/hope/agree + to-infinitive",
+                "explanation": "verb patterns with -ing and to-infinitive"
+              },
+              {
+                "prompt": "She suggested taking a short break.",
+                "options": [
+                  null,
+                  "decide/hope/agree + to-infinitive",
+                  null
+                ],
+                "explanation": "verb patterns with -ing and to-infinitive"
+              },
+              {
+                "options": [
+                  null,
+                  "decide/hope/agree + to-infinitive",
+                  null
+                ],
+                "explanation": "verb patterns with -ing and to-infinitive"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses decide/hope/agree + to-infinitive.",
+                  "The team not use decide/hope/agree + to-infinitive.",
+                  "The team using decide/hope/agree + to-infinitive."
+                ],
+                "answer": "The team uses decide/hope/agree + to-infinitive.",
+                "explanation": "verb patterns with -ing and to-infinitive"
+              }
+            ],
+            "reading": "The volunteers considered organising a weekend event, but they decided to postpone it until the weather improved. They recommended inviting local artists and agreed to prepare a simple schedule. Nobody wanted to risk disappointing visitors.",
+            "listening": "I enjoy learning through projects, but I sometimes avoid speaking in large groups. I hope to become more confident, so I have decided to practise with a partner.",
+            "speakingLines": [
+              "The main issue is a weekend event.",
+              "One important point is until the weather improved.",
+              "I would argue that local artists."
+            ],
+            "speak": "ناقش موضوع \"Gerunds and infinitives\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
+            "task": "اكتب فقرة من 120–150 كلمة حول \"Gerunds and infinitives\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+            "check": "اشرح باختصار متى تستخدم القاعدة التالية: verb patterns with -ing and to-infinitive.",
+            "readingQuestions": [
+              {
+                "prompt": "What did the volunteers consider organising?",
+                "options": [
+                  "A weekend event",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "A weekend event"
+              },
+              {
+                "prompt": "Why did they postpone it?",
+                "options": [
+                  "Until the weather improved",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "Until the weather improved"
+              },
+              {
+                "prompt": "What did they recommend inviting?",
+                "options": [
+                  "Local artists",
+                  "A previous decision",
+                  "A new location"
+                ],
+                "answer": "Local artists"
+              },
+              {
+                "prompt": "What did the speaker decide to do?",
+                "options": [
+                  "Practise with a partner",
+                  "A personal preference",
+                  "An unrelated event"
+                ],
+                "answer": "Practise with a partner"
+              }
+            ],
+            "listeningQuestions": [
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "decide/hope/agree + to-infinitive",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "decide/hope/agree + to-infinitive"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "enjoy/avoid/consider + -ing",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "enjoy/avoid/consider + -ing"
+              },
+              {
+                "prompt": "Which statement best matches the recording?",
+                "options": [
+                  null,
+                  "The issue is impossible to solve",
+                  "No action is required"
+                ]
+              }
+            ],
+            "reviewQuestions": [
+              {
+                "prompt": "What did the volunteers consider organising?",
+                "options": [
+                  "A weekend event",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "A weekend event"
+              },
+              {
+                "prompt": "Why did they postpone it?",
+                "options": [
+                  "Until the weather improved",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "Until the weather improved"
+              },
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "decide/hope/agree + to-infinitive",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "decide/hope/agree + to-infinitive"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "enjoy/avoid/consider + -ing",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "enjoy/avoid/consider + -ing"
+              },
+              {
+                "prompt": "enjoy/avoid/consider + -ing",
+                "options": [
+                  "decide/hope/agree + to-infinitive",
+                  null,
+                  null
+                ],
+                "answer": "decide/hope/agree + to-infinitive",
+                "explanation": "verb patterns with -ing and to-infinitive"
+              },
+              {
+                "prompt": "She suggested taking a short break.",
+                "options": [
+                  null,
+                  "decide/hope/agree + to-infinitive",
+                  null
+                ],
+                "explanation": "verb patterns with -ing and to-infinitive"
+              },
+              {
+                "options": [
+                  null,
+                  "decide/hope/agree + to-infinitive",
+                  null
+                ],
+                "explanation": "verb patterns with -ing and to-infinitive"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses decide/hope/agree + to-infinitive.",
+                  "The team not use decide/hope/agree + to-infinitive.",
+                  "The team using decide/hope/agree + to-infinitive."
+                ],
+                "answer": "The team uses decide/hope/agree + to-infinitive.",
+                "explanation": "verb patterns with -ing and to-infinitive"
+              }
+            ]
+          },
+          {
+            "title": "Articles and advanced quantifiers",
+            "words": "quantity (كمية) · proportion (نسبة) · resource (مورد) · sufficient (كافٍ)",
+            "grammar": "articles, few/a few, little/a little, amount/number",
+            "grammarQuestions": [
+              {
+                "prompt": "a few = some countable items",
+                "options": [
+                  "little = almost none with uncountable nouns",
+                  null,
+                  null
+                ],
+                "answer": "little = almost none with uncountable nouns",
+                "explanation": "articles, few/a few, little/a little, amount/number"
+              },
+              {
+                "prompt": "There is little evidence, but a few examples exist.",
+                "options": [
+                  null,
+                  "little = almost none with uncountable nouns",
+                  null
+                ],
+                "explanation": "articles, few/a few, little/a little, amount/number"
+              },
+              {
+                "options": [
+                  null,
+                  "little = almost none with uncountable nouns",
+                  null
+                ],
+                "explanation": "articles, few/a few, little/a little, amount/number"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses little = almost none with uncountable nouns.",
+                  "The team not use little = almost none with uncountable nouns.",
+                  "The team using little = almost none with uncountable nouns."
+                ],
+                "answer": "The team uses little = almost none with uncountable nouns.",
+                "explanation": "articles, few/a few, little/a little, amount/number"
+              }
+            ],
+            "reading": "The report found that a few neighbourhoods have excellent public transport, while very few have reliable evening services. There is little information about weekend demand, but a small amount of new data has helped planners make a more accurate estimate.",
+            "listening": "We have a little time before the meeting, but few people have read the report. A number of suggestions are useful, and the amount of evidence is sufficient for an initial decision.",
+            "speakingLines": [
+              "The main issue is a few neighbourhoods.",
+              "One important point is evening services.",
+              "I would argue that weekend demand."
+            ],
+            "speak": "ناقش موضوع \"Articles and advanced quantifiers\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
+            "task": "اكتب فقرة من 120–150 كلمة حول \"Articles and advanced quantifiers\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+            "check": "اشرح باختصار متى تستخدم القاعدة التالية: articles, few/a few, little/a little, amount/number.",
+            "readingQuestions": [
+              {
+                "prompt": "Which neighbourhoods have excellent transport?",
+                "options": [
+                  "A few neighbourhoods",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "A few neighbourhoods"
+              },
+              {
+                "prompt": "What service is unreliable in many areas?",
+                "options": [
+                  "Evening services",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "Evening services"
+              },
+              {
+                "prompt": "What is there little information about?",
+                "options": [
+                  "Weekend demand",
+                  "A previous decision",
+                  "A new location"
+                ],
+                "answer": "Weekend demand"
+              },
+              {
+                "prompt": "What has helped planners?",
+                "options": [
+                  "A small amount of new data",
+                  "A personal preference",
+                  "An unrelated event"
+                ],
+                "answer": "A small amount of new data"
+              }
+            ],
+            "listeningQuestions": [
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "little = almost none with uncountable nouns",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "little = almost none with uncountable nouns"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "a few = some countable items",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "a few = some countable items"
+              },
+              {
+                "prompt": "Which statement best matches the recording?",
+                "options": [
+                  null,
+                  "The issue is impossible to solve",
+                  "No action is required"
+                ]
+              }
+            ],
+            "reviewQuestions": [
+              {
+                "prompt": "Which neighbourhoods have excellent transport?",
+                "options": [
+                  "A few neighbourhoods",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "A few neighbourhoods"
+              },
+              {
+                "prompt": "What service is unreliable in many areas?",
+                "options": [
+                  "Evening services",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "Evening services"
+              },
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "little = almost none with uncountable nouns",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "little = almost none with uncountable nouns"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "a few = some countable items",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "a few = some countable items"
+              },
+              {
+                "prompt": "a few = some countable items",
+                "options": [
+                  "little = almost none with uncountable nouns",
+                  null,
+                  null
+                ],
+                "answer": "little = almost none with uncountable nouns",
+                "explanation": "articles, few/a few, little/a little, amount/number"
+              },
+              {
+                "prompt": "There is little evidence, but a few examples exist.",
+                "options": [
+                  null,
+                  "little = almost none with uncountable nouns",
+                  null
+                ],
+                "explanation": "articles, few/a few, little/a little, amount/number"
+              },
+              {
+                "options": [
+                  null,
+                  "little = almost none with uncountable nouns",
+                  null
+                ],
+                "explanation": "articles, few/a few, little/a little, amount/number"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses little = almost none with uncountable nouns.",
+                  "The team not use little = almost none with uncountable nouns.",
+                  "The team using little = almost none with uncountable nouns."
+                ],
+                "answer": "The team uses little = almost none with uncountable nouns.",
+                "explanation": "articles, few/a few, little/a little, amount/number"
+              }
+            ]
+          },
+          {
+            "title": "Cleft sentences and emphasis",
+            "words": "emphasis (توكيد) · priority (أولوية) · contribution (مساهمة) · central (محوري)",
+            "grammar": "What-clause and It-cleft for emphasis",
+            "grammarQuestions": [
+              {
+                "prompt": "What-clause highlights information",
+                "options": [
+                  "It-cleft emphasizes a specific element",
+                  null,
+                  null
+                ],
+                "answer": "It-cleft emphasizes a specific element",
+                "explanation": "What-clause and It-cleft for emphasis"
+              },
+              {
+                "prompt": "What we need is a realistic deadline.",
+                "options": [
+                  null,
+                  "It-cleft emphasizes a specific element",
+                  null
+                ],
+                "explanation": "What-clause and It-cleft for emphasis"
+              },
+              {
+                "options": [
+                  null,
+                  "It-cleft emphasizes a specific element",
+                  null
+                ],
+                "explanation": "What-clause and It-cleft for emphasis"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses it-cleft emphasizes a specific element.",
+                  "The team not use it-cleft emphasizes a specific element.",
+                  "The team using it-cleft emphasizes a specific element."
+                ],
+                "answer": "The team uses it-cleft emphasizes a specific element.",
+                "explanation": "What-clause and It-cleft for emphasis"
+              }
+            ],
+            "reading": "The team reviewed the project after receiving mixed feedback. What mattered most was the quality of communication, not the number of meetings. It was the clear timetable that helped everyone understand their responsibilities.",
+            "listening": "What I value most is constructive feedback. It was my colleague who suggested a simpler method, and that change improved the final result.",
+            "speakingLines": [
+              "The main issue is the quality of communication.",
+              "One important point is the number of meetings.",
+              "I would argue that the clear timetable."
+            ],
+            "speak": "ناقش موضوع \"Cleft sentences and emphasis\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
+            "task": "اكتب فقرة من 120–150 كلمة حول \"Cleft sentences and emphasis\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+            "check": "اشرح باختصار متى تستخدم القاعدة التالية: What-clause and It-cleft for emphasis.",
+            "readingQuestions": [
+              {
+                "prompt": "What mattered most to the team?",
+                "options": [
+                  "The quality of communication",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "The quality of communication"
+              },
+              {
+                "prompt": "What did not matter most?",
+                "options": [
+                  "The number of meetings",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "The number of meetings"
+              },
+              {
+                "prompt": "What helped everyone understand responsibilities?",
+                "options": [
+                  "The clear timetable",
+                  "A previous decision",
+                  "A new location"
+                ],
+                "answer": "The clear timetable"
+              },
+              {
+                "prompt": "Who suggested a simpler method?",
+                "options": [
+                  "The speaker's colleague",
+                  "A personal preference",
+                  "An unrelated event"
+                ],
+                "answer": "The speaker's colleague"
+              }
+            ],
+            "listeningQuestions": [
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "It-cleft emphasizes a specific element",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "It-cleft emphasizes a specific element"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "What-clause highlights information",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "What-clause highlights information"
+              },
+              {
+                "prompt": "Which statement best matches the recording?",
+                "options": [
+                  null,
+                  "The issue is impossible to solve",
+                  "No action is required"
+                ]
+              }
+            ],
+            "reviewQuestions": [
+              {
+                "prompt": "What mattered most to the team?",
+                "options": [
+                  "The quality of communication",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "The quality of communication"
+              },
+              {
+                "prompt": "What did not matter most?",
+                "options": [
+                  "The number of meetings",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "The number of meetings"
+              },
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "It-cleft emphasizes a specific element",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "It-cleft emphasizes a specific element"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "What-clause highlights information",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "What-clause highlights information"
+              },
+              {
+                "prompt": "What-clause highlights information",
+                "options": [
+                  "It-cleft emphasizes a specific element",
+                  null,
+                  null
+                ],
+                "answer": "It-cleft emphasizes a specific element",
+                "explanation": "What-clause and It-cleft for emphasis"
+              },
+              {
+                "prompt": "What we need is a realistic deadline.",
+                "options": [
+                  null,
+                  "It-cleft emphasizes a specific element",
+                  null
+                ],
+                "explanation": "What-clause and It-cleft for emphasis"
+              },
+              {
+                "options": [
+                  null,
+                  "It-cleft emphasizes a specific element",
+                  null
+                ],
+                "explanation": "What-clause and It-cleft for emphasis"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses it-cleft emphasizes a specific element.",
+                  "The team not use it-cleft emphasizes a specific element.",
+                  "The team using it-cleft emphasizes a specific element."
+                ],
+                "answer": "The team uses it-cleft emphasizes a specific element.",
+                "explanation": "What-clause and It-cleft for emphasis"
+              }
+            ]
+          },
+          {
+            "title": "Reported speech and reporting verbs",
+            "words": "account (رواية) · confirm (يؤكد) · deny (ينفي) · recommend (يوصي)",
+            "grammar": "reported statements, questions and reporting verbs",
+            "grammarQuestions": [
+              {
+                "prompt": "reporting verbs change structure",
+                "options": [
+                  "advise + object + to-infinitive",
+                  null,
+                  null
+                ],
+                "answer": "advise + object + to-infinitive",
+                "explanation": "reported statements, questions and reporting verbs"
+              },
+              {
+                "prompt": "She denied sharing the document.",
+                "options": [
+                  null,
+                  "advise + object + to-infinitive",
+                  null
+                ],
+                "explanation": "reported statements, questions and reporting verbs"
+              },
+              {
+                "options": [
+                  null,
+                  "advise + object + to-infinitive",
+                  null
+                ],
+                "explanation": "reported statements, questions and reporting verbs"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses advise + object + to-infinitive.",
+                  "The team not use advise + object + to-infinitive.",
+                  "The team using advise + object + to-infinitive."
+                ],
+                "answer": "The team uses advise + object + to-infinitive.",
+                "explanation": "reported statements, questions and reporting verbs"
+              }
+            ],
+            "reading": "The spokesperson confirmed that the service would resume on Monday. She explained that engineers had identified the fault and denied that customer data had been affected. The company advised users to update the application.",
+            "listening": "The teacher reminded us to submit the assignment by Thursday. He suggested reviewing the examples first and warned that late work might not be accepted.",
+            "speakingLines": [
+              "The main issue is on monday.",
+              "One important point is the fault.",
+              "I would argue that that customer data had been affected."
+            ],
+            "speak": "ناقش موضوع \"Reported speech and reporting verbs\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
+            "task": "اكتب فقرة من 120–150 كلمة حول \"Reported speech and reporting verbs\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+            "check": "اشرح باختصار متى تستخدم القاعدة التالية: reported statements, questions and reporting verbs.",
+            "readingQuestions": [
+              {
+                "prompt": "When would the service resume?",
+                "options": [
+                  "On Monday",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "On Monday"
+              },
+              {
+                "prompt": "What had engineers identified?",
+                "options": [
+                  "The fault",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "The fault"
+              },
+              {
+                "prompt": "What did the spokesperson deny?",
+                "options": [
+                  "That customer data had been affected",
+                  "A previous decision",
+                  "A new location"
+                ],
+                "answer": "That customer data had been affected"
+              },
+              {
+                "prompt": "What did the teacher remind students to do?",
+                "options": [
+                  "Submit the assignment by Thursday",
+                  "A personal preference",
+                  "An unrelated event"
+                ],
+                "answer": "Submit the assignment by Thursday"
+              }
+            ],
+            "listeningQuestions": [
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "advise + object + to-infinitive",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "advise + object + to-infinitive"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "reporting verbs change structure",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "reporting verbs change structure"
+              },
+              {
+                "prompt": "Which statement best matches the recording?",
+                "options": [
+                  null,
+                  "The issue is impossible to solve",
+                  "No action is required"
+                ]
+              }
+            ],
+            "reviewQuestions": [
+              {
+                "prompt": "When would the service resume?",
+                "options": [
+                  "On Monday",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "On Monday"
+              },
+              {
+                "prompt": "What had engineers identified?",
+                "options": [
+                  "The fault",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "The fault"
+              },
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "advise + object + to-infinitive",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "advise + object + to-infinitive"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "reporting verbs change structure",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "reporting verbs change structure"
+              },
+              {
+                "prompt": "reporting verbs change structure",
+                "options": [
+                  "advise + object + to-infinitive",
+                  null,
+                  null
+                ],
+                "answer": "advise + object + to-infinitive",
+                "explanation": "reported statements, questions and reporting verbs"
+              },
+              {
+                "prompt": "She denied sharing the document.",
+                "options": [
+                  null,
+                  "advise + object + to-infinitive",
+                  null
+                ],
+                "explanation": "reported statements, questions and reporting verbs"
+              },
+              {
+                "options": [
+                  null,
+                  "advise + object + to-infinitive",
+                  null
+                ],
+                "explanation": "reported statements, questions and reporting verbs"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses advise + object + to-infinitive.",
+                  "The team not use advise + object + to-infinitive.",
+                  "The team using advise + object + to-infinitive."
+                ],
+                "answer": "The team uses advise + object + to-infinitive.",
+                "explanation": "reported statements, questions and reporting verbs"
+              }
+            ]
+          },
+          {
+            "title": "Linking and concession",
+            "words": "contrast (تباين) · concession (تسليم) · whereas (بينما) · nevertheless (مع ذلك)",
+            "grammar": "although, despite, whereas, nevertheless",
+            "grammarQuestions": [
+              {
+                "prompt": "although + clause",
+                "options": [
+                  "despite + noun or -ing",
+                  null,
+                  null
+                ],
+                "answer": "despite + noun or -ing",
+                "explanation": "although, despite, whereas, nevertheless"
+              },
+              {
+                "prompt": "Despite being tired, she completed the task.",
+                "options": [
+                  null,
+                  "despite + noun or -ing",
+                  null
+                ],
+                "explanation": "although, despite, whereas, nevertheless"
+              },
+              {
+                "options": [
+                  null,
+                  "despite + noun or -ing",
+                  null
+                ],
+                "explanation": "although, despite, whereas, nevertheless"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses despite + noun or -ing.",
+                  "The team not use despite + noun or -ing.",
+                  "The team using despite + noun or -ing."
+                ],
+                "answer": "The team uses despite + noun or -ing.",
+                "explanation": "although, despite, whereas, nevertheless"
+              }
+            ],
+            "reading": "The first proposal was inexpensive, whereas the second offered greater flexibility. Although the cheaper option seemed attractive, it required frequent maintenance. Despite the higher initial cost, the second proposal may save money in the long term.",
+            "listening": "Public transport is cheaper than driving. Nevertheless, some residents prefer cars because their workplaces are not easily accessible by bus.",
+            "speakingLines": [
+              "The main issue is the first proposal.",
+              "One important point is greater flexibility.",
+              "I would argue that it needs less frequent maintenance."
+            ],
+            "speak": "ناقش موضوع \"Linking and concession\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
+            "task": "اكتب فقرة من 120–150 كلمة حول \"Linking and concession\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+            "check": "اشرح باختصار متى تستخدم القاعدة التالية: although, despite, whereas, nevertheless.",
+            "readingQuestions": [
+              {
+                "prompt": "Which proposal was less expensive?",
+                "options": [
+                  "The first proposal",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "The first proposal"
+              },
+              {
+                "prompt": "What did the second proposal offer?",
+                "options": [
+                  "Greater flexibility",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "Greater flexibility"
+              },
+              {
+                "prompt": "Why might the second proposal save money?",
+                "options": [
+                  "It needs less frequent maintenance",
+                  "A previous decision",
+                  "A new location"
+                ],
+                "answer": "It needs less frequent maintenance"
+              },
+              {
+                "prompt": "Why do some residents prefer cars?",
+                "options": [
+                  "Workplaces are not easily accessible by bus",
+                  "A personal preference",
+                  "An unrelated event"
+                ],
+                "answer": "Workplaces are not easily accessible by bus"
+              }
+            ],
+            "listeningQuestions": [
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "despite + noun or -ing",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "despite + noun or -ing"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "although + clause",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "although + clause"
+              },
+              {
+                "prompt": "Which statement best matches the recording?",
+                "options": [
+                  null,
+                  "The issue is impossible to solve",
+                  "No action is required"
+                ]
+              }
+            ],
+            "reviewQuestions": [
+              {
+                "prompt": "Which proposal was less expensive?",
+                "options": [
+                  "The first proposal",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "The first proposal"
+              },
+              {
+                "prompt": "What did the second proposal offer?",
+                "options": [
+                  "Greater flexibility",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "Greater flexibility"
+              },
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "despite + noun or -ing",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "despite + noun or -ing"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "although + clause",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "although + clause"
+              },
+              {
+                "prompt": "although + clause",
+                "options": [
+                  "despite + noun or -ing",
+                  null,
+                  null
+                ],
+                "answer": "despite + noun or -ing",
+                "explanation": "although, despite, whereas, nevertheless"
+              },
+              {
+                "prompt": "Despite being tired, she completed the task.",
+                "options": [
+                  null,
+                  "despite + noun or -ing",
+                  null
+                ],
+                "explanation": "although, despite, whereas, nevertheless"
+              },
+              {
+                "options": [
+                  null,
+                  "despite + noun or -ing",
+                  null
+                ],
+                "explanation": "although, despite, whereas, nevertheless"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses despite + noun or -ing.",
+                  "The team not use despite + noun or -ing.",
+                  "The team using despite + noun or -ing."
+                ],
+                "answer": "The team uses despite + noun or -ing.",
+                "explanation": "although, despite, whereas, nevertheless"
+              }
+            ]
+          },
+          {
+            "title": "Phrasal verbs in context",
+            "words": "investigate (يحقق) · postpone (يؤجل) · discover (يكتشف) · implement (ينفذ)",
+            "grammar": "separable and inseparable phrasal verbs",
+            "grammarQuestions": [
+              {
+                "prompt": "carry out = conduct",
+                "options": [
+                  "put off = postpone",
+                  null,
+                  null
+                ],
+                "answer": "put off = postpone",
+                "explanation": "separable and inseparable phrasal verbs"
+              },
+              {
+                "prompt": "They looked into the complaint immediately.",
+                "options": [
+                  null,
+                  "put off = postpone",
+                  null
+                ],
+                "explanation": "separable and inseparable phrasal verbs"
+              },
+              {
+                "options": [
+                  null,
+                  "put off = postpone",
+                  null
+                ],
+                "explanation": "separable and inseparable phrasal verbs"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses put off = postpone.",
+                  "The team not use put off = postpone.",
+                  "The team using put off = postpone."
+                ],
+                "answer": "The team uses put off = postpone.",
+                "explanation": "separable and inseparable phrasal verbs"
+              }
+            ],
+            "reading": "The researchers carried out a survey to find out why residents were using the park less often. They came across several safety concerns and decided not to put off the improvements. The council will look into the suggestions next week.",
+            "listening": "We need to carry out the plan carefully. If a problem comes up, we should look into it rather than put off the decision.",
+            "speakingLines": [
+              "The main issue is to find out why park use had fallen.",
+              "One important point is safety concerns.",
+              "I would argue that the improvements."
+            ],
+            "speak": "ناقش موضوع \"Phrasal verbs in context\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
+            "task": "اكتب فقرة من 120–150 كلمة حول \"Phrasal verbs in context\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+            "check": "اشرح باختصار متى تستخدم القاعدة التالية: separable and inseparable phrasal verbs.",
+            "readingQuestions": [
+              {
+                "prompt": "Why did researchers carry out a survey?",
+                "options": [
+                  "To find out why park use had fallen",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "To find out why park use had fallen"
+              },
+              {
+                "prompt": "What concerns did they discover?",
+                "options": [
+                  "Safety concerns",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "Safety concerns"
+              },
+              {
+                "prompt": "What did they decide not to postpone?",
+                "options": [
+                  "The improvements",
+                  "A previous decision",
+                  "A new location"
+                ],
+                "answer": "The improvements"
+              },
+              {
+                "prompt": "When will the council examine suggestions?",
+                "options": [
+                  "Next week",
+                  "A personal preference",
+                  "An unrelated event"
+                ],
+                "answer": "Next week"
+              }
+            ],
+            "listeningQuestions": [
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "put off = postpone",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "put off = postpone"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "carry out = conduct",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "carry out = conduct"
+              },
+              {
+                "prompt": "Which statement best matches the recording?",
+                "options": [
+                  null,
+                  "The issue is impossible to solve",
+                  "No action is required"
+                ]
+              }
+            ],
+            "reviewQuestions": [
+              {
+                "prompt": "Why did researchers carry out a survey?",
+                "options": [
+                  "To find out why park use had fallen",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "To find out why park use had fallen"
+              },
+              {
+                "prompt": "What concerns did they discover?",
+                "options": [
+                  "Safety concerns",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "Safety concerns"
+              },
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "put off = postpone",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "put off = postpone"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "carry out = conduct",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "carry out = conduct"
+              },
+              {
+                "prompt": "carry out = conduct",
+                "options": [
+                  "put off = postpone",
+                  null,
+                  null
+                ],
+                "answer": "put off = postpone",
+                "explanation": "separable and inseparable phrasal verbs"
+              },
+              {
+                "prompt": "They looked into the complaint immediately.",
+                "options": [
+                  null,
+                  "put off = postpone",
+                  null
+                ],
+                "explanation": "separable and inseparable phrasal verbs"
+              },
+              {
+                "options": [
+                  null,
+                  "put off = postpone",
+                  null
+                ],
+                "explanation": "separable and inseparable phrasal verbs"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses put off = postpone.",
+                  "The team not use put off = postpone.",
+                  "The team using put off = postpone."
+                ],
+                "answer": "The team uses put off = postpone.",
+                "explanation": "separable and inseparable phrasal verbs"
+              }
+            ]
+          },
+          {
+            "title": "Collocations and word formation",
+            "words": "accurate (دقيق) · accuracy (دقة) · significant (ملحوظ) · evaluate (يقيّم)",
+            "grammar": "common academic collocations and prefixes/suffixes",
+            "grammarQuestions": [
+              {
+                "prompt": "collocation = words commonly used together",
+                "options": [
+                  "-ity forms nouns; -ive often forms adjectives",
+                  null,
+                  null
+                ],
+                "answer": "-ity forms nouns; -ive often forms adjectives",
+                "explanation": "common academic collocations and prefixes/suffixes"
+              },
+              {
+                "prompt": "The analysis was accurate and the accuracy improved.",
+                "options": [
+                  null,
+                  "-ity forms nouns; -ive often forms adjectives",
+                  null
+                ],
+                "explanation": "common academic collocations and prefixes/suffixes"
+              },
+              {
+                "options": [
+                  null,
+                  "-ity forms nouns; -ive often forms adjectives",
+                  null
+                ],
+                "explanation": "common academic collocations and prefixes/suffixes"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses -ity forms nouns; -ive often forms adjectives.",
+                  "The team not use -ity forms nouns; -ive often forms adjectives.",
+                  "The team using -ity forms nouns; -ive often forms adjectives."
+                ],
+                "answer": "The team uses -ity forms nouns; -ive often forms adjectives.",
+                "explanation": "common academic collocations and prefixes/suffixes"
+              }
+            ],
+            "reading": "The committee evaluated the proposal using clear criteria. It found a significant improvement in accuracy after the team introduced a new checking process. The final decision was based on reliable evidence rather than personal preference.",
+            "listening": "A successful presentation requires careful preparation, clear communication and a strong conclusion. Speakers should make eye contact and support their claims with relevant examples.",
+            "speakingLines": [
+              "The main issue is the proposal.",
+              "One important point is accuracy.",
+              "I would argue that reliable evidence."
+            ],
+            "speak": "ناقش موضوع \"Collocations and word formation\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
+            "task": "اكتب فقرة من 120–150 كلمة حول \"Collocations and word formation\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+            "check": "اشرح باختصار متى تستخدم القاعدة التالية: common academic collocations and prefixes/suffixes.",
+            "readingQuestions": [
+              {
+                "prompt": "What did the committee evaluate?",
+                "options": [
+                  "The proposal",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "The proposal"
+              },
+              {
+                "prompt": "What improved significantly?",
+                "options": [
+                  "Accuracy",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "Accuracy"
+              },
+              {
+                "prompt": "What was the decision based on?",
+                "options": [
+                  "Reliable evidence",
+                  "A previous decision",
+                  "A new location"
+                ],
+                "answer": "Reliable evidence"
+              },
+              {
+                "prompt": "What should speakers support with examples?",
+                "options": [
+                  "Their claims",
+                  "A personal preference",
+                  "An unrelated event"
+                ],
+                "answer": "Their claims"
+              }
+            ],
+            "listeningQuestions": [
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "-ity forms nouns; -ive often forms adjectives",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "-ity forms nouns; -ive often forms adjectives"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "collocation = words commonly used together",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "collocation = words commonly used together"
+              },
+              {
+                "prompt": "Which statement best matches the recording?",
+                "options": [
+                  null,
+                  "The issue is impossible to solve",
+                  "No action is required"
+                ]
+              }
+            ],
+            "reviewQuestions": [
+              {
+                "prompt": "What did the committee evaluate?",
+                "options": [
+                  "The proposal",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "The proposal"
+              },
+              {
+                "prompt": "What improved significantly?",
+                "options": [
+                  "Accuracy",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "Accuracy"
+              },
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "-ity forms nouns; -ive often forms adjectives",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "-ity forms nouns; -ive often forms adjectives"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "collocation = words commonly used together",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "collocation = words commonly used together"
+              },
+              {
+                "prompt": "collocation = words commonly used together",
+                "options": [
+                  "-ity forms nouns; -ive often forms adjectives",
+                  null,
+                  null
+                ],
+                "answer": "-ity forms nouns; -ive often forms adjectives",
+                "explanation": "common academic collocations and prefixes/suffixes"
+              },
+              {
+                "prompt": "The analysis was accurate and the accuracy improved.",
+                "options": [
+                  null,
+                  "-ity forms nouns; -ive often forms adjectives",
+                  null
+                ],
+                "explanation": "common academic collocations and prefixes/suffixes"
+              },
+              {
+                "options": [
+                  null,
+                  "-ity forms nouns; -ive often forms adjectives",
+                  null
+                ],
+                "explanation": "common academic collocations and prefixes/suffixes"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses -ity forms nouns; -ive often forms adjectives.",
+                  "The team not use -ity forms nouns; -ive often forms adjectives.",
+                  "The team using -ity forms nouns; -ive often forms adjectives."
+                ],
+                "answer": "The team uses -ity forms nouns; -ive often forms adjectives.",
+                "explanation": "common academic collocations and prefixes/suffixes"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "الأسبوع 3: الطلاقة والإقناع",
+        "focus": "التواصل والإقناع والتعبير المنظم",
+        "days": [
+          {
+            "title": "Academic reading: argument and evidence",
+            "words": "argument (حجة) · counterargument (حجة مضادة) · reliable (موثوق) · source (مصدر)",
+            "grammar": "distinguishing claims, reasons and evidence",
+            "grammarQuestions": [
+              {
+                "prompt": "identify claim vs evidence",
+                "options": [
+                  "counterargument presents another view",
+                  null,
+                  null
+                ],
+                "answer": "counterargument presents another view",
+                "explanation": "distinguishing claims, reasons and evidence"
+              },
+              {
+                "prompt": "A reliable source supports a claim with evidence.",
+                "options": [
+                  null,
+                  "counterargument presents another view",
+                  null
+                ],
+                "explanation": "distinguishing claims, reasons and evidence"
+              },
+              {
+                "options": [
+                  null,
+                  "counterargument presents another view",
+                  null
+                ],
+                "explanation": "distinguishing claims, reasons and evidence"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses counterargument presents another view.",
+                  "The team not use counterargument presents another view.",
+                  "The team using counterargument presents another view."
+                ],
+                "answer": "The team uses counterargument presents another view.",
+                "explanation": "distinguishing claims, reasons and evidence"
+              }
+            ],
+            "reading": "Some people argue that remote work increases productivity because employees avoid commuting. However, this claim depends on the type of job and the quality of communication. A recent survey supports the view that flexibility helps many workers, but it also reports difficulties for new employees who need guidance.",
+            "listening": "The article presents two perspectives. It claims that flexible schedules improve satisfaction, but it also acknowledges that teamwork can become more difficult without regular contact.",
+            "speakingLines": [
+              "The main issue is it can increase productivity.",
+              "One important point is employees avoid commuting.",
+              "I would argue that difficulties for new employees."
+            ],
+            "speak": "ناقش موضوع \"Academic reading: argument and evidence\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
+            "task": "اكتب فقرة من 120–150 كلمة حول \"Academic reading: argument and evidence\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+            "check": "اشرح باختصار متى تستخدم القاعدة التالية: distinguishing claims, reasons and evidence.",
+            "readingQuestions": [
+              {
+                "prompt": "What is the main claim about remote work?",
+                "options": [
+                  "It can increase productivity",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "It can increase productivity"
+              },
+              {
+                "prompt": "What reason is given?",
+                "options": [
+                  "Employees avoid commuting",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "Employees avoid commuting"
+              },
+              {
+                "prompt": "What does the survey also report?",
+                "options": [
+                  "Difficulties for new employees",
+                  "A previous decision",
+                  "A new location"
+                ],
+                "answer": "Difficulties for new employees"
+              },
+              {
+                "prompt": "What can become harder without regular contact?",
+                "options": [
+                  "Teamwork",
+                  "A personal preference",
+                  "An unrelated event"
+                ],
+                "answer": "Teamwork"
+              }
+            ],
+            "listeningQuestions": [
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "counterargument presents another view",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "counterargument presents another view"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "identify claim vs evidence",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "identify claim vs evidence"
+              },
+              {
+                "prompt": "Which statement best matches the recording?",
+                "options": [
+                  null,
+                  "The issue is impossible to solve",
+                  "No action is required"
+                ]
+              }
+            ],
+            "reviewQuestions": [
+              {
+                "prompt": "What is the main claim about remote work?",
+                "options": [
+                  "It can increase productivity",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "It can increase productivity"
+              },
+              {
+                "prompt": "What reason is given?",
+                "options": [
+                  "Employees avoid commuting",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "Employees avoid commuting"
+              },
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "counterargument presents another view",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "counterargument presents another view"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "identify claim vs evidence",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "identify claim vs evidence"
+              },
+              {
+                "prompt": "identify claim vs evidence",
+                "options": [
+                  "counterargument presents another view",
+                  null,
+                  null
+                ],
+                "answer": "counterargument presents another view",
+                "explanation": "distinguishing claims, reasons and evidence"
+              },
+              {
+                "prompt": "A reliable source supports a claim with evidence.",
+                "options": [
+                  null,
+                  "counterargument presents another view",
+                  null
+                ],
+                "explanation": "distinguishing claims, reasons and evidence"
+              },
+              {
+                "options": [
+                  null,
+                  "counterargument presents another view",
+                  null
+                ],
+                "explanation": "distinguishing claims, reasons and evidence"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses counterargument presents another view.",
+                  "The team not use counterargument presents another view.",
+                  "The team using counterargument presents another view."
+                ],
+                "answer": "The team uses counterargument presents another view.",
+                "explanation": "distinguishing claims, reasons and evidence"
+              }
+            ]
+          },
+          {
+            "title": "Listening for attitude and implication",
+            "words": "attitude (موقف) · implication (دلالة) · hesitant (متردد) · enthusiastic (متحمس)",
+            "grammar": "inference, tone and speaker attitude",
+            "grammarQuestions": [
+              {
+                "prompt": "infer meaning from tone and context",
+                "options": [
+                  "hedging softens disagreement",
+                  null,
+                  null
+                ],
+                "answer": "hedging softens disagreement",
+                "explanation": "inference, tone and speaker attitude"
+              },
+              {
+                "prompt": "I'm not entirely convinced by that explanation.",
+                "options": [
+                  null,
+                  "hedging softens disagreement",
+                  null
+                ],
+                "explanation": "inference, tone and speaker attitude"
+              },
+              {
+                "options": [
+                  null,
+                  "hedging softens disagreement",
+                  null
+                ],
+                "explanation": "inference, tone and speaker attitude"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses hedging softens disagreement.",
+                  "The team not use hedging softens disagreement.",
+                  "The team using hedging softens disagreement."
+                ],
+                "answer": "The team uses hedging softens disagreement.",
+                "explanation": "inference, tone and speaker attitude"
+              }
+            ],
+            "reading": "During the meeting, Lina praised the design but sounded hesitant about the delivery date. She implied that the team needed more time, although she did not directly request an extension. Her colleague understood the concern and suggested reviewing the schedule.",
+            "listening": "I appreciate the proposal, and the idea is promising. However, I am not entirely convinced that the current timetable is realistic. We may need to reconsider the final stage.",
+            "speakingLines": [
+              "The main issue is the design.",
+              "One important point is the delivery date.",
+              "I would argue that the team needed more time."
+            ],
+            "speak": "ناقش موضوع \"Listening for attitude and implication\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
+            "task": "اكتب فقرة من 120–150 كلمة حول \"Listening for attitude and implication\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+            "check": "اشرح باختصار متى تستخدم القاعدة التالية: inference, tone and speaker attitude.",
+            "readingQuestions": [
+              {
+                "prompt": "What did Lina praise?",
+                "options": [
+                  "The design",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "The design"
+              },
+              {
+                "prompt": "What made her hesitant?",
+                "options": [
+                  "The delivery date",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "The delivery date"
+              },
+              {
+                "prompt": "What did she imply?",
+                "options": [
+                  "The team needed more time",
+                  "A previous decision",
+                  "A new location"
+                ],
+                "answer": "The team needed more time"
+              },
+              {
+                "prompt": "What did her colleague suggest?",
+                "options": [
+                  "Reviewing the schedule",
+                  "A personal preference",
+                  "An unrelated event"
+                ],
+                "answer": "Reviewing the schedule"
+              }
+            ],
+            "listeningQuestions": [
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "hedging softens disagreement",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "hedging softens disagreement"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "infer meaning from tone and context",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "infer meaning from tone and context"
+              },
+              {
+                "prompt": "Which statement best matches the recording?",
+                "options": [
+                  null,
+                  "The issue is impossible to solve",
+                  "No action is required"
+                ]
+              }
+            ],
+            "reviewQuestions": [
+              {
+                "prompt": "What did Lina praise?",
+                "options": [
+                  "The design",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "The design"
+              },
+              {
+                "prompt": "What made her hesitant?",
+                "options": [
+                  "The delivery date",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "The delivery date"
+              },
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "hedging softens disagreement",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "hedging softens disagreement"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "infer meaning from tone and context",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "infer meaning from tone and context"
+              },
+              {
+                "prompt": "infer meaning from tone and context",
+                "options": [
+                  "hedging softens disagreement",
+                  null,
+                  null
+                ],
+                "answer": "hedging softens disagreement",
+                "explanation": "inference, tone and speaker attitude"
+              },
+              {
+                "prompt": "I'm not entirely convinced by that explanation.",
+                "options": [
+                  null,
+                  "hedging softens disagreement",
+                  null
+                ],
+                "explanation": "inference, tone and speaker attitude"
+              },
+              {
+                "options": [
+                  null,
+                  "hedging softens disagreement",
+                  null
+                ],
+                "explanation": "inference, tone and speaker attitude"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses hedging softens disagreement.",
+                  "The team not use hedging softens disagreement.",
+                  "The team using hedging softens disagreement."
+                ],
+                "answer": "The team uses hedging softens disagreement.",
+                "explanation": "inference, tone and speaker attitude"
+              }
+            ]
+          },
+          {
+            "title": "The passive and causative",
+            "words": "maintenance (صيانة) · service (خدمة) · technician (فني) · inspection (فحص)",
+            "grammar": "have/get something done",
+            "grammarQuestions": [
+              {
+                "prompt": "have + object + past participle",
+                "options": [
+                  "passive focuses on action/result",
+                  null,
+                  null
+                ],
+                "answer": "passive focuses on action/result",
+                "explanation": "have/get something done"
+              },
+              {
+                "prompt": "We are having the office painted.",
+                "options": [
+                  null,
+                  "passive focuses on action/result",
+                  null
+                ],
+                "explanation": "have/get something done"
+              },
+              {
+                "options": [
+                  null,
+                  "passive focuses on action/result",
+                  null
+                ],
+                "explanation": "have/get something done"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses passive focuses on action/result.",
+                  "The team not use passive focuses on action/result.",
+                  "The team using passive focuses on action/result."
+                ],
+                "answer": "The team uses passive focuses on action/result.",
+                "explanation": "have/get something done"
+              }
+            ],
+            "reading": "The school had its computers upgraded during the holiday. Several devices were repaired by a specialist, and the network is being tested before students return. The administration will have the security system inspected next month.",
+            "listening": "I had my laptop repaired last week. The technician replaced the battery and checked the software, so the device is working more reliably now.",
+            "speakingLines": [
+              "The main issue is its computers.",
+              "One important point is a specialist.",
+              "I would argue that the network."
+            ],
+            "speak": "ناقش موضوع \"The passive and causative\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
+            "task": "اكتب فقرة من 120–150 كلمة حول \"The passive and causative\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+            "check": "اشرح باختصار متى تستخدم القاعدة التالية: have/get something done.",
+            "readingQuestions": [
+              {
+                "prompt": "What did the school have upgraded?",
+                "options": [
+                  "Its computers",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "Its computers"
+              },
+              {
+                "prompt": "Who repaired several devices?",
+                "options": [
+                  "A specialist",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "A specialist"
+              },
+              {
+                "prompt": "What is being tested?",
+                "options": [
+                  "The network",
+                  "A previous decision",
+                  "A new location"
+                ],
+                "answer": "The network"
+              },
+              {
+                "prompt": "When will the security system be inspected?",
+                "options": [
+                  "Next month",
+                  "A personal preference",
+                  "An unrelated event"
+                ],
+                "answer": "Next month"
+              }
+            ],
+            "listeningQuestions": [
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "passive focuses on action/result",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "passive focuses on action/result"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "have + object + past participle",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "have + object + past participle"
+              },
+              {
+                "prompt": "Which statement best matches the recording?",
+                "options": [
+                  null,
+                  "The issue is impossible to solve",
+                  "No action is required"
+                ]
+              }
+            ],
+            "reviewQuestions": [
+              {
+                "prompt": "What did the school have upgraded?",
+                "options": [
+                  "Its computers",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "Its computers"
+              },
+              {
+                "prompt": "Who repaired several devices?",
+                "options": [
+                  "A specialist",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "A specialist"
+              },
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "passive focuses on action/result",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "passive focuses on action/result"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "have + object + past participle",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "have + object + past participle"
+              },
+              {
+                "prompt": "have + object + past participle",
+                "options": [
+                  "passive focuses on action/result",
+                  null,
+                  null
+                ],
+                "answer": "passive focuses on action/result",
+                "explanation": "have/get something done"
+              },
+              {
+                "prompt": "We are having the office painted.",
+                "options": [
+                  null,
+                  "passive focuses on action/result",
+                  null
+                ],
+                "explanation": "have/get something done"
+              },
+              {
+                "options": [
+                  null,
+                  "passive focuses on action/result",
+                  null
+                ],
+                "explanation": "have/get something done"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses passive focuses on action/result.",
+                  "The team not use passive focuses on action/result.",
+                  "The team using passive focuses on action/result."
+                ],
+                "answer": "The team uses passive focuses on action/result.",
+                "explanation": "have/get something done"
+              }
+            ]
+          },
+          {
+            "title": "Advanced modal perfects",
+            "words": "responsibility (مسؤولية) · criticism (انتقاد) · unnecessary (غير ضروري) · possibility (إمكانية)",
+            "grammar": "should have, could have, needn't have",
+            "grammarQuestions": [
+              {
+                "prompt": "should have = past criticism/regret",
+                "options": [
+                  "needn't have = action was unnecessary",
+                  null,
+                  null
+                ],
+                "answer": "needn't have = action was unnecessary",
+                "explanation": "should have, could have, needn't have"
+              },
+              {
+                "prompt": "You needn't have brought all the documents.",
+                "options": [
+                  null,
+                  "needn't have = action was unnecessary",
+                  null
+                ],
+                "explanation": "should have, could have, needn't have"
+              },
+              {
+                "options": [
+                  null,
+                  "needn't have = action was unnecessary",
+                  null
+                ],
+                "explanation": "should have, could have, needn't have"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses needn't have = action was unnecessary.",
+                  "The team not use needn't have = action was unnecessary.",
+                  "The team using needn't have = action was unnecessary."
+                ],
+                "answer": "The team uses needn't have = action was unnecessary.",
+                "explanation": "should have, could have, needn't have"
+              }
+            ],
+            "reading": "The team submitted the report late because nobody checked the final date. They should have confirmed the deadline earlier. They needn't have printed every page, because the client had requested a digital copy.",
+            "listening": "I could have joined the discussion, but I was dealing with another task. I should have sent a message to explain why I was absent.",
+            "speakingLines": [
+              "The main issue is nobody checked the final date.",
+              "One important point is confirmed the deadline earlier.",
+              "I would argue that a digital copy."
+            ],
+            "speak": "ناقش موضوع \"Advanced modal perfects\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
+            "task": "اكتب فقرة من 120–150 كلمة حول \"Advanced modal perfects\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+            "check": "اشرح باختصار متى تستخدم القاعدة التالية: should have, could have, needn't have.",
+            "readingQuestions": [
+              {
+                "prompt": "Why was the report late?",
+                "options": [
+                  "Nobody checked the final date",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "Nobody checked the final date"
+              },
+              {
+                "prompt": "What should the team have done?",
+                "options": [
+                  "Confirmed the deadline earlier",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "Confirmed the deadline earlier"
+              },
+              {
+                "prompt": "What did the client request?",
+                "options": [
+                  "A digital copy",
+                  "A previous decision",
+                  "A new location"
+                ],
+                "answer": "A digital copy"
+              },
+              {
+                "prompt": "Why could the speaker not join?",
+                "options": [
+                  "Another task",
+                  "A personal preference",
+                  "An unrelated event"
+                ],
+                "answer": "Another task"
+              }
+            ],
+            "listeningQuestions": [
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "needn't have = action was unnecessary",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "needn't have = action was unnecessary"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "should have = past criticism/regret",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "should have = past criticism/regret"
+              },
+              {
+                "prompt": "Which statement best matches the recording?",
+                "options": [
+                  null,
+                  "The issue is impossible to solve",
+                  "No action is required"
+                ]
+              }
+            ],
+            "reviewQuestions": [
+              {
+                "prompt": "Why was the report late?",
+                "options": [
+                  "Nobody checked the final date",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "Nobody checked the final date"
+              },
+              {
+                "prompt": "What should the team have done?",
+                "options": [
+                  "Confirmed the deadline earlier",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "Confirmed the deadline earlier"
+              },
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "needn't have = action was unnecessary",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "needn't have = action was unnecessary"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "should have = past criticism/regret",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "should have = past criticism/regret"
+              },
+              {
+                "prompt": "should have = past criticism/regret",
+                "options": [
+                  "needn't have = action was unnecessary",
+                  null,
+                  null
+                ],
+                "answer": "needn't have = action was unnecessary",
+                "explanation": "should have, could have, needn't have"
+              },
+              {
+                "prompt": "You needn't have brought all the documents.",
+                "options": [
+                  null,
+                  "needn't have = action was unnecessary",
+                  null
+                ],
+                "explanation": "should have, could have, needn't have"
+              },
+              {
+                "options": [
+                  null,
+                  "needn't have = action was unnecessary",
+                  null
+                ],
+                "explanation": "should have, could have, needn't have"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses needn't have = action was unnecessary.",
+                  "The team not use needn't have = action was unnecessary.",
+                  "The team using needn't have = action was unnecessary."
+                ],
+                "answer": "The team uses needn't have = action was unnecessary.",
+                "explanation": "should have, could have, needn't have"
+              }
+            ]
+          },
+          {
+            "title": "Vocabulary: nuance and register",
+            "words": "register (مستوى الأسلوب) · nuance (فرق دقيق) · appropriate (ملائم) · formal (رسمي)",
+            "grammar": "formal, neutral and informal choices",
+            "grammarQuestions": [
+              {
+                "prompt": "formal language suits professional contexts",
+                "options": [
+                  "choose synonyms by context",
+                  null,
+                  null
+                ],
+                "answer": "choose synonyms by context",
+                "explanation": "formal, neutral and informal choices"
+              },
+              {
+                "prompt": "Could you assist me with this request?",
+                "options": [
+                  null,
+                  "choose synonyms by context",
+                  null
+                ],
+                "explanation": "formal, neutral and informal choices"
+              },
+              {
+                "options": [
+                  null,
+                  "choose synonyms by context",
+                  null
+                ],
+                "explanation": "formal, neutral and informal choices"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses choose synonyms by context.",
+                  "The team not use choose synonyms by context.",
+                  "The team using choose synonyms by context."
+                ],
+                "answer": "The team uses choose synonyms by context.",
+                "explanation": "formal, neutral and informal choices"
+              }
+            ],
+            "reading": "The editor changed several informal expressions to make the report more appropriate for a professional audience. The meaning remained the same, but the revised wording sounded more precise and respectful. Choosing the right register depends on the reader and purpose.",
+            "listening": "In a formal email, avoid slang and use a clear subject line. In a message to a close friend, a more relaxed style may be suitable.",
+            "speakingLines": [
+              "The main issue is to suit a professional audience.",
+              "One important point is the meaning.",
+              "I would argue that more precise and respectful."
+            ],
+            "speak": "ناقش موضوع \"Vocabulary: nuance and register\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
+            "task": "اكتب فقرة من 120–150 كلمة حول \"Vocabulary: nuance and register\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+            "check": "اشرح باختصار متى تستخدم القاعدة التالية: formal, neutral and informal choices.",
+            "readingQuestions": [
+              {
+                "prompt": "Why did the editor change expressions?",
+                "options": [
+                  "To suit a professional audience",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "To suit a professional audience"
+              },
+              {
+                "prompt": "What remained the same?",
+                "options": [
+                  "The meaning",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "The meaning"
+              },
+              {
+                "prompt": "How did the revised wording sound?",
+                "options": [
+                  "More precise and respectful",
+                  "A previous decision",
+                  "A new location"
+                ],
+                "answer": "More precise and respectful"
+              },
+              {
+                "prompt": "What does register depend on?",
+                "options": [
+                  "Reader and purpose",
+                  "A personal preference",
+                  "An unrelated event"
+                ],
+                "answer": "Reader and purpose"
+              }
+            ],
+            "listeningQuestions": [
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "choose synonyms by context",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "choose synonyms by context"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "formal language suits professional contexts",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "formal language suits professional contexts"
+              },
+              {
+                "prompt": "Which statement best matches the recording?",
+                "options": [
+                  null,
+                  "The issue is impossible to solve",
+                  "No action is required"
+                ]
+              }
+            ],
+            "reviewQuestions": [
+              {
+                "prompt": "Why did the editor change expressions?",
+                "options": [
+                  "To suit a professional audience",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "To suit a professional audience"
+              },
+              {
+                "prompt": "What remained the same?",
+                "options": [
+                  "The meaning",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "The meaning"
+              },
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "choose synonyms by context",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "choose synonyms by context"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "formal language suits professional contexts",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "formal language suits professional contexts"
+              },
+              {
+                "prompt": "formal language suits professional contexts",
+                "options": [
+                  "choose synonyms by context",
+                  null,
+                  null
+                ],
+                "answer": "choose synonyms by context",
+                "explanation": "formal, neutral and informal choices"
+              },
+              {
+                "prompt": "Could you assist me with this request?",
+                "options": [
+                  null,
+                  "choose synonyms by context",
+                  null
+                ],
+                "explanation": "formal, neutral and informal choices"
+              },
+              {
+                "options": [
+                  null,
+                  "choose synonyms by context",
+                  null
+                ],
+                "explanation": "formal, neutral and informal choices"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses choose synonyms by context.",
+                  "The team not use choose synonyms by context.",
+                  "The team using choose synonyms by context."
+                ],
+                "answer": "The team uses choose synonyms by context.",
+                "explanation": "formal, neutral and informal choices"
+              }
+            ]
+          },
+          {
+            "title": "Writing: opinion essay",
+            "words": "thesis (أطروحة) · viewpoint (وجهة نظر) · supporting point (نقطة داعمة) · conclusion (خاتمة)",
+            "grammar": "thesis, topic sentences and supporting evidence",
+            "grammarQuestions": [
+              {
+                "prompt": "thesis states the central position",
+                "options": [
+                  "topic sentence controls paragraph focus",
+                  null,
+                  null
+                ],
+                "answer": "topic sentence controls paragraph focus",
+                "explanation": "thesis, topic sentences and supporting evidence"
+              },
+              {
+                "prompt": "On balance, the benefits outweigh the drawbacks.",
+                "options": [
+                  null,
+                  "topic sentence controls paragraph focus",
+                  null
+                ],
+                "explanation": "thesis, topic sentences and supporting evidence"
+              },
+              {
+                "options": [
+                  null,
+                  "topic sentence controls paragraph focus",
+                  null
+                ],
+                "explanation": "thesis, topic sentences and supporting evidence"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses topic sentence controls paragraph focus.",
+                  "The team not use topic sentence controls paragraph focus.",
+                  "The team using topic sentence controls paragraph focus."
+                ],
+                "answer": "The team uses topic sentence controls paragraph focus.",
+                "explanation": "thesis, topic sentences and supporting evidence"
+              }
+            ],
+            "reading": "A strong opinion essay presents a clear position and supports it with relevant reasons. Each paragraph should develop one main point, include an example and connect logically to the thesis. A balanced conclusion recognises limitations without weakening the central argument.",
+            "listening": "A clear argument is more convincing when each claim is supported by an example. Writers should consider an opposing view and explain why their position remains reasonable.",
+            "speakingLines": [
+              "The main issue is a clear position.",
+              "One important point is one main point.",
+              "I would argue that an example."
+            ],
+            "speak": "ناقش موضوع \"Writing: opinion essay\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
+            "task": "اكتب فقرة من 120–150 كلمة حول \"Writing: opinion essay\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+            "check": "اشرح باختصار متى تستخدم القاعدة التالية: thesis, topic sentences and supporting evidence.",
+            "readingQuestions": [
+              {
+                "prompt": "What should an opinion essay present?",
+                "options": [
+                  "A clear position",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "A clear position"
+              },
+              {
+                "prompt": "What should each paragraph develop?",
+                "options": [
+                  "One main point",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "One main point"
+              },
+              {
+                "prompt": "What should support each claim?",
+                "options": [
+                  "An example",
+                  "A previous decision",
+                  "A new location"
+                ],
+                "answer": "An example"
+              },
+              {
+                "prompt": "What can a balanced conclusion recognise?",
+                "options": [
+                  "Limitations",
+                  "A personal preference",
+                  "An unrelated event"
+                ],
+                "answer": "Limitations"
+              }
+            ],
+            "listeningQuestions": [
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "topic sentence controls paragraph focus",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "topic sentence controls paragraph focus"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "thesis states the central position",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "thesis states the central position"
+              },
+              {
+                "prompt": "Which statement best matches the recording?",
+                "options": [
+                  null,
+                  "The issue is impossible to solve",
+                  "No action is required"
+                ]
+              }
+            ],
+            "reviewQuestions": [
+              {
+                "prompt": "What should an opinion essay present?",
+                "options": [
+                  "A clear position",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "A clear position"
+              },
+              {
+                "prompt": "What should each paragraph develop?",
+                "options": [
+                  "One main point",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "One main point"
+              },
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "topic sentence controls paragraph focus",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "topic sentence controls paragraph focus"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "thesis states the central position",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "thesis states the central position"
+              },
+              {
+                "prompt": "thesis states the central position",
+                "options": [
+                  "topic sentence controls paragraph focus",
+                  null,
+                  null
+                ],
+                "answer": "topic sentence controls paragraph focus",
+                "explanation": "thesis, topic sentences and supporting evidence"
+              },
+              {
+                "prompt": "On balance, the benefits outweigh the drawbacks.",
+                "options": [
+                  null,
+                  "topic sentence controls paragraph focus",
+                  null
+                ],
+                "explanation": "thesis, topic sentences and supporting evidence"
+              },
+              {
+                "options": [
+                  null,
+                  "topic sentence controls paragraph focus",
+                  null
+                ],
+                "explanation": "thesis, topic sentences and supporting evidence"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses topic sentence controls paragraph focus.",
+                  "The team not use topic sentence controls paragraph focus.",
+                  "The team using topic sentence controls paragraph focus."
+                ],
+                "answer": "The team uses topic sentence controls paragraph focus.",
+                "explanation": "thesis, topic sentences and supporting evidence"
+              }
+            ]
+          },
+          {
+            "title": "Writing: problem and solution",
+            "words": "challenge (تحدٍ) · measure (إجراء) · address (يعالج) · prevent (يمنع)",
+            "grammar": "problem-solution structure and cause/effect",
+            "grammarQuestions": [
+              {
+                "prompt": "problem-solution essay identifies cause and remedy",
+                "options": [
+                  "consequently introduces a result",
+                  null,
+                  null
+                ],
+                "answer": "consequently introduces a result",
+                "explanation": "problem-solution structure and cause/effect"
+              },
+              {
+                "prompt": "As a result, waiting times fell.",
+                "options": [
+                  null,
+                  "consequently introduces a result",
+                  null
+                ],
+                "explanation": "problem-solution structure and cause/effect"
+              },
+              {
+                "options": [
+                  null,
+                  "consequently introduces a result",
+                  null
+                ],
+                "explanation": "problem-solution structure and cause/effect"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses consequently introduces a result.",
+                  "The team not use consequently introduces a result.",
+                  "The team using consequently introduces a result."
+                ],
+                "answer": "The team uses consequently introduces a result.",
+                "explanation": "problem-solution structure and cause/effect"
+              }
+            ],
+            "reading": "Traffic congestion has increased around the school because many families arrive at the same time. One possible measure is to introduce staggered arrival times. As a result, vehicles would be spread across a longer period, reducing pressure at the entrance.",
+            "listening": "The main challenge is excessive food waste. Schools could measure what is thrown away and adjust portions. This would reduce waste and help students understand responsible consumption.",
+            "speakingLines": [
+              "The main issue is traffic congestion.",
+              "One important point is many families arrive at the same time.",
+              "I would argue that staggered arrival times."
+            ],
+            "speak": "ناقش موضوع \"Writing: problem and solution\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
+            "task": "اكتب فقرة من 120–150 كلمة حول \"Writing: problem and solution\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+            "check": "اشرح باختصار متى تستخدم القاعدة التالية: problem-solution structure and cause/effect.",
+            "readingQuestions": [
+              {
+                "prompt": "What has increased around the school?",
+                "options": [
+                  "Traffic congestion",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "Traffic congestion"
+              },
+              {
+                "prompt": "Why has it increased?",
+                "options": [
+                  "Many families arrive at the same time",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "Many families arrive at the same time"
+              },
+              {
+                "prompt": "What measure is suggested?",
+                "options": [
+                  "Staggered arrival times",
+                  "A previous decision",
+                  "A new location"
+                ],
+                "answer": "Staggered arrival times"
+              },
+              {
+                "prompt": "What could schools measure?",
+                "options": [
+                  "Food waste",
+                  "A personal preference",
+                  "An unrelated event"
+                ],
+                "answer": "Food waste"
+              }
+            ],
+            "listeningQuestions": [
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "consequently introduces a result",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "consequently introduces a result"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "problem-solution essay identifies cause and remedy",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "problem-solution essay identifies cause and remedy"
+              },
+              {
+                "prompt": "Which statement best matches the recording?",
+                "options": [
+                  null,
+                  "The issue is impossible to solve",
+                  "No action is required"
+                ]
+              }
+            ],
+            "reviewQuestions": [
+              {
+                "prompt": "What has increased around the school?",
+                "options": [
+                  "Traffic congestion",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "Traffic congestion"
+              },
+              {
+                "prompt": "Why has it increased?",
+                "options": [
+                  "Many families arrive at the same time",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "Many families arrive at the same time"
+              },
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "consequently introduces a result",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "consequently introduces a result"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "problem-solution essay identifies cause and remedy",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "problem-solution essay identifies cause and remedy"
+              },
+              {
+                "prompt": "problem-solution essay identifies cause and remedy",
+                "options": [
+                  "consequently introduces a result",
+                  null,
+                  null
+                ],
+                "answer": "consequently introduces a result",
+                "explanation": "problem-solution structure and cause/effect"
+              },
+              {
+                "prompt": "As a result, waiting times fell.",
+                "options": [
+                  null,
+                  "consequently introduces a result",
+                  null
+                ],
+                "explanation": "problem-solution structure and cause/effect"
+              },
+              {
+                "options": [
+                  null,
+                  "consequently introduces a result",
+                  null
+                ],
+                "explanation": "problem-solution structure and cause/effect"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses consequently introduces a result.",
+                  "The team not use consequently introduces a result.",
+                  "The team using consequently introduces a result."
+                ],
+                "answer": "The team uses consequently introduces a result.",
+                "explanation": "problem-solution structure and cause/effect"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "الأسبوع 4: الإتقان والاستقلالية",
+        "focus": "دمج المهارات والاستعداد لتقييم B2",
+        "days": [
+          {
+            "title": "Speaking: agreeing and disagreeing",
+            "words": "perspective (منظور) · qualify (يقيّد) · clarify (يوضح) · acknowledge (يقر)",
+            "grammar": "polite disagreement and qualifying opinions",
+            "grammarQuestions": [
+              {
+                "prompt": "acknowledge before disagreeing",
+                "options": [
+                  "qualifiers avoid absolute claims",
+                  null,
+                  null
+                ],
+                "answer": "qualifiers avoid absolute claims",
+                "explanation": "polite disagreement and qualifying opinions"
+              },
+              {
+                "prompt": "I agree up to a point, although there are exceptions.",
+                "options": [
+                  null,
+                  "qualifiers avoid absolute claims",
+                  null
+                ],
+                "explanation": "polite disagreement and qualifying opinions"
+              },
+              {
+                "options": [
+                  null,
+                  "qualifiers avoid absolute claims",
+                  null
+                ],
+                "explanation": "polite disagreement and qualifying opinions"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses qualifiers avoid absolute claims.",
+                  "The team not use qualifiers avoid absolute claims.",
+                  "The team using qualifiers avoid absolute claims."
+                ],
+                "answer": "The team uses qualifiers avoid absolute claims.",
+                "explanation": "polite disagreement and qualifying opinions"
+              }
+            ],
+            "reading": "Effective discussion involves listening carefully, acknowledging useful points and explaining disagreement respectfully. Speakers can qualify their opinions by saying that a suggestion works in some situations but not in others.",
+            "listening": "I see your point about online lessons. To some extent, they offer flexibility; however, they may not suit learners who need immediate support.",
+            "speakingLines": [
+              "The main issue is listening carefully.",
+              "One important point is respectfully.",
+              "I would argue that qualify them."
+            ],
+            "speak": "ناقش موضوع \"Speaking: agreeing and disagreeing\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
+            "task": "اكتب فقرة من 120–150 كلمة حول \"Speaking: agreeing and disagreeing\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+            "check": "اشرح باختصار متى تستخدم القاعدة التالية: polite disagreement and qualifying opinions.",
+            "readingQuestions": [
+              {
+                "prompt": "What does effective discussion involve?",
+                "options": [
+                  "Listening carefully",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "Listening carefully"
+              },
+              {
+                "prompt": "How should disagreement be explained?",
+                "options": [
+                  "Respectfully",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "Respectfully"
+              },
+              {
+                "prompt": "What can speakers do to their opinions?",
+                "options": [
+                  "Qualify them",
+                  "A previous decision",
+                  "A new location"
+                ],
+                "answer": "Qualify them"
+              },
+              {
+                "prompt": "Who may not suit online lessons?",
+                "options": [
+                  "Learners needing immediate support",
+                  "A personal preference",
+                  "An unrelated event"
+                ],
+                "answer": "Learners needing immediate support"
+              }
+            ],
+            "listeningQuestions": [
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "qualifiers avoid absolute claims",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "qualifiers avoid absolute claims"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "acknowledge before disagreeing",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "acknowledge before disagreeing"
+              },
+              {
+                "prompt": "Which statement best matches the recording?",
+                "options": [
+                  null,
+                  "The issue is impossible to solve",
+                  "No action is required"
+                ]
+              }
+            ],
+            "reviewQuestions": [
+              {
+                "prompt": "What does effective discussion involve?",
+                "options": [
+                  "Listening carefully",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "Listening carefully"
+              },
+              {
+                "prompt": "How should disagreement be explained?",
+                "options": [
+                  "Respectfully",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "Respectfully"
+              },
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "qualifiers avoid absolute claims",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "qualifiers avoid absolute claims"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "acknowledge before disagreeing",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "acknowledge before disagreeing"
+              },
+              {
+                "prompt": "acknowledge before disagreeing",
+                "options": [
+                  "qualifiers avoid absolute claims",
+                  null,
+                  null
+                ],
+                "answer": "qualifiers avoid absolute claims",
+                "explanation": "polite disagreement and qualifying opinions"
+              },
+              {
+                "prompt": "I agree up to a point, although there are exceptions.",
+                "options": [
+                  null,
+                  "qualifiers avoid absolute claims",
+                  null
+                ],
+                "explanation": "polite disagreement and qualifying opinions"
+              },
+              {
+                "options": [
+                  null,
+                  "qualifiers avoid absolute claims",
+                  null
+                ],
+                "explanation": "polite disagreement and qualifying opinions"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses qualifiers avoid absolute claims.",
+                  "The team not use qualifiers avoid absolute claims.",
+                  "The team using qualifiers avoid absolute claims."
+                ],
+                "answer": "The team uses qualifiers avoid absolute claims.",
+                "explanation": "polite disagreement and qualifying opinions"
+              }
+            ]
+          },
+          {
+            "title": "Listening: following complex explanations",
+            "words": "signpost (إشارة تنظيمية) · sequence (تسلسل) · summary (ملخص) · contrast (مقارنة)",
+            "grammar": "signposting and summarising",
+            "grammarQuestions": [
+              {
+                "prompt": "listen for signposting phrases",
+                "options": [
+                  "note sequence and contrast",
+                  null,
+                  null
+                ],
+                "answer": "note sequence and contrast",
+                "explanation": "signposting and summarising"
+              },
+              {
+                "prompt": "In conclusion, the evidence supports a cautious approach.",
+                "options": [
+                  null,
+                  "note sequence and contrast",
+                  null
+                ],
+                "explanation": "signposting and summarising"
+              },
+              {
+                "options": [
+                  null,
+                  "note sequence and contrast",
+                  null
+                ],
+                "explanation": "signposting and summarising"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses note sequence and contrast.",
+                  "The team not use note sequence and contrast.",
+                  "The team using note sequence and contrast."
+                ],
+                "answer": "The team uses note sequence and contrast.",
+                "explanation": "signposting and summarising"
+              }
+            ],
+            "reading": "The presenter first explains the problem, then compares two possible approaches. In contrast to the first method, the second requires more preparation but produces more consistent results. In conclusion, the choice depends on available time and resources.",
+            "listening": "The speaker begins with the background, moves to the main findings and ends with two recommendations. The final point is that planning should be reviewed regularly.",
+            "speakingLines": [
+              "The main issue is the problem.",
+              "One important point is more preparation.",
+              "I would argue that more consistent results."
+            ],
+            "speak": "ناقش موضوع \"Listening: following complex explanations\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
+            "task": "اكتب فقرة من 120–150 كلمة حول \"Listening: following complex explanations\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+            "check": "اشرح باختصار متى تستخدم القاعدة التالية: signposting and summarising.",
+            "readingQuestions": [
+              {
+                "prompt": "What does the presenter explain first?",
+                "options": [
+                  "The problem",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "The problem"
+              },
+              {
+                "prompt": "What does the second method require?",
+                "options": [
+                  "More preparation",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "More preparation"
+              },
+              {
+                "prompt": "What does it produce?",
+                "options": [
+                  "More consistent results",
+                  "A previous decision",
+                  "A new location"
+                ],
+                "answer": "More consistent results"
+              },
+              {
+                "prompt": "What does the choice depend on?",
+                "options": [
+                  "Time and resources",
+                  "A personal preference",
+                  "An unrelated event"
+                ],
+                "answer": "Time and resources"
+              }
+            ],
+            "listeningQuestions": [
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "note sequence and contrast",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "note sequence and contrast"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "listen for signposting phrases",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "listen for signposting phrases"
+              },
+              {
+                "prompt": "Which statement best matches the recording?",
+                "options": [
+                  null,
+                  "The issue is impossible to solve",
+                  "No action is required"
+                ]
+              }
+            ],
+            "reviewQuestions": [
+              {
+                "prompt": "What does the presenter explain first?",
+                "options": [
+                  "The problem",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "The problem"
+              },
+              {
+                "prompt": "What does the second method require?",
+                "options": [
+                  "More preparation",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "More preparation"
+              },
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "note sequence and contrast",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "note sequence and contrast"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "listen for signposting phrases",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "listen for signposting phrases"
+              },
+              {
+                "prompt": "listen for signposting phrases",
+                "options": [
+                  "note sequence and contrast",
+                  null,
+                  null
+                ],
+                "answer": "note sequence and contrast",
+                "explanation": "signposting and summarising"
+              },
+              {
+                "prompt": "In conclusion, the evidence supports a cautious approach.",
+                "options": [
+                  null,
+                  "note sequence and contrast",
+                  null
+                ],
+                "explanation": "signposting and summarising"
+              },
+              {
+                "options": [
+                  null,
+                  "note sequence and contrast",
+                  null
+                ],
+                "explanation": "signposting and summarising"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses note sequence and contrast.",
+                  "The team not use note sequence and contrast.",
+                  "The team using note sequence and contrast."
+                ],
+                "answer": "The team uses note sequence and contrast.",
+                "explanation": "signposting and summarising"
+              }
+            ]
+          },
+          {
+            "title": "Integrated skills: research and summary",
+            "words": "paraphrase (يعيد الصياغة) · source (مصدر) · finding (نتيجة) · cite (يوثق)",
+            "grammar": "paraphrasing and avoiding plagiarism",
+            "grammarQuestions": [
+              {
+                "prompt": "paraphrase meaning, not individual words",
+                "options": [
+                  "cite ideas taken from sources",
+                  null,
+                  null
+                ],
+                "answer": "cite ideas taken from sources",
+                "explanation": "paraphrasing and avoiding plagiarism"
+              },
+              {
+                "prompt": "The findings suggest a link, not proof of cause.",
+                "options": [
+                  null,
+                  "cite ideas taken from sources",
+                  null
+                ],
+                "explanation": "paraphrasing and avoiding plagiarism"
+              },
+              {
+                "options": [
+                  null,
+                  "cite ideas taken from sources",
+                  null
+                ],
+                "explanation": "paraphrasing and avoiding plagiarism"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses cite ideas taken from sources.",
+                  "The team not use cite ideas taken from sources.",
+                  "The team using cite ideas taken from sources."
+                ],
+                "answer": "The team uses cite ideas taken from sources.",
+                "explanation": "paraphrasing and avoiding plagiarism"
+              }
+            ],
+            "reading": "A research summary should present the main findings in new wording while preserving the original meaning. Writers need to identify the central idea, remove minor details and acknowledge the source. Copying sentences without citation is not acceptable academic practice.",
+            "listening": "The report suggests that regular exercise can improve concentration. It also notes that the effect varies between individuals, so further research is needed.",
+            "speakingLines": [
+              "The main issue is the main findings.",
+              "One important point is the original meaning.",
+              "I would argue that minor details."
+            ],
+            "speak": "ناقش موضوع \"Integrated skills: research and summary\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
+            "task": "اكتب فقرة من 120–150 كلمة حول \"Integrated skills: research and summary\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+            "check": "اشرح باختصار متى تستخدم القاعدة التالية: paraphrasing and avoiding plagiarism.",
+            "readingQuestions": [
+              {
+                "prompt": "What should a research summary present?",
+                "options": [
+                  "The main findings",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "The main findings"
+              },
+              {
+                "prompt": "What should writers preserve?",
+                "options": [
+                  "The original meaning",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "The original meaning"
+              },
+              {
+                "prompt": "What should writers remove?",
+                "options": [
+                  "Minor details",
+                  "A previous decision",
+                  "A new location"
+                ],
+                "answer": "Minor details"
+              },
+              {
+                "prompt": "Why is citation necessary?",
+                "options": [
+                  "To acknowledge the source",
+                  "A personal preference",
+                  "An unrelated event"
+                ],
+                "answer": "To acknowledge the source"
+              }
+            ],
+            "listeningQuestions": [
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "cite ideas taken from sources",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "cite ideas taken from sources"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "paraphrase meaning, not individual words",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "paraphrase meaning, not individual words"
+              },
+              {
+                "prompt": "Which statement best matches the recording?",
+                "options": [
+                  null,
+                  "The issue is impossible to solve",
+                  "No action is required"
+                ]
+              }
+            ],
+            "reviewQuestions": [
+              {
+                "prompt": "What should a research summary present?",
+                "options": [
+                  "The main findings",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "The main findings"
+              },
+              {
+                "prompt": "What should writers preserve?",
+                "options": [
+                  "The original meaning",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "The original meaning"
+              },
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "cite ideas taken from sources",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "cite ideas taken from sources"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "paraphrase meaning, not individual words",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "paraphrase meaning, not individual words"
+              },
+              {
+                "prompt": "paraphrase meaning, not individual words",
+                "options": [
+                  "cite ideas taken from sources",
+                  null,
+                  null
+                ],
+                "answer": "cite ideas taken from sources",
+                "explanation": "paraphrasing and avoiding plagiarism"
+              },
+              {
+                "prompt": "The findings suggest a link, not proof of cause.",
+                "options": [
+                  null,
+                  "cite ideas taken from sources",
+                  null
+                ],
+                "explanation": "paraphrasing and avoiding plagiarism"
+              },
+              {
+                "options": [
+                  null,
+                  "cite ideas taken from sources",
+                  null
+                ],
+                "explanation": "paraphrasing and avoiding plagiarism"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses cite ideas taken from sources.",
+                  "The team not use cite ideas taken from sources.",
+                  "The team using cite ideas taken from sources."
+                ],
+                "answer": "The team uses cite ideas taken from sources.",
+                "explanation": "paraphrasing and avoiding plagiarism"
+              }
+            ]
+          },
+          {
+            "title": "Advanced vocabulary: idioms and metaphor",
+            "words": "turning point (نقطة تحول) · obstacle (عقبة) · insight (فهم عميق) · perspective (منظور)",
+            "grammar": "idioms in context and figurative meaning",
+            "grammarQuestions": [
+              {
+                "prompt": "interpret idioms from context",
+                "options": [
+                  "figurative phrases are not always literal",
+                  null,
+                  null
+                ],
+                "answer": "figurative phrases are not always literal",
+                "explanation": "idioms in context and figurative meaning"
+              },
+              {
+                "prompt": "That experience was a turning point in my career.",
+                "options": [
+                  null,
+                  "figurative phrases are not always literal",
+                  null
+                ],
+                "explanation": "idioms in context and figurative meaning"
+              },
+              {
+                "options": [
+                  null,
+                  "figurative phrases are not always literal",
+                  null
+                ],
+                "explanation": "idioms in context and figurative meaning"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses figurative phrases are not always literal.",
+                  "The team not use figurative phrases are not always literal.",
+                  "The team using figurative phrases are not always literal."
+                ],
+                "answer": "The team uses figurative phrases are not always literal.",
+                "explanation": "idioms in context and figurative meaning"
+              }
+            ],
+            "reading": "For the project, receiving honest feedback was a turning point. It helped the team see the problem from a different perspective and avoid a costly mistake. Although the deadline was tight, they kept an eye on quality.",
+            "listening": "The first attempt was not successful, but it gave us valuable insight. We learned to keep an eye on the details and deal with obstacles early.",
+            "speakingLines": [
+              "The main issue is receiving honest feedback.",
+              "One important point is a costly mistake.",
+              "I would argue that the deadline."
+            ],
+            "speak": "ناقش موضوع \"Advanced vocabulary: idioms and metaphor\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
+            "task": "اكتب فقرة من 120–150 كلمة حول \"Advanced vocabulary: idioms and metaphor\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+            "check": "اشرح باختصار متى تستخدم القاعدة التالية: idioms in context and figurative meaning.",
+            "readingQuestions": [
+              {
+                "prompt": "What was a turning point for the team?",
+                "options": [
+                  "Receiving honest feedback",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "Receiving honest feedback"
+              },
+              {
+                "prompt": "What did feedback help them avoid?",
+                "options": [
+                  "A costly mistake",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "A costly mistake"
+              },
+              {
+                "prompt": "What was tight?",
+                "options": [
+                  "The deadline",
+                  "A previous decision",
+                  "A new location"
+                ],
+                "answer": "The deadline"
+              },
+              {
+                "prompt": "What did they learn to monitor?",
+                "options": [
+                  "The details",
+                  "A personal preference",
+                  "An unrelated event"
+                ],
+                "answer": "The details"
+              }
+            ],
+            "listeningQuestions": [
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "figurative phrases are not always literal",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "figurative phrases are not always literal"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "interpret idioms from context",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "interpret idioms from context"
+              },
+              {
+                "prompt": "Which statement best matches the recording?",
+                "options": [
+                  null,
+                  "The issue is impossible to solve",
+                  "No action is required"
+                ]
+              }
+            ],
+            "reviewQuestions": [
+              {
+                "prompt": "What was a turning point for the team?",
+                "options": [
+                  "Receiving honest feedback",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "Receiving honest feedback"
+              },
+              {
+                "prompt": "What did feedback help them avoid?",
+                "options": [
+                  "A costly mistake",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "A costly mistake"
+              },
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "figurative phrases are not always literal",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "figurative phrases are not always literal"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "interpret idioms from context",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "interpret idioms from context"
+              },
+              {
+                "prompt": "interpret idioms from context",
+                "options": [
+                  "figurative phrases are not always literal",
+                  null,
+                  null
+                ],
+                "answer": "figurative phrases are not always literal",
+                "explanation": "idioms in context and figurative meaning"
+              },
+              {
+                "prompt": "That experience was a turning point in my career.",
+                "options": [
+                  null,
+                  "figurative phrases are not always literal",
+                  null
+                ],
+                "explanation": "idioms in context and figurative meaning"
+              },
+              {
+                "options": [
+                  null,
+                  "figurative phrases are not always literal",
+                  null
+                ],
+                "explanation": "idioms in context and figurative meaning"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses figurative phrases are not always literal.",
+                  "The team not use figurative phrases are not always literal.",
+                  "The team using figurative phrases are not always literal."
+                ],
+                "answer": "The team uses figurative phrases are not always literal.",
+                "explanation": "idioms in context and figurative meaning"
+              }
+            ]
+          },
+          {
+            "title": "Mixed grammar and error correction",
+            "words": "consistency (اتساق) · agreement (توافق) · revise (يراجع) · precise (دقيق)",
+            "grammar": "tense consistency, agreement and sentence structure",
+            "grammarQuestions": [
+              {
+                "prompt": "keep tense consistent unless meaning changes",
+                "options": [
+                  "subject and verb must agree",
+                  null,
+                  null
+                ],
+                "answer": "subject and verb must agree",
+                "explanation": "tense consistency, agreement and sentence structure"
+              },
+              {
+                "prompt": "The results were clear, although one detail was missing.",
+                "options": [
+                  null,
+                  "subject and verb must agree",
+                  null
+                ],
+                "explanation": "tense consistency, agreement and sentence structure"
+              },
+              {
+                "options": [
+                  null,
+                  "subject and verb must agree",
+                  null
+                ],
+                "explanation": "tense consistency, agreement and sentence structure"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses subject and verb must agree.",
+                  "The team not use subject and verb must agree.",
+                  "The team using subject and verb must agree."
+                ],
+                "answer": "The team uses subject and verb must agree.",
+                "explanation": "tense consistency, agreement and sentence structure"
+              }
+            ],
+            "reading": "The editor revised the article because several sentences shifted between past and present without a clear reason. She also corrected subject-verb agreement and replaced vague expressions with precise language. The revised version was easier to follow.",
+            "listening": "Careful proofreading helps writers notice missing articles, incorrect verb forms and unclear references. Reading a text aloud can reveal awkward sentence structure.",
+            "speakingLines": [
+              "The main issue is tense shifts and language errors.",
+              "One important point is subject-verb agreement.",
+              "I would argue that vague expressions."
+            ],
+            "speak": "ناقش موضوع \"Mixed grammar and error correction\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
+            "task": "اكتب فقرة من 120–150 كلمة حول \"Mixed grammar and error correction\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+            "check": "اشرح باختصار متى تستخدم القاعدة التالية: tense consistency, agreement and sentence structure.",
+            "readingQuestions": [
+              {
+                "prompt": "Why did the editor revise the article?",
+                "options": [
+                  "Tense shifts and language errors",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "Tense shifts and language errors"
+              },
+              {
+                "prompt": "What agreement did she correct?",
+                "options": [
+                  "Subject-verb agreement",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "Subject-verb agreement"
+              },
+              {
+                "prompt": "What did she replace?",
+                "options": [
+                  "Vague expressions",
+                  "A previous decision",
+                  "A new location"
+                ],
+                "answer": "Vague expressions"
+              },
+              {
+                "prompt": "What can reading aloud reveal?",
+                "options": [
+                  "Awkward sentence structure",
+                  "A personal preference",
+                  "An unrelated event"
+                ],
+                "answer": "Awkward sentence structure"
+              }
+            ],
+            "listeningQuestions": [
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "subject and verb must agree",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "subject and verb must agree"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "keep tense consistent unless meaning changes",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "keep tense consistent unless meaning changes"
+              },
+              {
+                "prompt": "Which statement best matches the recording?",
+                "options": [
+                  null,
+                  "The issue is impossible to solve",
+                  "No action is required"
+                ]
+              }
+            ],
+            "reviewQuestions": [
+              {
+                "prompt": "Why did the editor revise the article?",
+                "options": [
+                  "Tense shifts and language errors",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "Tense shifts and language errors"
+              },
+              {
+                "prompt": "What agreement did she correct?",
+                "options": [
+                  "Subject-verb agreement",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "Subject-verb agreement"
+              },
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "subject and verb must agree",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "subject and verb must agree"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "keep tense consistent unless meaning changes",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "keep tense consistent unless meaning changes"
+              },
+              {
+                "prompt": "keep tense consistent unless meaning changes",
+                "options": [
+                  "subject and verb must agree",
+                  null,
+                  null
+                ],
+                "answer": "subject and verb must agree",
+                "explanation": "tense consistency, agreement and sentence structure"
+              },
+              {
+                "prompt": "The results were clear, although one detail was missing.",
+                "options": [
+                  null,
+                  "subject and verb must agree",
+                  null
+                ],
+                "explanation": "tense consistency, agreement and sentence structure"
+              },
+              {
+                "options": [
+                  null,
+                  "subject and verb must agree",
+                  null
+                ],
+                "explanation": "tense consistency, agreement and sentence structure"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses subject and verb must agree.",
+                  "The team not use subject and verb must agree.",
+                  "The team using subject and verb must agree."
+                ],
+                "answer": "The team uses subject and verb must agree.",
+                "explanation": "tense consistency, agreement and sentence structure"
+              }
+            ]
+          },
+          {
+            "title": "B2 mock assessment and reflection",
+            "words": "fluency (طلاقة) · accuracy (دقة) · strategy (استراتيجية) · reflection (تأمل)",
+            "grammar": "integrated B2 grammar and communication",
+            "grammarQuestions": [
+              {
+                "prompt": "review grammar in meaningful contexts",
+                "options": [
+                  "reflect on recurring errors",
+                  null,
+                  null
+                ],
+                "answer": "reflect on recurring errors",
+                "explanation": "integrated B2 grammar and communication"
+              },
+              {
+                "prompt": "My next goal is to use a wider range of linking expressions.",
+                "options": [
+                  null,
+                  "reflect on recurring errors",
+                  null
+                ],
+                "explanation": "integrated B2 grammar and communication"
+              },
+              {
+                "options": [
+                  null,
+                  "reflect on recurring errors",
+                  null
+                ],
+                "explanation": "integrated B2 grammar and communication"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses reflect on recurring errors.",
+                  "The team not use reflect on recurring errors.",
+                  "The team using reflect on recurring errors."
+                ],
+                "answer": "The team uses reflect on recurring errors.",
+                "explanation": "integrated B2 grammar and communication"
+              }
+            ],
+            "reading": "A successful language learner combines regular practice with reflection. After completing a task, the learner identifies what was effective, notices recurring errors and chooses a specific goal for the next session. Progress becomes clearer when evidence is collected over time.",
+            "listening": "Before the assessment, review your notes and practise listening for key ideas. During the speaking task, organise your answer, support opinions with reasons and use a range of structures accurately.",
+            "speakingLines": [
+              "The main issue is practice and reflection.",
+              "One important point is what was effective.",
+              "I would argue that by collecting evidence over time."
+            ],
+            "speak": "ناقش موضوع \"B2 mock assessment and reflection\" لمدة دقيقتين. قدّم رأيك، وادعمه بسببين ومثال، ثم اذكر وجهة نظر مختلفة وردّ عليها باحترام.",
+            "task": "اكتب فقرة من 120–150 كلمة حول \"B2 mock assessment and reflection\". استخدم التراكيب المستهدفة، وأدوات ربط متنوعة، ومثالًا يدعم فكرتك.",
+            "check": "اشرح باختصار متى تستخدم القاعدة التالية: integrated B2 grammar and communication.",
+            "readingQuestions": [
+              {
+                "prompt": "What does a successful learner combine?",
+                "options": [
+                  "Practice and reflection",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "Practice and reflection"
+              },
+              {
+                "prompt": "What should the learner identify after a task?",
+                "options": [
+                  "What was effective",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "What was effective"
+              },
+              {
+                "prompt": "How does progress become clearer?",
+                "options": [
+                  "By collecting evidence over time",
+                  "A previous decision",
+                  "A new location"
+                ],
+                "answer": "By collecting evidence over time"
+              },
+              {
+                "prompt": "What should the speaker support with reasons?",
+                "options": [
+                  "Opinions",
+                  "A personal preference",
+                  "An unrelated event"
+                ],
+                "answer": "Opinions"
+              }
+            ],
+            "listeningQuestions": [
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "reflect on recurring errors",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "reflect on recurring errors"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "review grammar in meaningful contexts",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "review grammar in meaningful contexts"
+              },
+              {
+                "prompt": "Which statement best matches the recording?",
+                "options": [
+                  null,
+                  "The issue is impossible to solve",
+                  "No action is required"
+                ]
+              }
+            ],
+            "reviewQuestions": [
+              {
+                "prompt": "What does a successful learner combine?",
+                "options": [
+                  "Practice and reflection",
+                  "The report gives no information",
+                  "It is not mentioned"
+                ],
+                "answer": "Practice and reflection"
+              },
+              {
+                "prompt": "What should the learner identify after a task?",
+                "options": [
+                  "What was effective",
+                  "A different method",
+                  "The project was cancelled"
+                ],
+                "answer": "What was effective"
+              },
+              {
+                "prompt": "What is the main point in the recording?",
+                "options": [
+                  "reflect on recurring errors",
+                  "The speaker rejects the idea",
+                  "The speaker changes the subject"
+                ],
+                "answer": "reflect on recurring errors"
+              },
+              {
+                "prompt": "Which expression is mentioned in the lesson focus?",
+                "options": [
+                  "review grammar in meaningful contexts",
+                  "A past habit",
+                  "A place name"
+                ],
+                "answer": "review grammar in meaningful contexts"
+              },
+              {
+                "prompt": "review grammar in meaningful contexts",
+                "options": [
+                  "reflect on recurring errors",
+                  null,
+                  null
+                ],
+                "answer": "reflect on recurring errors",
+                "explanation": "integrated B2 grammar and communication"
+              },
+              {
+                "prompt": "My next goal is to use a wider range of linking expressions.",
+                "options": [
+                  null,
+                  "reflect on recurring errors",
+                  null
+                ],
+                "explanation": "integrated B2 grammar and communication"
+              },
+              {
+                "options": [
+                  null,
+                  "reflect on recurring errors",
+                  null
+                ],
+                "explanation": "integrated B2 grammar and communication"
+              },
+              {
+                "prompt": "Which sentence best demonstrates the target structure?",
+                "options": [
+                  "The team uses reflect on recurring errors.",
+                  "The team not use reflect on recurring errors.",
+                  "The team using reflect on recurring errors."
+                ],
+                "answer": "The team uses reflect on recurring errors.",
+                "explanation": "integrated B2 grammar and communication"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
 };
