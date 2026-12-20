@@ -390,8 +390,7 @@ async function renderLearningPlan(planId, studentId, uid, parentUid) {
           ["I study quietly ___ I can focus.",["because","whereas"],"because","because تقدم السبب."],
           ["Choose the negative sentence.",["I don't like noise.","I like noise."],"I don't like noise.","don't like تعبر عن عدم الإعجاب."],
           ["Which sentence is correct?",["He enjoys drawing.","He enjoy draw."],"He enjoys drawing.","مع He نضيف s إلى enjoys، وبعدها drawing."]
-        ]}
-      };
+        ]},
         "Introducing yourself":{title:"Verb to be: am, is, are",slides:[
           ["ما الفعل؟","الفعل كلمة تعبّر عن فعل أو حدث أو حالة. أمثلة: <b dir='ltr'>eat</b> = يأكل، <b dir='ltr'>play</b> = يلعب، <b dir='ltr'>sleep</b> = ينام. وهناك أفعال تربط الاسم أو الضمير بمعلومة تصفه."],
           ["ما وظيفة الفعل Be؟","نستخدم <b dir='ltr'>be</b> للتعريف بالشخص وذكر صفته أو حالته أو مكانه. في المضارع يتغير شكله إلى <b dir='ltr'>am</b> و<b dir='ltr'>is</b> و<b dir='ltr'>are</b>. اختيار الفعل يعتمد على الفاعل."],
