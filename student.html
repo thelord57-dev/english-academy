@@ -229,7 +229,24 @@
 
   </main>
 
-  <script type="module" src="student.js?v=student-loading-fix-20261220"></script>
+  <script>
+    // Independent recovery notice if the student module or Firebase auth observer never starts.
+    window.__studentAuthResolved = false;
+    window.setTimeout(() => {
+      if (window.__studentAuthResolved) return;
+      const loading = document.getElementById("student-auth-loading");
+      const login = document.getElementById("student-login-card");
+      const message = document.getElementById("student-login-message");
+      if (loading) loading.hidden = true;
+      if (login) login.hidden = false;
+      if (message) {
+        message.hidden = false;
+        message.classList.add("error");
+        message.textContent = "لم تكتمل تهيئة صفحة الطالب. أعد تحميل الصفحة؛ وإذا استمرت المشكلة أرسل للمشرف صورة هذه الرسالة.";
+      }
+    }, 18000);
+  </script>
+  <script type="module" src="student.js?v=student-session-timeout-recovery-20261220"></script>
 
 </body>
 </html>
